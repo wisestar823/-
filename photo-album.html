@@ -44,7 +44,7 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 }
 
 /* 스크롤 */
-#scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:6px 6px 90px;min-height:0}
+#scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:6px 6px 158px;min-height:0}
 
 /* 빈 안내 */
 #guide{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:9px;color:#aaa;text-align:center;font-size:.84rem;line-height:1.9}
@@ -107,6 +107,18 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
   display:inline-flex;align-items:center;gap:6px;
 }
 .ovb:active{background:rgba(255,255,255,.4)}
+
+/* 양호 상태 배지 (품질=녹색 / 안전=틸블루) */
+.good-badge{
+  position:absolute;top:8px;left:8px;z-index:15;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 10px;border-radius:99px;
+  font-size:.66rem;font-weight:800;line-height:1;letter-spacing:-.01em;
+  color:#fff;white-space:nowrap;pointer-events:none;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+.good-badge.quality,.good-badge.legacy{background:#1f9d45}
+.good-badge.safety{background:#0e7490}
 
 /* 화살촉 배지 컨테이너 */
 .warn-badge-container{
@@ -204,6 +216,7 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 }
 .st-opt:active{background:#f5f5f5}
 .opt-g{color:#1a7a2a}
+.opt-t{color:#0e7490}
 .opt-w{color:#d03010}
 .opt-o{color:#c76a00}
 .opt-ck{opacity:0;font-size:.72rem;color:#999}
@@ -212,9 +225,33 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 /* FAB */
 #fab{
   position:fixed;bottom:0;left:0;right:0;z-index:50;
-  display:flex;gap:5px;padding:10px 8px 18px;
+  display:flex;flex-direction:column;gap:6px;padding:8px 8px 18px;
   background:linear-gradient(transparent,rgba(30,30,30,.98) 28%);
 }
+#fab-btns{display:flex;gap:5px;width:100%}
+/* 촬영 상태 4종 선택 (2×2 컴팩트 그리드, FAB 바로 위) */
+#cap-statusrow{
+  display:grid;grid-template-columns:1fr 1fr;gap:3px;
+  width:min(340px,94vw);align-self:center;
+  background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);
+  border-radius:12px;padding:3px;
+}
+.cap-st{
+  border-radius:9px;padding:8px 4px;
+  font-size:.72rem;font-weight:800;letter-spacing:-.03em;line-height:1.05;
+  color:#c9c9c9;background:rgba(255,255,255,.07);
+  white-space:nowrap;text-align:center;overflow:hidden;text-overflow:ellipsis;
+  transition:background .12s,color .12s;
+  touch-action:manipulation;user-select:none;-webkit-touch-callout:none;
+}
+.cap-st:active{background:rgba(255,255,255,.16)}
+.cap-st[data-st="안전 양호"]:not(.on){color:#9bd8e8}
+.cap-st[data-st="품질 시정조치"]:not(.on){color:#f3c27a}
+.cap-st[data-st="안전 시정조치"]:not(.on){color:#f6a79b}
+.cap-st.on[data-st="품질 양호"]{background:#1f9d45;color:#fff}
+.cap-st.on[data-st="안전 양호"]{background:#0e7490;color:#fff}
+.cap-st.on[data-st="품질 시정조치"]{background:#d97706;color:#fff}
+.cap-st.on[data-st="안전 시정조치"]{background:#c93010;color:#fff}
 .fab-btn{border-radius:10px;font-weight:700;font-size:.76rem;letter-spacing:-.02em;color:#fff;padding:13px 1px;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden}
 .fab-btn svg{flex-shrink:0}
 #fb-cap{flex:1.6;background:#c93010;font-size:.8rem}
@@ -226,11 +263,14 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 #fb-add{flex:1.08;background:#404040}
 #fb-add:active{background:#555}
 @media (max-width:380px){
-  #fab{gap:4px;padding:10px 6px 18px}
+  #fab{gap:5px;padding:7px 6px 18px}
+  #fab-btns{gap:4px}
   .fab-btn{font-size:.67rem;gap:3px;letter-spacing:-.04em}
   #fb-cap{font-size:.71rem}
   .fab-btn svg{width:13px;height:13px}
+  .cap-st{font-size:.68rem;padding:7px 3px}
 }
+#fb-cap{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
 #file-in{display:none}
 #file-edit{display:none}
 #file-cap{display:none}
@@ -350,9 +390,12 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 #cam-statusrow{display:flex;gap:0;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:3px;align-self:center;width:min(330px,92vw)}
 .cam-st{flex:1;border-radius:9px;padding:9px 4px;font-size:.76rem;font-weight:800;color:#b9b9b9;letter-spacing:-.01em;line-height:1;white-space:nowrap;transition:background .12s,color .12s}
 .cam-st:active{background:rgba(255,255,255,.12)}
-.cam-st.on[data-st="양호"]{background:#1f9d45;color:#fff}
-.cam-st.on[data-st="시정조치"]{background:#c93010;color:#fff}
+.cam-st.on[data-st="양호"],.cam-st.on[data-st="품질 양호"]{background:#1f9d45;color:#fff}
+.cam-st.on[data-st="안전 양호"]{background:#0e7490;color:#fff}
+.cam-st.on[data-st="품질 시정조치"]{background:#d97706;color:#fff}
+.cam-st.on[data-st="시정조치"],.cam-st.on[data-st="안전 시정조치"]{background:#c93010;color:#fff}
 .cam-st.on[data-st="주의"]{background:#d97706;color:#fff}
+#cam-statusrow .cam-st{font-size:.68rem;padding:9px 2px}
 #cam-chips{display:flex;gap:8px;justify-content:center}
 .cam-chip{min-width:46px;height:36px;padding:0 12px;border-radius:99px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);color:#eee;font-size:.78rem;font-weight:700;line-height:1}
 .cam-chip:active{background:rgba(255,255,255,.22)}
@@ -423,8 +466,12 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 #drv-cancel{background:transparent;color:#888;border-radius:10px;padding:11px 0;font-size:.8rem;text-align:center;font-family:inherit}
 
 /* 토스트 */
-#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:rgba(18,18,18,.96);color:#fff;font-size:.76rem;font-weight:600;padding:11px 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);z-index:900;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:calc(100vw - 28px);text-align:center;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;border:1px solid rgba(255,255,255,.08)}
+#toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:max-content;transform:translate(-50%,10px);background:rgba(18,18,18,.96);color:#fff;font-size:.76rem;font-weight:600;padding:11px 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);z-index:900;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:calc(100vw - 28px);text-align:center;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;border:1px solid rgba(255,255,255,.08)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.has-act{pointer-events:auto}
+#toast .toast-msg{display:block}
+#toast .toast-act{margin-top:8px;display:inline-block;background:#fff;color:#111;font-weight:800;font-size:.74rem;border-radius:9px;padding:8px 14px;line-height:1.1;white-space:nowrap;font-family:inherit}
+#toast .toast-act:active{background:#d9d9d9}
 #cam.on ~ #toast{bottom:auto;top:calc(144px + env(safe-area-inset-top,0px))}
 </style>
 </head>
@@ -452,13 +499,21 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
       <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-1.8a1.5 1.5 0 0 1 1.25-.7h4.3a1.5 1.5 0 0 1 1.25.7L16.6 6h1.9A2.5 2.5 0 0 1 21 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg>
     </span>
     <div><b>직접 촬영</b>으로 바로 찍거나 <b>사진 선택</b>으로<br>갤러리에서 불러오세요</div>
+    <div><b>촬영 상태</b>를 고른 뒤 <b>직접 촬영</b>하세요</div>
     <div>사진 수만큼 사진대지가 자동 생성됩니다</div>
     <div class="guide-sub">이 브라우저에 자동 임시저장됩니다 · 새로고침해도 그대로 남아요</div>
   </div>
 </div>
 
 <div id="fab" class="no-print">
-  <button class="fab-btn" id="fb-cap" onclick="openCamera()" aria-label="직접 촬영">
+  <div id="cap-statusrow" role="group" aria-label="촬영 상태 선택">
+    <button type="button" class="cap-st on" data-st="품질 양호" aria-pressed="true">품질 양호</button>
+    <button type="button" class="cap-st" data-st="안전 양호" aria-pressed="false">안전 양호</button>
+    <button type="button" class="cap-st" data-st="품질 시정조치" aria-pressed="false">품질 시정조치</button>
+    <button type="button" class="cap-st" data-st="안전 시정조치" aria-pressed="false">안전 시정조치</button>
+  </div>
+  <div id="fab-btns">
+  <button class="fab-btn" id="fb-cap" onclick="directCapture()" aria-label="직접 촬영" title="직접 촬영 (길게 누르면 인앱 카메라)">
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-1.8a1.5 1.5 0 0 1 1.25-.7h4.3a1.5 1.5 0 0 1 1.25.7L16.6 6h1.9A2.5 2.5 0 0 1 21 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg>
     <span>직접 촬영</span>
   </button>
@@ -474,6 +529,7 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
     <span>순서역전</span>
   </button>
   <button class="fab-btn" id="fb-add" onclick="addBlank()">＋ 페이지</button>
+  </div>
 </div>
 
 <div id="prog-ov" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;flex-direction:column;align-items:center;justify-content:center;gap:14px;">
@@ -569,9 +625,10 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
         </div>
       </div>
       <div id="cam-statusrow" role="group" aria-label="촬영 상태 선택">
-        <button class="cam-st on" data-st="양호">양호</button>
-        <button class="cam-st" data-st="시정조치">시정조치</button>
-        <button class="cam-st" data-st="주의">주의</button>
+        <button class="cam-st on" data-st="품질 양호">품질 양호</button>
+        <button class="cam-st" data-st="안전 양호">안전 양호</button>
+        <button class="cam-st" data-st="품질 시정조치">품질 시정조치</button>
+        <button class="cam-st" data-st="안전 시정조치">안전 시정조치</button>
       </div>
       <div id="cam-ctrl">
         <button id="cam-sys" title="휴대폰 기본 카메라로 촬영">
@@ -618,7 +675,10 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const ST=[{v:'양호',c:'opt-g'},{v:'시정조치',c:'opt-w'},{v:'주의',c:'opt-o'},{v:'권고사항',c:'opt-w'}];
+const ST=[{v:'품질 양호',c:'opt-g'},{v:'안전 양호',c:'opt-t'},{v:'품질 시정조치',c:'opt-o'},{v:'안전 시정조치',c:'opt-w'}];
+const CAP_STATUSES=['품질 양호','안전 양호','품질 시정조치','안전 시정조치'];
+function isGoodStatus(v){ return !v || v==='양호' || v==='품질 양호' || v==='안전 양호'; }
+function isWarnStatus(v){ return !isGoodStatus(v); }
 let slots=[],editId=null,idx=0;
 const $=id=>document.getElementById(id);
 const esc=s=>(s||'').replace(/"/g,'&quot;');
@@ -634,20 +694,46 @@ function camIcon(size){
 
 /* 상태값 → 색상 */
 function stColor(v){
-  if(!v||v==='양호')return '#1a7a2a';
+  if(v==='안전 양호')return '#0e7490';
+  if(!v||v==='양호'||v==='품질 양호')return '#1a7a2a';
+  if(v==='품질 시정조치')return '#b45309';
   if(v==='주의')return '#c76a00';
-  if(v==='시정조치'||v==='권고사항')return '#d03010';
+  if(v==='안전 시정조치'||v==='시정조치'||v==='권고사항')return '#d03010';
   return '#111';
 }
 
-/* ── 토스트 ── */
+/* ── 토스트 (선택: 하단 액션 버튼) ── */
 let toastTimer=null;
-function toast(msg,ms){
+function hideToast(){
   const t=$('toast');
-  t.textContent=msg;
+  t.classList.remove('on');
+  t.classList.remove('has-act');
+}
+function toast(msg,ms,act){
+  const t=$('toast');
+  t.innerHTML='';
+  const sp=document.createElement('span');
+  sp.className='toast-msg';
+  sp.textContent=msg;
+  t.appendChild(sp);
+  if(act&&act.label){
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='toast-act';
+    b.textContent=act.label;
+    b.addEventListener('click',e=>{
+      e.stopPropagation();
+      hideToast();
+      if(typeof act.fn==='function')act.fn();
+    });
+    t.appendChild(b);
+    t.classList.add('has-act');
+  }else{
+    t.classList.remove('has-act');
+  }
   t.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.classList.remove('on'), ms||2400);
+  toastTimer=setTimeout(hideToast, ms||2400);
 }
 
 /* ══════════════════
@@ -814,8 +900,8 @@ async function downloadAll(){
 /* ── 슬롯 ── */
 function mkSlot(src,st){
   const id='s'+(++idx);
-  const f0=(st&&st!=='양호')?st:'양호';
-  const sl={id,src:src||null,f0,f1:'현장전경',f2:'',badges:f0!=='양호'?[{}]:[]};
+  const f0=(st&&String(st).trim())?String(st).trim():'양호';
+  const sl={id,src:src||null,f0,f1:'현장전경',f2:'',badges:isWarnStatus(f0)?[{}]:[]};
   slots.push(sl);
   return sl;
 }
@@ -861,9 +947,11 @@ function onFiles(inp){
   });
   inp.value='';
 }
-/* 휴대폰 기본 카메라(input capture)로 찍은 사진: 원본은 이름대로 저장 + 대지에 자동 추가 */
+/* 휴대폰 기본 카메라(input capture)로 찍은 사진: 선택한 상태 태그로 대지에 즉시 자동 추가 */
 function onCaptureFiles(inp){
-  const files=[...inp.files];if(!files.length)return;
+  const files=[...inp.files];if(!files.length){ inp.value=''; return; }
+  /* change 시점의 상태 태그를 확정해 슬롯·토스트에 그대로 적용 */
+  const status=(camStatus&&CAM_STATUSES.indexOf(camStatus)!==-1)?camStatus:'품질 양호';
   inp.value='';
   showProg('사진 불러오는 중...');
   updProg(0,files.length);
@@ -888,12 +976,22 @@ function onCaptureFiles(inp){
   });
   function finish(){
     const ok=res.filter(Boolean);
-    if(ok.length){ ok.forEach(s=>mkSlot(s,camStatus)); rebuild(); }
+    let lastId=null;
+    if(ok.length){
+      ok.forEach(s=>{ const sl=mkSlot(s,status); lastId=sl.id; });
+      rebuild();
+      saveNow();
+    }
     hideProg();
     if(ok.length){
-      let m=`${ok.length}장을 사진대지에 ${camStatus==='양호'?'':`‘${camStatus}’ 상태로 `}추가했어요`;
+      const num=slots.filter(s=>s&&s.src).length;
+      let m=`사진대지에 저장됨 · ${status} (#${num})`;
       if(savedNames.length)m+=`\n원본 저장: ${savedNames[0]}${savedNames.length>1?` 외 ${savedNames.length-1}장`:''}`;
-      toast(m,3000);
+      toast(m,5200,{label:'연속으로 또 찍기',fn:directCapture});
+      requestAnimationFrame(()=>{
+        const el=lastId?document.querySelector(`.page[data-sid="${lastId}"]`):null;
+        if(el){ try{ el.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} } }
+      });
     }
   }
 }
@@ -997,15 +1095,28 @@ function makePage(sl){
   page.appendChild(rp);
 
   // 배지 복원 (복수) — 저장된 배지만 복원, 없으면 표시 안 함
-  const isW=sl.f0&&sl.f0!=='양호';
+  const isW=isWarnStatus(sl.f0);
   const photoWrap=rp.querySelector('.photo-wrap');
   if(isW&&photoWrap&&sl.badges&&sl.badges.length>0){
     sl.badges.forEach(bd=>photoWrap.appendChild(makeBadgeContainer(sl,bd,photoWrap)));
   }
+  syncGoodBadge(sl,photoWrap);
 
   page.appendChild(makeStLocRow(sl));
   page.appendChild(makeRow(sl,'내&nbsp;용','2',sl.f2,'내용을 입력하세요'));
   return page;
+}
+
+/* ── 양호 상태 배지(품질=녹색 / 안전=틸블루) ── */
+function syncGoodBadge(sl,wrap){
+  if(!wrap)return;
+  wrap.querySelectorAll('.good-badge').forEach(el=>el.remove());
+  if(!sl.src||isWarnStatus(sl.f0))return;
+  const v=sl.f0||'양호';
+  const el=document.createElement('span');
+  el.className='good-badge '+(v==='안전 양호'?'safety':(v==='품질 양호'?'quality':'legacy'));
+  el.textContent=v;
+  wrap.appendChild(el);
 }
 
 /* ── 사진 렌더 ── */
@@ -1151,9 +1262,9 @@ function makeStLocRow(sl){
     const wrap=pg?.querySelector('.photo-wrap');
     saveProject();
     if(!wrap)return;
-    const isW=stInp.value&&stInp.value!=='양호';
+    const isW=isWarnStatus(stInp.value);
     if(!isW){
-      // 양호로 바뀌면 배지 모두 제거
+      // 양호로 바뀌면 경고 배지 모두 제거
       wrap.querySelectorAll('.warn-badge-container').forEach(b=>b.remove());
       sl.badges=[];
     } else {
@@ -1162,6 +1273,7 @@ function makeStLocRow(sl){
         wrap.appendChild(makeBadgeContainer(sl,{},wrap));
       }
     }
+    syncGoodBadge(sl,wrap);
   });
 
   // ▼ 드롭다운 토글
@@ -1169,9 +1281,11 @@ function makeStLocRow(sl){
   tog.className='st-drop-toggle';
   tog.innerHTML='▼';
 
-  // 드롭다운 메뉴
+  // 드롭다운 메뉴 (현재 값이 예전 상태 라벨이면 그 항목도 함께 표시)
   const drop=document.createElement('div');drop.className='st-drop';
-  ST.forEach(opt=>{
+  const stOpts=ST.slice();
+  if(sl.f0&&!stOpts.some(o=>o.v===sl.f0))stOpts.push({v:sl.f0,c:isWarnStatus(sl.f0)?'opt-w':'opt-g'});
+  stOpts.forEach(opt=>{
     const item=document.createElement('div');
     item.className=`st-opt ${opt.c}${sl.f0===opt.v?' sel':''}`;
     item.innerHTML=`${opt.v}<span class="opt-ck">✓</span>`;
@@ -1187,7 +1301,7 @@ function makeStLocRow(sl){
       const pg=stInp.closest('.page');
       const wrap=pg?.querySelector('.photo-wrap');
       if(!wrap)return;
-      const w=opt.v!=='양호';
+      const w=isWarnStatus(opt.v);
       if(w){
         if(wrap.querySelectorAll('.warn-badge-container').length===0){
           wrap.appendChild(makeBadgeContainer(sl,{},wrap));
@@ -1196,6 +1310,7 @@ function makeStLocRow(sl){
         wrap.querySelectorAll('.warn-badge-container').forEach(b=>b.remove());
         sl.badges=[];
       }
+      syncGoodBadge(sl,wrap);
     });
     drop.appendChild(item);
   });
@@ -1315,11 +1430,15 @@ const cam={
 };
 let camFocusTimer=null, camAfTimer=null, pinchGuard=0;
 
-/* 촬영 상태 선택 (양호/시정조치/주의) — 마지막 선택 유지 */
-const CAM_STATUSES=['양호','시정조치','주의'];
-let camStatus='양호';
+/* 촬영 상태 선택 (품질 양호 / 안전 양호 / 품질 시정조치 / 안전 시정조치) — 마지막 선택 유지 */
+const CAM_STATUSES=CAP_STATUSES;
+let camStatus='품질 양호';
 function loadCamStatus(){
-  try{ const v=localStorage.getItem(K_CAMST); if(v&&CAM_STATUSES.indexOf(v)!==-1)camStatus=v; }catch(e){}
+  try{
+    const v=localStorage.getItem(K_CAMST);
+    camStatus=(v&&CAM_STATUSES.indexOf(v)!==-1)?v:CAM_STATUSES[0];
+    try{ localStorage.setItem(K_CAMST,camStatus); }catch(e){}
+  }catch(e){ camStatus=CAM_STATUSES[0]; }
   syncCamStatusUI();
 }
 function setCamStatus(v){
@@ -1329,7 +1448,7 @@ function setCamStatus(v){
   syncCamStatusUI();
 }
 function syncCamStatusUI(){
-  document.querySelectorAll('#cam-statusrow .cam-st').forEach(b=>{
+  document.querySelectorAll('#cam-statusrow .cam-st, #cap-statusrow .cap-st').forEach(b=>{
     const on=b.dataset.st===camStatus;
     b.classList.toggle('on',on);
     b.setAttribute('aria-pressed',on?'true':'false');
@@ -1337,14 +1456,10 @@ function syncCamStatusUI(){
   updCamSaveInfo();
 }
 function statusCounts(){
-  const c={양호:0,시정조치:0,주의:0,권고사항:0,기타:0};
+  const c={good:0,warn:0};
   slots.forEach(s=>{
     const v=(s&&s.f0)||'양호';
-    if(v==='양호')c.양호++;
-    else if(v==='시정조치')c.시정조치++;
-    else if(v==='주의')c.주의++;
-    else if(v==='권고사항')c.권고사항++;
-    else c.기타++;
+    if(isGoodStatus(v))c.good++; else c.warn++;
   });
   return c;
 }
@@ -1352,11 +1467,8 @@ function updCamStat(pulse){
   const el=$('cam-stat');
   if(!el)return;
   const c=statusCounts();
-  let t=`양호 ${c.양호} · 시정조치 ${c.시정조치}`;
-  if(c.주의)t+=` · 주의 ${c.주의}`;
-  if(c.권고사항)t+=` · 권고사항 ${c.권고사항}`;
-  el.textContent=t;
-  el.classList.toggle('has-warn',(c.시정조치+c.주의+c.권고사항+c.기타)>0);
+  el.textContent=`양호 ${c.good} · 시정조치 ${c.warn}`;
+  el.classList.toggle('has-warn',c.warn>0);
   if(pulse){ el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); setTimeout(()=>el.classList.remove('pulse'),620); }
 }
 function updCamCount(){
@@ -1833,9 +1945,7 @@ function finishCamera(){
   rebuild();
   saveNow();
   const c=statusCounts();
-  const parts=[`양호 ${c.양호}장`,`시정조치 ${c.시정조치}장`];
-  if(c.주의)parts.push(`주의 ${c.주의}장`);
-  if(c.권고사항)parts.push(`권고사항 ${c.권고사항}장`);
+  const parts=[`양호 ${c.good}장`,`시정조치 ${c.warn}장`];
   const n=cam.newIds.length;
   const lastId=n?cam.newIds[n-1]:null;
   cam.newIds=[];
@@ -1859,6 +1969,29 @@ function openNativeCam(skipToast){
   if(!skipToast) toast(`기본 카메라로 전환합니다 · ‘${camStatus}’ 상태로 사진대지에 추가됩니다`,2400);
   try{ $('file-cap').click(); }catch(e){}
 }
+/* 메인 하단 ‘직접 촬영’: 클릭 이벤트 안에서 동기적으로 기본 카메라(input capture) 바로 열기 */
+let capLpTimer=null, capLpFired=false;
+function directCapture(){
+  if(capLpFired){ capLpFired=false; return; }
+  const inp=$('file-cap');
+  if(!inp)return;
+  try{ inp.value=''; }catch(e){}
+  try{ inp.click(); }catch(e){}
+}
+(function bindCapLongPress(){
+  const b=$('fb-cap'); if(!b)return;
+  const start=()=>{
+    capLpFired=false;
+    clearTimeout(capLpTimer);
+    capLpTimer=setTimeout(()=>{ capLpTimer=null; capLpFired=true; openCamera(); },650);
+  };
+  const end=()=>{ clearTimeout(capLpTimer); capLpTimer=null; };
+  b.addEventListener('pointerdown',start);
+  b.addEventListener('pointerup',end);
+  b.addEventListener('pointerleave',end);
+  b.addEventListener('pointercancel',end);
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+})();
 async function flipCamera(){
   if(cam.flipBusy||!cam.open)return;
   cam.flipBusy=true;
@@ -2081,9 +2214,11 @@ function doPrint(){
   const e2=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
   function stColorPrint(v){
-    if(!v||v==='양호')return '#1a7a2a';
+    if(!v||v==='양호'||v==='품질 양호')return '#1a7a2a';
+    if(v==='안전 양호')return '#0e7490';
+    if(v==='품질 시정조치')return '#b45309';
     if(v==='주의')return '#c76a00';
-    if(v==='시정조치'||v==='권고사항')return '#c03010';
+    if(v==='안전 시정조치'||v==='시정조치'||v==='권고사항')return '#c03010';
     return '#111';
   }
 
@@ -2117,7 +2252,7 @@ function doPrint(){
   }
 
   function cardHtml(sl){
-    const isWarn=sl.f0&&sl.f0!=='양호';
+    const isWarn=isWarnStatus(sl.f0);
     const sc=stColorPrint(sl.f0||'양호');
     const fw=isWarn?700:400;
 
@@ -2383,6 +2518,10 @@ $('drv-gas-run').addEventListener('click',driveGasUpload);
 
 window.addEventListener('pagehide',()=>{ saveNow(); });
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden')saveNow(); });
+
+document.querySelectorAll('#cap-statusrow .cap-st').forEach(b=>{
+  b.addEventListener('click',()=>setCamStatus(b.dataset.st));
+});
 
 initStore();
 </script>
