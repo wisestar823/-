@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>사진대지</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#555;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input{font-family:inherit;border:none;outline:none;background:transparent}
+.ic{display:inline-block;vertical-align:middle;flex-shrink:0}
+@media print{.no-print,#hdr,#fab{display:none!important}}
+
+/* 헤더 */
+#hdr{flex-shrink:0;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+#hdr-title{font-size:.86rem;font-weight:700;letter-spacing:.1em;white-space:nowrap;flex-shrink:0}
+#hdr-cnt{font-size:.68rem;color:#888;white-space:nowrap;font-variant-numeric:tabular-nums;margin-right:2px}
+.hdr-r{display:flex;align-items:center;gap:6px;min-width:0}
+.hdr-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 11px;border-radius:9px;font-size:.74rem;font-weight:700;line-height:1;white-space:nowrap;flex-shrink:0}
+.hdr-btn svg{flex-shrink:0}
+.hdr-btn:active{filter:brightness(1.18)}
+#hdr-reset{flex-shrink:0;height:34px;padding:0 4px;color:#6f6f6f;font-size:.66rem;font-weight:600;white-space:nowrap;line-height:1}
+#hdr-reset:active{color:#cfcfcf}
+#hdr-drive{background:#2a2a2a;color:#e8e8e8;border:1px solid #3a3a3a}
+#hdr-drive:active{background:#3c3c3c}
+#hdr-print{background:#1e4d99;color:#fff;border:1px solid #1e4d99}
+#hdr-print:active{background:#163a75}
+#hdr-print.glow{animation:printGlow .85s ease 3}
+@keyframes printGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 22px rgba(244,197,66,.95)}}
+@media (max-width:430px){ #hdr-cnt{display:none} }
+@media (max-width:360px){
+  #hdr{padding:10px 10px;gap:6px}
+  #hdr-title{font-size:.8rem;letter-spacing:.06em}
+  .hdr-r{gap:5px}
+  .hdr-btn{padding:0 9px;font-size:.7rem}
+  #hdr-reset{padding:0 2px;font-size:.62rem}
+}
+
+/* 스크롤 */
+#scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:6px 6px 90px;min-height:0}
+
+/* 빈 안내 */
+#guide{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:9px;color:#aaa;text-align:center;font-size:.84rem;line-height:1.9}
+#guide .guide-ic{color:#8f8f8f;display:flex;margin-bottom:2px}
+#guide b{color:#ddd;font-weight:700}
+#guide .guide-sub{font-size:.72rem;color:#7d7d7d}
+
+/* 카드 */
+.page{background:#fff;border:1.5px solid #333;margin-bottom:12px;position:relative;overflow:visible;max-width:718px;margin-left:auto;margin-right:auto;}
+
+/* 제목 */
+.row-title{
+  display:flex;align-items:center;
+  border-bottom:1.5px solid #333;color:#111;
+  min-height:32px;padding:3px 0;
+}
+.row-title-sp{width:82px;flex-shrink:0;}
+.row-title-tx{flex:1;text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.6em;}
+
+/* 페이지 컨트롤 버튼 */
+.page-ctrl{width:82px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;gap:2px;padding-right:5px;}
+.pc-btn{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:rgba(0,0,0,.07);color:#555;padding:0;flex-shrink:0;}
+.pc-btn:active{background:rgba(0,0,0,.2);}
+.pc-btn.del{color:#c93010;}
+.pc-btn:disabled{opacity:.22;pointer-events:none;}
+
+/* 사진 */
+.row-photo{
+  border-bottom:1.5px solid #333;
+  background:#fff;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  min-height:180px;overflow:hidden;
+}
+/* 사진 래퍼 — 배지 좌표 기준 (웹/인쇄 동일 비율) */
+.photo-wrap{
+  position:relative;
+  width:70%;
+  aspect-ratio:4/3;
+  margin:8px auto;
+}
+.photo-img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.photo-empty{
+  width:100%;height:100%;background:#eee;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;color:#b5b5b5;font-size:.78rem;pointer-events:none;
+}
+.photo-empty .ic{color:#c6c6c6}
+
+/* 오버레이 */
+.photo-ov{
+  position:absolute;inset:0;background:rgba(0,0,0,.5);
+  display:none;align-items:center;justify-content:center;gap:12px;
+}
+.row-photo.show-ov .photo-ov{display:flex}
+.ovb{
+  background:rgba(255,255,255,.2);color:#fff;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:8px;padding:9px 18px;font-size:.8rem;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.ovb:active{background:rgba(255,255,255,.4)}
+
+/* 화살촉 배지 컨테이너 */
+.warn-badge-container{
+  position:absolute;
+  display:flex;
+  align-items:flex-start;
+  z-index:20;
+  user-select:none;
+  touch-action:none;
+}
+/* 삼각형 (드래그 핸들) */
+.warn-badge-inner{
+  width:0;height:0;
+  border-left:24px solid transparent;
+  border-right:24px solid transparent;
+  border-top:32px solid #FF0000;
+  cursor:grab;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));
+  flex-shrink:0;
+}
+.warn-badge-inner:active{opacity:.75;cursor:grabbing}
+/* +/- 버튼 영역 */
+.badge-ctrl{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  margin-left:3px;
+  margin-top:2px;
+}
+.badge-ctrl-btn{
+  width:18px;height:18px;
+  background:rgba(0,0,0,.65);
+  color:#fff;
+  border-radius:50%;
+  font-size:.8rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  line-height:1;
+  font-weight:700;
+  cursor:pointer;
+  padding:0;
+}
+.badge-ctrl-btn:active{background:rgba(0,0,0,.9);}
+
+/* 정보행 공통 */
+.row-info{display:flex;border-bottom:1.5px solid #333;min-height:38px}
+.row-info:last-child{border-bottom:none}
+.ri-lbl{
+  width:52px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.74rem;font-weight:700;color:#111;
+  border-right:1.5px solid #333;
+}
+.ri-val{
+  flex:1;display:flex;align-items:center;
+  padding:0 8px;overflow:visible;position:relative;
+}
+.ri-val input{width:100%;font-size:.78rem;color:#111}
+.ri-val input::placeholder{color:#ddd}
+
+/* 상태+위치 2칸 행 */
+.row-2col{
+  display:grid;
+  grid-template-columns:52px 1fr 1.5px 52px 1fr;
+  border-bottom:1.5px solid #333;min-height:38px;
+}
+.col-div{background:#333}
+
+/* 상태 입력 영역 */
+.st-inp-wrap{width:100%;height:100%;display:flex;align-items:center;}
+.st-inp{
+  flex:1;min-width:0;
+  font-size:.76rem;font-weight:700;
+  color:#1a7a2a;
+  padding:0 4px;
+}
+.st-drop-toggle{
+  flex-shrink:0;
+  width:18px;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  color:#bbb;font-size:.55rem;
+}
+.st-drop{
+  position:absolute;left:0;top:100%;z-index:200;
+  background:#fff;border:1.5px solid #ddd;
+  border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.15);
+  min-width:130px;display:none;overflow:hidden;
+}
+.st-drop.open{display:block}
+.st-opt{
+  padding:11px 16px;font-size:.82rem;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.st-opt:active{background:#f5f5f5}
+.opt-g{color:#1a7a2a}
+.opt-w{color:#d03010}
+.opt-o{color:#c76a00}
+.opt-ck{opacity:0;font-size:.72rem;color:#999}
+.st-opt.sel .opt-ck{opacity:1}
+
+/* FAB */
+#fab{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  display:flex;gap:5px;padding:10px 8px 18px;
+  background:linear-gradient(transparent,rgba(30,30,30,.98) 28%);
+}
+.fab-btn{border-radius:10px;font-weight:700;font-size:.76rem;letter-spacing:-.02em;color:#fff;padding:13px 1px;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden}
+.fab-btn svg{flex-shrink:0}
+#fb-cap{flex:1.6;background:#c93010;font-size:.8rem}
+#fb-cap:active{background:#a82000}
+#fb-photo{flex:1.35;background:#383838}
+#fb-photo:active{background:#4a4a4a}
+#fb-rev{flex:1.18;background:#d63384}
+#fb-rev:active{background:#a8265e}
+#fb-add{flex:1.08;background:#404040}
+#fb-add:active{background:#555}
+@media (max-width:380px){
+  #fab{gap:4px;padding:10px 6px 18px}
+  .fab-btn{font-size:.67rem;gap:3px;letter-spacing:-.04em}
+  #fb-cap{font-size:.71rem}
+  .fab-btn svg{width:13px;height:13px}
+}
+#file-in{display:none}
+#file-edit{display:none}
+#file-cap{display:none}
+
+/* 편집 시트 */
+#dim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:none;align-items:flex-end}
+#dim.on{display:flex}
+#sheet{
+  background:#1c1c1c;border-radius:18px 18px 0 0;
+  width:100%;padding:18px 16px 32px;
+  display:flex;flex-direction:column;gap:10px;
+}
+#sh-thumb{
+  width:100%;aspect-ratio:4/3;background:#111;
+  border-radius:10px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+#sh-thumb img{width:100%;height:100%;object-fit:cover}
+.sh-row{display:flex;gap:8px}
+.sh-btn{
+  flex:1;background:#272727;color:#ccc;
+  border-radius:10px;padding:13px 0;
+  font-size:.82rem;text-align:center;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.sh-btn:active{background:#383838}
+.sh-btn.red{color:#e05040}
+.sh-btn.gray{color:#666}
+
+/* 인쇄 옵션 시트 (표지 선택) */
+#print-dim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:none;align-items:flex-end}
+#print-dim.on{display:flex}
+#print-sheet{
+  background:#1c1c1c;border-radius:18px 18px 0 0;
+  width:100%;padding:20px 16px 32px;
+  display:flex;flex-direction:column;gap:12px;color:#ddd;
+  max-height:90vh;overflow-y:auto;
+}
+#print-sheet h3{font-size:.95rem;font-weight:700;letter-spacing:.18em;color:#fff;text-align:center;margin-bottom:4px;}
+.cv-lbl{font-size:.72rem;color:#888;letter-spacing:.08em;margin-top:4px;}
+.cv-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.cv-opt{
+  background:#272727;color:#aaa;
+  border-radius:10px;padding:13px 6px;
+  font-size:.82rem;font-weight:700;text-align:center;
+  border:1.5px solid transparent;font-family:inherit;
+}
+.cv-opt:active{background:#333}
+.cv-opt.sel{background:#3a2a16;color:#f4c542;border-color:#f4c542;}
+.cv-fld{display:flex;align-items:center;background:#272727;border-radius:10px;padding:0 12px;height:42px;gap:8px;}
+.cv-fld>span{font-size:.74rem;color:#888;width:48px;flex-shrink:0;letter-spacing:.1em;}
+.cv-fld input{flex:1;background:transparent;color:#fff;font-size:.86rem;padding:0;}
+.cv-fld input::placeholder{color:#555;}
+.cv-fld input[type="date"]{color-scheme:dark;}
+#cv-print{
+  background:#1e4d99;color:#fff;border-radius:10px;
+  padding:14px 0;font-weight:700;font-size:.92rem;
+  text-align:center;font-family:inherit;margin-top:4px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+#cv-print:active{background:#163a75;}
+#cv-cancel{
+  background:transparent;color:#888;border-radius:10px;
+  padding:11px 0;font-size:.8rem;text-align:center;font-family:inherit;
+}
+
+/* 확인 모달 */
+#pm-dim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:600;display:none;align-items:center;justify-content:center;padding:20px}
+#pm-dim.on{display:flex}
+#pm-box{width:100%;max-width:340px;background:#1c1c1c;border-radius:16px;padding:18px 16px 14px;color:#ddd;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+#pm-title{font-size:.92rem;font-weight:700;color:#fff;letter-spacing:.02em}
+#pm-msg{font-size:.78rem;color:#a5a5a5;line-height:1.55}
+#pm-msg:empty{display:none}
+.pm-row{display:flex;gap:8px;margin-top:2px}
+.pm-btn{flex:1;border-radius:10px;padding:12px 0;font-size:.84rem;font-weight:700;background:#2c2c2c;color:#bbb}
+.pm-btn:active{filter:brightness(1.3)}
+.pm-btn.ok{background:#1e4d99;color:#fff}
+.pm-btn.ok.danger{background:#8c2314;color:#fff}
+
+/* 인앱 카메라 */
+#cam{position:fixed;inset:0;background:#000;z-index:700;display:none}
+#cam.on{display:block}
+#cam-stage{position:absolute;inset:0;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;touch-action:none}
+#cam-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center center;background:#000;transition:transform .12s ease-out}
+#cam-tap{position:absolute;inset:0;z-index:2}
+#cam-focus{position:absolute;left:50%;top:50%;width:74px;height:74px;margin-left:-37px;margin-top:-37px;border:2.5px solid #ffd60a;border-radius:8px;opacity:0;pointer-events:none;z-index:3;box-shadow:0 0 0 1px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.45)}
+#cam-focus.on{animation:camFocus .9s ease forwards}
+@keyframes camFocus{0%{opacity:0;transform:scale(1.45)}14%{opacity:1;transform:scale(1)}72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+#cam-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+#cam-flash.on{animation:camFlash .38s ease-out}
+@keyframes camFlash{0%{opacity:.92}100%{opacity:0}}
+#cam-top{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:linear-gradient(rgba(0,0,0,.72),transparent);pointer-events:none}
+#cam-top>*{pointer-events:auto}
+.cam-lb{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.cam-pill{flex:0 1 auto;min-width:0;font-size:.68rem;font-weight:700;color:#fff;background:rgba(0,0,0,.52);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cam-finish{flex-shrink:0;background:#fff;color:#111;font-weight:800;font-size:.7rem;border-radius:99px;padding:10px 13px;line-height:1;white-space:nowrap;letter-spacing:-.02em;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#cam-finish:active{background:#d9d9d9}
+#cam-stat{position:absolute;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top,0px));z-index:5;pointer-events:none;font-size:.68rem;font-weight:700;color:#d8f5df;background:rgba(0,0,0,.52);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:6px 12px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#cam-stat.has-warn{color:#ffe0d6;border-color:rgba(255,140,110,.45)}
+#cam-stat.pulse{animation:statPulse .55s ease}
+@keyframes statPulse{0%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-50%) scale(1.18);background:rgba(0,0,0,.8)}100%{transform:translateX(-50%) scale(1)}}
+.cam-ib{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.52);border:1px solid rgba(255,255,255,.22);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.cam-ib:active{background:rgba(255,255,255,.25)}
+.cam-ib.on{background:#f4c542;color:#161616;border-color:#f4c542}
+.cam-ib[hidden]{display:none}
+#cam-saveinfo{position:absolute;left:0;right:0;top:calc(98px + env(safe-area-inset-top,0px));z-index:5;pointer-events:none;text-align:center;font-size:.62rem;line-height:1.55;color:rgba(255,255,255,.78);padding:0 16px;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+#cam-saveinfo b{color:#ffd60a;font-weight:700}
+#cam-saveinfo code{font-family:inherit;color:#fff;font-weight:700}
+#cam-saveinfo .sub{display:block;color:rgba(255,255,255,.55);font-size:.58rem}
+#cam-saveinfo .last{display:block;color:#8fe3a4;font-size:.6rem}
+#cam-loading{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;color:rgba(255,255,255,.65);font-size:.8rem;letter-spacing:.08em;pointer-events:none}
+#cam-loading.on{display:flex}
+#cam-bottom{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;gap:12px;padding:30px 14px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.8) 36%);pointer-events:none}
+#cam-bottom>*{pointer-events:auto}
+#cam-zoomrow{display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none!important}
+#cam-zoomrow>*{pointer-events:auto}
+#cam-statusrow{display:flex;gap:0;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:3px;align-self:center;width:min(330px,92vw)}
+.cam-st{flex:1;border-radius:9px;padding:9px 4px;font-size:.76rem;font-weight:800;color:#b9b9b9;letter-spacing:-.01em;line-height:1;white-space:nowrap;transition:background .12s,color .12s}
+.cam-st:active{background:rgba(255,255,255,.12)}
+.cam-st.on[data-st="양호"]{background:#1f9d45;color:#fff}
+.cam-st.on[data-st="시정조치"]{background:#c93010;color:#fff}
+.cam-st.on[data-st="주의"]{background:#d97706;color:#fff}
+#cam-chips{display:flex;gap:8px;justify-content:center}
+.cam-chip{min-width:46px;height:36px;padding:0 12px;border-radius:99px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);color:#eee;font-size:.78rem;font-weight:700;line-height:1}
+.cam-chip:active{background:rgba(255,255,255,.22)}
+.cam-chip.on{background:#f4c542;color:#161616;border-color:#f4c542}
+#cam-slidewrap{display:flex;align-items:center;gap:9px;width:min(310px,82vw)}
+#cam-zoom{flex:1;min-width:0;height:26px;accent-color:#f4c542;background:transparent}
+#cam-zlbl{min-width:38px;text-align:right;font-size:.76rem;font-weight:700;color:#f4c542;font-variant-numeric:tabular-nums}
+#cam-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#cam-sys{flex:1 1 0;min-width:0;max-width:128px;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.26);color:#fff;border-radius:12px;padding:11px 6px;font-size:.72rem;font-weight:700;white-space:nowrap}
+#cam-sys:active{background:rgba(255,255,255,.2)}
+#cam-shutter{width:74px;height:74px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.35);box-shadow:0 0 0 3px rgba(0,0,0,.4);flex-shrink:0;padding:0}
+#cam-shutter:active{transform:scale(.93);background:#e6e6e6}
+#cam-thumbwrap{flex:1 1 0;display:flex;justify-content:flex-end;align-items:center;min-width:0}
+#cam-tray{position:relative;width:58px;height:54px;flex-shrink:0}
+#cam-tray-ph{position:absolute;inset:2px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1.5px dashed rgba(255,255,255,.4);background:rgba(0,0,0,.4);color:rgba(255,255,255,.55)}
+.tray-tile{position:absolute;right:2px;bottom:2px;width:48px;height:48px;border-radius:11px;overflow:hidden;background:#111;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.55);z-index:3}
+.tray-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tray-tile.t1{transform:translate(-5px,-5px) scale(.92) rotate(-4deg);z-index:2;opacity:.9}
+.tray-tile.t2{transform:translate(-9px,-9px) scale(.84) rotate(-8deg);z-index:1;opacity:.8}
+.tray-tile.pop{animation:trayPop .44s cubic-bezier(.34,1.56,.64,1)}
+@keyframes trayPop{0%{transform:scale(.4) rotate(8deg)}55%{transform:scale(1.16) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+.cam-fly{position:absolute;left:0;top:0;z-index:8;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;background:#111;opacity:0}
+.cam-fly img{width:100%;height:100%;object-fit:cover;display:block}
+#cam-hint{font-size:.6rem;color:rgba(255,255,255,.55);text-align:center;letter-spacing:.01em;pointer-events:none!important}
+@media (max-height:640px){
+  #cam-bottom{gap:8px;padding-top:18px}
+  #cam-shutter{width:62px;height:62px}
+  #cam-zoomrow{gap:5px}
+}
+@media (max-height:560px){ #cam-hint{display:none} #cam-saveinfo .sub{display:none} }
+@media (max-width:370px){
+  #cam-finish{font-size:.63rem;padding:9px 10px}
+  .cam-pill{font-size:.62rem;padding:7px 8px}
+  .cam-ib{width:34px;height:34px}
+  .cam-st{font-size:.7rem;padding:8px 2px}
+}
+
+/* 드라이브 업로드 시트 */
+#drv-dim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:none;align-items:flex-end}
+#drv-dim.on{display:flex}
+#drv-sheet{background:#1c1c1c;border-radius:18px 18px 0 0;width:100%;padding:20px 16px 30px;display:flex;flex-direction:column;gap:10px;color:#ddd;max-height:92vh;overflow-y:auto}
+#drv-sheet h3{font-size:.92rem;font-weight:700;letter-spacing:.06em;color:#fff;text-align:center;margin-bottom:2px}
+#drv-target{font-size:.74rem;color:#9a9a9a;text-align:center;line-height:1.5}
+#drv-target b{color:#f4c542;font-weight:700}
+.drv-act{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:#272727;color:#eee;border-radius:12px;padding:13px 14px;text-align:left;width:100%;font-size:.84rem;font-weight:700;line-height:1.35;text-decoration:none}
+.drv-act small{font-size:.67rem;font-weight:500;color:#8d8d8d;line-height:1.45}
+.drv-act.primary{background:#1f5c2e;color:#fff}
+.drv-act.primary small{color:#a9dcb5}
+.drv-act.primary:active{background:#174723}
+.drv-act:active{filter:brightness(1.12)}
+.drv-act.off{opacity:.55}
+.drv-adv{display:flex;flex-direction:column;gap:6px;margin-top:2px;padding-top:10px;border-top:1px solid #2c2c2c}
+.drv-adv-h{font-size:.7rem;color:#888;letter-spacing:.03em}
+.drv-adv-row{display:flex;gap:6px}
+.drv-btn{flex:1;background:#2c2c2c;color:#ccc;border-radius:9px;padding:11px 0;font-size:.76rem;font-weight:700}
+.drv-btn:active{filter:brightness(1.25)}
+.drv-btn:disabled{opacity:.4}
+.drv-btn.go{background:#1e4d99;color:#fff}
+.drv-btn[hidden]{display:none}
+#drv-gas-note{font-size:.66rem;color:#888;line-height:1.45}
+#drv-status{font-size:.7rem;color:#9a9a9a;line-height:1.5;white-space:pre-line}
+#drv-status:empty{display:none}
+#drv-status.ok{color:#7fd894}
+#drv-status.err{color:#f08374}
+#drv-cancel{background:transparent;color:#888;border-radius:10px;padding:11px 0;font-size:.8rem;text-align:center;font-family:inherit}
+
+/* 토스트 */
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:rgba(18,18,18,.96);color:#fff;font-size:.76rem;font-weight:600;padding:11px 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);z-index:900;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:calc(100vw - 28px);text-align:center;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;border:1px solid rgba(255,255,255,.08)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#cam.on ~ #toast{bottom:auto;top:calc(144px + env(safe-area-inset-top,0px))}
+</style>
+</head>
+<body>
+
+<div id="hdr">
+  <span id="hdr-title">사 진 대 지</span>
+  <div class="hdr-r">
+    <span id="hdr-cnt"></span>
+    <button id="hdr-reset" title="사진대지 초기화" aria-label="초기화">초기화</button>
+    <button class="hdr-btn" id="hdr-drive" title="드라이브 업로드" aria-label="드라이브 업로드">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.3 3.8h5.4L21 15.3l-2.7 4.7H5.7L3 15.3z"/><path d="M9.3 3.8 15.5 15h5.5"/><path d="M14.7 3.8 8.5 15H3"/></svg>
+      <span>드라이브</span>
+    </button>
+    <button class="hdr-btn" id="hdr-print" title="출력" aria-label="출력">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3.5h12V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v6.5H6z"/></svg>
+      <span>출력</span>
+    </button>
+  </div>
+</div>
+
+<div id="scroll">
+  <div id="guide">
+    <span class="guide-ic">
+      <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-1.8a1.5 1.5 0 0 1 1.25-.7h4.3a1.5 1.5 0 0 1 1.25.7L16.6 6h1.9A2.5 2.5 0 0 1 21 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg>
+    </span>
+    <div><b>직접 촬영</b>으로 바로 찍거나 <b>사진 선택</b>으로<br>갤러리에서 불러오세요</div>
+    <div>사진 수만큼 사진대지가 자동 생성됩니다</div>
+    <div class="guide-sub">이 브라우저에 자동 임시저장됩니다 · 새로고침해도 그대로 남아요</div>
+  </div>
+</div>
+
+<div id="fab" class="no-print">
+  <button class="fab-btn" id="fb-cap" onclick="openCamera()" aria-label="직접 촬영">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-1.8a1.5 1.5 0 0 1 1.25-.7h4.3a1.5 1.5 0 0 1 1.25.7L16.6 6h1.9A2.5 2.5 0 0 1 21 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg>
+    <span>직접 촬영</span>
+  </button>
+  <button class="fab-btn" id="fb-photo" onclick="$('file-in').click()" aria-label="사진 선택">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-4.6-4.6a1.6 1.6 0 0 0-2.3 0L6 19"/></svg>
+    <span>사진 선택</span>
+  </button>
+  <input type="file" id="file-in" accept="image/*" multiple onchange="onFiles(this)">
+  <input type="file" id="file-edit" accept="image/*" onchange="onEditFile(this)">
+  <input type="file" id="file-cap" accept="image/*" capture="environment" onchange="onCaptureFiles(this)">
+  <button class="fab-btn" id="fb-rev" onclick="reverseAll()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    <span>순서역전</span>
+  </button>
+  <button class="fab-btn" id="fb-add" onclick="addBlank()">＋ 페이지</button>
+</div>
+
+<div id="prog-ov" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;flex-direction:column;align-items:center;justify-content:center;gap:14px;">
+  <div id="prog-lbl" style="color:#fff;font-size:.92rem;font-weight:600;letter-spacing:.04em;"></div>
+  <div style="width:200px;height:7px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;">
+    <div id="prog-bar" style="height:100%;width:0%;background:#fff;border-radius:99px;transition:width .2s ease;"></div>
+  </div>
+  <div id="prog-cnt" style="color:rgba(255,255,255,.55);font-size:.76rem;"></div>
+</div>
+
+<div id="print-dim">
+  <div id="print-sheet">
+    <div class="cv-lbl">저장 파일명</div>
+    <div class="cv-fld"><span>파 일</span><input id="cv-fname" placeholder="사진대지" autocomplete="off"></div>
+    <div class="cv-lbl" style="margin-top:8px;">표지 선택</div>
+    <div class="cv-row" id="cv-opts">
+      <button class="cv-opt sel" data-cv="">표지없음</button>
+      <button class="cv-opt" data-cv="as">AS점검보고서</button>
+      <button class="cv-opt" data-cv="end">엔딩보고서</button>
+      <button class="cv-opt" data-cv="ot">특근보고서</button>
+    </div>
+    <div id="cv-fields" style="display:none;flex-direction:column;gap:6px;">
+      <div class="cv-lbl">표지 정보</div>
+      <div class="cv-fld"><span>현 장</span><input id="cv-site" placeholder="현장명"></div>
+      <div class="cv-fld"><span>일 자</span><input id="cv-date" type="date"></div>
+      <div class="cv-fld"><span>작 성</span><input id="cv-by" placeholder="작성자"></div>
+    </div>
+    <button id="cv-print" onclick="doPrint()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3.5h12V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v6.5H6z"/></svg>출력</button>
+    <button id="cv-cancel" onclick="closePrintSheet()">닫기</button>
+  </div>
+</div>
+
+<div id="dim">
+  <div id="sheet">
+    <div id="sh-thumb"></div>
+    <div class="sh-row">
+      <button class="sh-btn" onclick="$('file-edit').click()"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-1.8a1.5 1.5 0 0 1 1.25-.7h4.3a1.5 1.5 0 0 1 1.25.7L16.6 6h1.9A2.5 2.5 0 0 1 21 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg>교체</button>
+      <button class="sh-btn red" onclick="doDelPh()">삭제</button>
+    </div>
+    <div class="sh-row">
+      <button class="sh-btn" onclick="doMv(-1)">↑ 위로</button>
+      <button class="sh-btn" onclick="doMv(1)">↓ 아래로</button>
+    </div>
+    <button class="sh-btn gray" onclick="closeSh()">닫기</button>
+  </div>
+</div>
+
+<div id="pm-dim">
+  <div id="pm-box">
+    <div id="pm-title"></div>
+    <div id="pm-msg"></div>
+    <div class="pm-row">
+      <button class="pm-btn" id="pm-cancel">취소</button>
+      <button class="pm-btn ok" id="pm-ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="cam" aria-hidden="true">
+  <div id="cam-stage">
+    <video id="cam-video" playsinline autoplay muted></video>
+    <div id="cam-loading">카메라 준비 중…</div>
+    <div id="cam-tap"></div>
+    <div id="cam-focus"></div>
+    <div id="cam-flash"></div>
+    <div id="cam-saveinfo"></div>
+    <div id="cam-top">
+      <div class="cam-lb">
+        <button id="cam-torch" class="cam-ib" title="플래시" aria-label="플래시" hidden>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>
+        </button>
+        <button id="cam-flip" class="cam-ib" title="전/후면 전환" aria-label="전/후면 전환">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><polyline points="3 21 3 16 8 16"/></svg>
+        </button>
+      </div>
+      <div id="cam-cnt" class="cam-pill">사진 0장</div>
+      <button id="cam-finish">촬영 종료 → 대지 완성</button>
+    </div>
+    <div id="cam-stat">양호 0 · 시정조치 0</div>
+    <div id="cam-bottom">
+      <div id="cam-zoomrow">
+        <div id="cam-chips">
+          <button class="cam-chip on" data-z="1">1x</button>
+          <button class="cam-chip" data-z="1.5">1.5x</button>
+          <button class="cam-chip" data-z="2">2x</button>
+          <button class="cam-chip" data-z="3">3x</button>
+        </div>
+        <div id="cam-slidewrap">
+          <input type="range" id="cam-zoom" min="1" max="3" step="0.1" value="1" aria-label="줌">
+          <span id="cam-zlbl">1.0x</span>
+        </div>
+      </div>
+      <div id="cam-statusrow" role="group" aria-label="촬영 상태 선택">
+        <button class="cam-st on" data-st="양호">양호</button>
+        <button class="cam-st" data-st="시정조치">시정조치</button>
+        <button class="cam-st" data-st="주의">주의</button>
+      </div>
+      <div id="cam-ctrl">
+        <button id="cam-sys" title="휴대폰 기본 카메라로 촬영">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-1.8a1.5 1.5 0 0 1 1.25-.7h4.3a1.5 1.5 0 0 1 1.25.7L16.6 6h1.9A2.5 2.5 0 0 1 21 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg>
+          <span>기본 카메라</span>
+        </button>
+        <button id="cam-shutter" aria-label="촬영"></button>
+        <div id="cam-thumbwrap">
+          <div id="cam-tray" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div id="cam-hint">화면 탭 = 초점 · 두 손가락 = 줌 · 기본 카메라는 촬영 후 갤러리에 자동 저장됩니다</div>
+    </div>
+  </div>
+</div>
+
+<div id="drv-dim">
+  <div id="drv-sheet">
+    <h3>드라이브 업로드</h3>
+    <div id="drv-target"></div>
+    <button class="drv-act primary" id="drv-share">
+      <span>공유로 Google Drive에 올리기</span>
+      <small>공유 시트에서 ‘Drive’ 앱을 선택해 대상 폴더로 저장하세요 (여러 장 한 번에 전달)</small>
+    </button>
+    <a class="drv-act" id="drv-open" href="https://drive.google.com/drive/folders/1HndRIOXPMK-04_iXZLDeoswOe65tGZwP" target="_blank" rel="noopener">
+      <span>현장사진 드라이브 폴더 열기</span>
+      <small>오늘 생성된 드라이브 폴더를 새 탭으로 엽니다</small>
+    </a>
+    <button class="drv-btn" id="drv-dl-fallback" hidden>대신 현장 사진 일괄 저장</button>
+    <div class="drv-adv">
+      <div class="drv-adv-h">고급 (선택) · Google Apps Script 웹앱 자동 업로드</div>
+      <div class="cv-fld"><input id="drv-gas-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
+      <div class="drv-adv-row">
+        <button class="drv-btn" id="drv-gas-save">URL 저장</button>
+        <button class="drv-btn" id="drv-gas-run" disabled>현재 현장 사진 업로드</button>
+      </div>
+      <div id="drv-gas-note"></div>
+    </div>
+    <div id="drv-status"></div>
+    <button id="drv-cancel">닫기</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const ST=[{v:'양호',c:'opt-g'},{v:'시정조치',c:'opt-w'},{v:'주의',c:'opt-o'},{v:'권고사항',c:'opt-w'}];
+let slots=[],editId=null,idx=0;
+const $=id=>document.getElementById(id);
+const esc=s=>(s||'').replace(/"/g,'&quot;');
+const escH=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const get=id=>slots.find(s=>s.id===id);
+
+/* ── SVG 아이콘 (인라인, currentColor) ── */
+const CAM_SVG_INNER='<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-1.8a1.5 1.5 0 0 1 1.25-.7h4.3a1.5 1.5 0 0 1 1.25.7L16.6 6h1.9A2.5 2.5 0 0 1 21 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.3" r="3.4"/>';
+function camIcon(size){
+  const s=size||18;
+  return `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAM_SVG_INNER}</svg>`;
+}
+
+/* 상태값 → 색상 */
+function stColor(v){
+  if(!v||v==='양호')return '#1a7a2a';
+  if(v==='주의')return '#c76a00';
+  if(v==='시정조치'||v==='권고사항')return '#d03010';
+  return '#111';
+}
+
+/* ── 토스트 ── */
+let toastTimer=null;
+function toast(msg,ms){
+  const t=$('toast');
+  t.textContent=msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('on'), ms||2400);
+}
+
+/* ══════════════════
+   임시저장소 (localStorage 단일 키 pa_v26_data)
+══════════════════ */
+const K_DATA='pa_v26_data', K_CAMST='pa_camstatus_v26', K_GAS='pa_gas_url_v26';
+const LIVE_URL='https://wisestar823.github.io/-/photo-album.html';
+let seq=0, saveTimer=null, quotaToastAt=0, cvInfo={};
+
+function readStore(){
+  let d={};
+  try{ d=JSON.parse(localStorage.getItem(K_DATA)||'{}')||{}; }catch(e){ d={}; }
+  const out={slots:[],idx:0,seq:0,cv:{}};
+  if(Array.isArray(d.slots)){
+    out.slots=d.slots.filter(s=>s&&s.id).map(s=>({
+      id:String(s.id), src:s.src||null, f0:s.f0||'양호', f1:s.f1||'현장전경', f2:s.f2||'',
+      badges:Array.isArray(s.badges)?s.badges:[]
+    }));
+  }
+  out.idx=Math.max(0, d.idx|0);
+  out.slots.forEach(s=>{ const n=parseInt(String(s.id).replace(/^s/,''),10); if(n>out.idx)out.idx=n; });
+  out.seq=Math.max(0, d.seq|0, out.slots.length);
+  if(d.cv&&typeof d.cv==='object'&&!Array.isArray(d.cv)) out.cv=d.cv;
+  return out;
+}
+function quotaWarn(){
+  const now=Date.now();
+  if(now-quotaToastAt<8000)return;
+  quotaToastAt=now;
+  toast('저장 공간이 부족해 임시저장하지 못했어요.\n사진 수를 줄이거나 초기화 후 다시 시도해 주세요.',3600);
+}
+function saveNow(){
+  clearTimeout(saveTimer); saveTimer=null;
+  try{ collect(); }catch(e){}
+  let ok=true;
+  try{ localStorage.setItem(K_DATA, JSON.stringify({slots,idx,seq,cv:cvInfo,savedAt:Date.now()})); }
+  catch(e){ ok=false; quotaWarn(); }
+  return ok;
+}
+function saveProject(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{ saveTimer=null; saveNow(); },280);
+}
+function initStore(){
+  loadCamStatus();
+  const d=readStore();
+  slots=d.slots; idx=d.idx; seq=d.seq; cvInfo=d.cv||{};
+  $('hdr-print').addEventListener('click',openPrintSheet);
+  $('hdr-reset').addEventListener('click',resetAll);
+  rebuild(true);
+  updCamCount();
+}
+async function resetAll(){
+  const n=slots.filter(s=>s&&s.src).length;
+  const ok=await pmConfirm({title:'초기화', msg:n?`사진 ${n}장과 입력 내용을 모두 지울까요? 지우면 되돌릴 수 없어요.`:'사진대지를 비울까요?', okLabel:'초기화'});
+  if(!ok)return;
+  clearTimeout(saveTimer); saveTimer=null;
+  slots=[]; idx=0; seq=0; cvInfo={};
+  try{ localStorage.removeItem(K_DATA); }catch(e){}
+  rebuild(true);
+  toast('사진대지를 초기화했어요',1800);
+}
+
+/* ── 확인 모달 ── */
+let pmOk=null,pmCancelFn=null;
+function closePm(){ $('pm-dim').classList.remove('on'); pmOk=null; pmCancelFn=null; }
+$('pm-ok').addEventListener('click',()=>{ if(pmOk)pmOk(); });
+$('pm-cancel').addEventListener('click',()=>{ const f=pmCancelFn; closePm(); if(f)f(); });
+$('pm-dim').addEventListener('click',e=>{ if(e.target===$('pm-dim')){ const f=pmCancelFn; closePm(); if(f)f(); } });
+function pmConfirm(opt){
+  return new Promise(resolve=>{
+    $('pm-title').textContent=opt.title||'';
+    $('pm-msg').textContent=opt.msg||'';
+    const okb=$('pm-ok'); okb.textContent=opt.okLabel||'확인'; okb.classList.toggle('danger',opt.danger!==false);
+    pmOk=()=>{ closePm(); resolve(true); };
+    pmCancelFn=()=>resolve(false);
+    $('pm-dim').classList.add('on');
+  });
+}
+
+/* ── 원본 저장(다운로드) ── */
+function ymd(d){
+  const t=d||new Date();
+  return `${t.getFullYear()}${String(t.getMonth()+1).padStart(2,'0')}${String(t.getDate()).padStart(2,'0')}`;
+}
+function origFilename(seqNo,ext){
+  return `${ymd()}_${String(seqNo).padStart(3,'0')}.${ext||'jpg'}`;
+}
+function autosaveOn(){ return true; }
+function triggerDownload(url,filename){
+  try{
+    const a=document.createElement('a');
+    a.href=url; a.download=filename; a.rel='noopener'; a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{ try{a.remove();}catch(e){} },1500);
+    return true;
+  }catch(e){ return false; }
+}
+function dataURLtoBlob(durl){
+  const parts=String(durl).split(',');
+  const mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/jpeg';
+  const bin=atob(parts[1]||'');
+  const len=bin.length, u8=new Uint8Array(len);
+  for(let i=0;i<len;i++)u8[i]=bin.charCodeAt(i);
+  return new Blob([u8],{type:mime});
+}
+function downloadDataURL(durl,filename){
+  let url=durl;
+  try{
+    if(window.Blob&&window.URL&&URL.createObjectURL){
+      url=URL.createObjectURL(dataURLtoBlob(durl));
+      setTimeout(()=>{ try{URL.revokeObjectURL(url);}catch(e){} },15000);
+    }
+  }catch(e){ url=durl; }
+  return triggerDownload(url,filename);
+}
+function downloadFileObj(file,filename){
+  try{
+    const url=URL.createObjectURL(file);
+    const ok=triggerDownload(url,filename);
+    setTimeout(()=>{ try{URL.revokeObjectURL(url);}catch(e){} },15000);
+    return ok;
+  }catch(e){ return false; }
+}
+function extFromFile(f){
+  const t=(f&&f.type)||'';
+  if(/png/.test(t))return 'png';
+  if(/webp/.test(t))return 'webp';
+  if(/heic|heif/.test(t))return 'heic';
+  if(/gif/.test(t))return 'gif';
+  return 'jpg';
+}
+function showLastSave(name){
+  const el=$('cam-last');
+  if(!el)return;
+  el.textContent=name?`방금 저장: ${name}`:'';
+}
+async function downloadAll(){
+  collect();
+  const list=[];
+  slots.forEach((s,i)=>{ if(s&&s.src)list.push({s,i}); });
+  if(!list.length){ toast('저장할 사진이 없어요',1800); return; }
+  const canDl=('download' in document.createElement('a'));
+  if(!canDl&&navigator.share&&navigator.canShare){
+    try{
+      const files=list.map(({s,i})=>new File([dataURLtoBlob(s.src)], origFilename(i+1,'jpg'), {type:'image/jpeg'}));
+      if(navigator.canShare({files})){ await navigator.share({files, title:`현장 사진 ${files.length}장`}); return; }
+    }catch(e){}
+  }
+  for(let k=0;k<list.length;k++){
+    const {s,i}=list[k];
+    const fname=origFilename(i+1,'jpg');
+    downloadDataURL(s.src,fname);
+    toast(`사진 저장 중… ${k+1}/${list.length}\n${fname}`,800);
+    await new Promise(r=>setTimeout(r,450));
+  }
+  toast(`${list.length}장을 ‘${ymd()}_NNN.jpg’ 이름으로 저장했어요.\nAndroid는 ‘다운로드’ 폴더에 저장됩니다.`,3200);
+}
+
+/* ── 슬롯 ── */
+function mkSlot(src,st){
+  const id='s'+(++idx);
+  const f0=(st&&st!=='양호')?st:'양호';
+  const sl={id,src:src||null,f0,f1:'현장전경',f2:'',badges:f0!=='양호'?[{}]:[]};
+  slots.push(sl);
+  return sl;
+}
+
+/* ── 파일 ── */
+/* 이미지 압축: 최대 1200px, JPEG 0.78 */
+function compressImg(src, cb){
+  const img=new Image();
+  img.onload=function(){
+    const MAX=1200;
+    let w=img.width, h=img.height;
+    if(w>MAX){h=Math.round(h*MAX/w);w=MAX;}
+    const c=document.createElement('canvas');
+    c.width=w;c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    cb(c.toDataURL('image/jpeg',0.78));
+  };
+  img.src=src;
+}
+
+function onFiles(inp){
+  const files=[...inp.files];if(!files.length)return;
+  showProg('사진 불러오는 중...');
+  updProg(0,files.length);
+  let done=0;const res=new Array(files.length);
+  const finish=()=>{
+    const ok=res.filter(Boolean);
+    if(ok.length){ ok.forEach(s=>mkSlot(s)); rebuild(); }
+    hideProg();
+    if(ok.length)toast(`${ok.length}장을 사진대지에 추가했어요`,2000);
+  };
+  files.forEach((f,i)=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      compressImg(e.target.result, compressed=>{
+        res[i]=compressed;
+        updProg(++done,files.length);
+        if(done===files.length)finish();
+      });
+    };
+    r.onerror=()=>{ updProg(++done,files.length); if(done===files.length)finish(); };
+    r.readAsDataURL(f);
+  });
+  inp.value='';
+}
+/* 휴대폰 기본 카메라(input capture)로 찍은 사진: 원본은 이름대로 저장 + 대지에 자동 추가 */
+function onCaptureFiles(inp){
+  const files=[...inp.files];if(!files.length)return;
+  inp.value='';
+  showProg('사진 불러오는 중...');
+  updProg(0,files.length);
+  let done=0;const res=new Array(files.length);
+  const savedNames=[];
+  files.forEach((f,i)=>{
+    if(autosaveOn()){
+      seq++;
+      const nm=origFilename(seq, extFromFile(f));
+      if(downloadFileObj(f,nm)){ savedNames.push(nm); showLastSave(nm); }
+    }
+    const r=new FileReader();
+    r.onload=e=>{
+      compressImg(e.target.result, compressed=>{
+        res[i]=compressed;
+        updProg(++done,files.length);
+        if(done===files.length)finish();
+      });
+    };
+    r.onerror=()=>{ updProg(++done,files.length); if(done===files.length)finish(); };
+    r.readAsDataURL(f);
+  });
+  function finish(){
+    const ok=res.filter(Boolean);
+    if(ok.length){ ok.forEach(s=>mkSlot(s,camStatus)); rebuild(); }
+    hideProg();
+    if(ok.length){
+      let m=`${ok.length}장을 사진대지에 ${camStatus==='양호'?'':`‘${camStatus}’ 상태로 `}추가했어요`;
+      if(savedNames.length)m+=`\n원본 저장: ${savedNames[0]}${savedNames.length>1?` 외 ${savedNames.length-1}장`:''}`;
+      toast(m,3000);
+    }
+  }
+}
+function onEditFile(inp){
+  if(!inp.files[0]||!editId)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    compressImg(e.target.result, compressed=>{
+      const sl=get(editId);if(sl)sl.src=compressed;rebuild();closeSh();
+    });
+  };
+  r.readAsDataURL(inp.files[0]);
+  inp.value='';
+}
+function addBlank(){collect();mkSlot(null);mkSlot(null);rebuild();}
+
+/* ── collect ── */
+function collect(){
+  slots.forEach(sl=>{
+    // 상태 input 읽기
+    const si=document.querySelector(`input.st-inp[data-sid="${sl.id}"]`);
+    if(si)sl.f0=si.value||'양호';
+    const i1=document.querySelector(`input[data-sid="${sl.id}"][data-fi="1"]`);
+    const i2=document.querySelector(`input[data-sid="${sl.id}"][data-fi="2"]`);
+    if(i1)sl.f1=i1.value||sl.f1||'현장전경';
+    if(i2)sl.f2=i2.value;
+    // 배지 위치 읽기 (복수) — 사진(photo-wrap) 기준 apex % 저장
+    const pg=document.querySelector(`.page[data-sid="${sl.id}"]`);
+    if(pg){
+      const wrap=pg.querySelector('.photo-wrap');
+      if(wrap){
+        const pr=wrap.getBoundingClientRect();
+        sl.badges=[];
+        wrap.querySelectorAll('.warn-badge-container').forEach(cont=>{
+          const tri=cont.querySelector('.warn-badge-inner');
+          const tr=tri?tri.getBoundingClientRect():cont.getBoundingClientRect();
+          // 삼각형 apex (밑변 중심)
+          const apexX=tr.left+tr.width/2;
+          const apexY=tr.top+tr.height;
+          const cr=cont.getBoundingClientRect();
+          sl.badges.push({
+            apexXPct:(apexX-pr.left)/pr.width,
+            apexYPct:(apexY-pr.top)/pr.height,
+            top:Math.round(cr.top-pr.top),
+            left:Math.round(cr.left-pr.left),
+          });
+        });
+      }
+    }
+  });
+}
+
+/* ── rebuild ── */
+function rebuild(noCollect){
+  if(!noCollect) collect();
+  document.querySelectorAll('.page').forEach(el=>el.remove());
+  slots.forEach(sl=>$('scroll').appendChild(makePage(sl)));
+  syncUI();
+  if(!noCollect) saveProject();
+}
+
+/* ── 카드 ── */
+function makePage(sl){
+  const page=document.createElement('div');
+  page.className='page';page.dataset.sid=sl.id;
+
+  // 제목 (스페이서 | 텍스트 | 컨트롤버튼)
+  const t=document.createElement('div');t.className='row-title';
+  const tsp=document.createElement('div');tsp.className='row-title-sp';
+  const ttx=document.createElement('span');ttx.className='row-title-tx';ttx.textContent='사 진 대 지';
+  const ctrl=document.createElement('div');ctrl.className='page-ctrl';
+  const ci=slots.findIndex(s=>s.id===sl.id);
+  const bUp=document.createElement('button');bUp.className='pc-btn';bUp.title='위로 이동';
+  bUp.innerHTML=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`;
+  if(ci===0)bUp.disabled=true;
+  bUp.addEventListener('click',e=>{e.stopPropagation();movePage(sl.id,-1);});
+  const bDn=document.createElement('button');bDn.className='pc-btn';bDn.title='아래로 이동';
+  bDn.innerHTML=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+  if(ci===slots.length-1)bDn.disabled=true;
+  bDn.addEventListener('click',e=>{e.stopPropagation();movePage(sl.id,1);});
+  const bDel=document.createElement('button');bDel.className='pc-btn del';bDel.title='페이지 삭제';
+  bDel.innerHTML=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+  bDel.addEventListener('click',e=>{e.stopPropagation();deletePage(sl.id);});
+  ctrl.appendChild(bUp);ctrl.appendChild(bDn);ctrl.appendChild(bDel);
+  t.appendChild(tsp);t.appendChild(ttx);t.appendChild(ctrl);
+  page.appendChild(t);
+
+  // 사진
+  const rp=document.createElement('div');rp.className='row-photo';
+  renderPhoto(rp,sl);
+
+  rp.addEventListener('click',e=>{
+    if(e.target.closest('.warn-badge-container'))return;
+    if(e.target.closest('.badge-ctrl-btn'))return;
+    const act=e.target.closest('[data-act]')?.dataset.act;
+    if(act==='del'){collect();delPh(sl.id);return;}
+    if(act==='edit'){openSh(sl.id);return;}
+    if(rp.classList.contains('show-ov')){rp.classList.remove('show-ov');}
+    else{document.querySelectorAll('.row-photo.show-ov').forEach(r=>r.classList.remove('show-ov'));rp.classList.add('show-ov');}
+  });
+  page.appendChild(rp);
+
+  // 배지 복원 (복수) — 저장된 배지만 복원, 없으면 표시 안 함
+  const isW=sl.f0&&sl.f0!=='양호';
+  const photoWrap=rp.querySelector('.photo-wrap');
+  if(isW&&photoWrap&&sl.badges&&sl.badges.length>0){
+    sl.badges.forEach(bd=>photoWrap.appendChild(makeBadgeContainer(sl,bd,photoWrap)));
+  }
+
+  page.appendChild(makeStLocRow(sl));
+  page.appendChild(makeRow(sl,'내&nbsp;용','2',sl.f2,'내용을 입력하세요'));
+  return page;
+}
+
+/* ── 사진 렌더 ── */
+function renderPhoto(rp,sl){
+  rp.innerHTML='';
+  const wrap=document.createElement('div');
+  wrap.className='photo-wrap';
+  if(sl.src){
+    const img=document.createElement('img');
+    img.className='photo-img';img.src=sl.src;
+    wrap.appendChild(img);
+  }else{
+    const d=document.createElement('div');
+    d.className='photo-empty';
+    d.innerHTML=`${camIcon(46)}<span>탭하여 사진 선택</span>`;
+    wrap.appendChild(d);
+  }
+  rp.appendChild(wrap);
+  const ov=document.createElement('div');ov.className='photo-ov';
+  ov.innerHTML=`<button class="ovb" data-act="edit">${camIcon(15)}<span>교체</span></button><button class="ovb" data-act="del" style="color:#f99">삭제</button>`;
+  rp.appendChild(ov);
+}
+
+/* ── 배지 컨테이너 (삼각형 + +/- 버튼) ── */
+function makeBadgeContainer(sl, bd, parent){
+  const wrap=document.createElement('div');
+  wrap.className='warn-badge-container';
+
+  if(bd&&bd.apexXPct!==undefined&&bd.apexYPct!==undefined){
+    // 새 포맷: apex(삼각형 꼭짓점) % 좌표 → 인쇄와 동일하게 calc 보정
+    wrap.style.left=`calc(${(bd.apexXPct*100).toFixed(3)}% - 24px)`;
+    wrap.style.top=`calc(${(bd.apexYPct*100).toFixed(3)}% - 32px)`;
+  }else if(bd&&bd.top!==undefined&&bd.left!==undefined){
+    wrap.style.top=bd.top+'px';
+    wrap.style.left=bd.left+'px';
+  }else{
+    wrap.style.top='50%';
+    wrap.style.left='50%';
+    wrap.style.transform='translate(-50%,-50%)';
+  }
+
+  // 삼각형 (드래그 핸들)
+  const tri=document.createElement('span');
+  tri.className='warn-badge-inner';
+
+  // +/- 컨트롤 버튼
+  const ctrl=document.createElement('div');
+  ctrl.className='badge-ctrl';
+
+  const bPlus=document.createElement('button');
+  bPlus.className='badge-ctrl-btn';
+  bPlus.textContent='+';
+  bPlus.addEventListener('mousedown',e=>e.stopPropagation());
+  bPlus.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+  bPlus.addEventListener('click',e=>{
+    e.stopPropagation();
+    // 현재 배지 위치에서 약간 오프셋하여 새 배지 추가 (기준: photo-wrap)
+    const pr=parent.getBoundingClientRect();
+    const wr=wrap.getBoundingClientRect();
+    const newTop=Math.round(wr.top-pr.top)+20;
+    const newLeft=Math.round(wr.left-pr.left)+20;
+    // apex % 도 함께 저장 (즉시 일관 좌표)
+    const apexX=wr.left+wr.width/2+20;
+    const apexY=wr.top+wr.height+20;
+    const newBd={
+      top:newTop,left:newLeft,
+      apexXPct:(apexX-pr.left)/pr.width,
+      apexYPct:(apexY-pr.top)/pr.height,
+    };
+    parent.appendChild(makeBadgeContainer(sl,newBd,parent));
+    saveProject();
+  });
+
+  const bMinus=document.createElement('button');
+  bMinus.className='badge-ctrl-btn';
+  bMinus.textContent='−';
+  bMinus.addEventListener('mousedown',e=>e.stopPropagation());
+  bMinus.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+  bMinus.addEventListener('click',e=>{
+    e.stopPropagation();
+    wrap.remove();
+    saveProject();
+  });
+
+  ctrl.appendChild(bPlus);
+  ctrl.appendChild(bMinus);
+  wrap.appendChild(tri);
+  wrap.appendChild(ctrl);
+
+  // 삼각형을 핸들로, wrap 전체를 이동
+  makeDraggableEl(tri,wrap);
+  return wrap;
+}
+
+/* ── 드래그 (핸들 요소 → 이동 요소 분리) ── */
+function makeDraggableEl(handle,el){
+  let sx,sy,ox,oy;
+  function start(cx,cy){
+    sx=cx;sy=cy;
+    const pr=el.parentElement.getBoundingClientRect(),br=el.getBoundingClientRect();
+    ox=br.left-pr.left;
+    oy=br.top-pr.top;
+    el.style.transform='none';
+    el.style.left=ox+'px';el.style.top=oy+'px';el.style.bottom='auto';
+  }
+  function move(cx,cy){
+    el.style.left=(ox+(cx-sx))+'px';
+    el.style.top=(oy+(cy-sy))+'px';
+  }
+  handle.addEventListener('touchstart',e=>{e.stopPropagation();const t=e.touches[0];start(t.clientX,t.clientY);},{passive:true});
+  handle.addEventListener('touchmove',e=>{e.preventDefault();e.stopPropagation();const t=e.touches[0];move(t.clientX,t.clientY);},{passive:false});
+  handle.addEventListener('touchend',()=>{saveProject();},{passive:true});
+  handle.addEventListener('mousedown',e=>{
+    e.stopPropagation();start(e.clientX,e.clientY);
+    const mm=e2=>move(e2.clientX,e2.clientY);
+    const mu=()=>{document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);saveProject();};
+    document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);
+  });
+}
+
+/* ── 상태+위치 행 ── */
+function makeStLocRow(sl){
+  const row=document.createElement('div');row.className='row-2col';
+
+  // 상태 lbl
+  const sl1=document.createElement('div');sl1.className='ri-lbl';sl1.innerHTML='상&nbsp;태';
+
+  // 상태 val
+  const sv=document.createElement('div');sv.className='ri-val';sv.style.overflow='visible';
+
+  const wrap=document.createElement('div');wrap.className='st-inp-wrap';
+
+  // 직접 타이핑 가능한 상태 입력
+  const stInp=document.createElement('input');
+  stInp.className='st-inp';
+  stInp.dataset.sid=sl.id;
+  stInp.value=sl.f0||'양호';
+  stInp.style.color=stColor(sl.f0||'양호');
+  stInp.addEventListener('input',()=>{
+    sl.f0=stInp.value;
+    stInp.style.color=stColor(stInp.value);
+    const pg=stInp.closest('.page');
+    const wrap=pg?.querySelector('.photo-wrap');
+    saveProject();
+    if(!wrap)return;
+    const isW=stInp.value&&stInp.value!=='양호';
+    if(!isW){
+      // 양호로 바뀌면 배지 모두 제거
+      wrap.querySelectorAll('.warn-badge-container').forEach(b=>b.remove());
+      sl.badges=[];
+    } else {
+      // 경고 상태가 됐는데 배지가 없으면 1개 추가
+      if(wrap.querySelectorAll('.warn-badge-container').length===0){
+        wrap.appendChild(makeBadgeContainer(sl,{},wrap));
+      }
+    }
+  });
+
+  // ▼ 드롭다운 토글
+  const tog=document.createElement('button');
+  tog.className='st-drop-toggle';
+  tog.innerHTML='▼';
+
+  // 드롭다운 메뉴
+  const drop=document.createElement('div');drop.className='st-drop';
+  ST.forEach(opt=>{
+    const item=document.createElement('div');
+    item.className=`st-opt ${opt.c}${sl.f0===opt.v?' sel':''}`;
+    item.innerHTML=`${opt.v}<span class="opt-ck">✓</span>`;
+    item.addEventListener('click',e=>{
+      e.stopPropagation();
+      sl.f0=opt.v;
+      stInp.value=opt.v;
+      stInp.style.color=stColor(opt.v);
+      drop.querySelectorAll('.st-opt').forEach(d=>d.classList.remove('sel'));
+      item.classList.add('sel');
+      drop.classList.remove('open');
+      saveProject();
+      const pg=stInp.closest('.page');
+      const wrap=pg?.querySelector('.photo-wrap');
+      if(!wrap)return;
+      const w=opt.v!=='양호';
+      if(w){
+        if(wrap.querySelectorAll('.warn-badge-container').length===0){
+          wrap.appendChild(makeBadgeContainer(sl,{},wrap));
+        }
+      } else {
+        wrap.querySelectorAll('.warn-badge-container').forEach(b=>b.remove());
+        sl.badges=[];
+      }
+    });
+    drop.appendChild(item);
+  });
+
+  tog.addEventListener('click',e=>{
+    e.stopPropagation();
+    document.querySelectorAll('.st-drop.open').forEach(d=>{if(d!==drop)d.classList.remove('open');});
+    drop.classList.toggle('open');
+  });
+
+  wrap.appendChild(stInp);wrap.appendChild(tog);
+  sv.appendChild(wrap);sv.appendChild(drop);
+
+  // 구분선
+  const dv=document.createElement('div');dv.className='col-div';
+
+  // 위치 lbl
+  const ll=document.createElement('div');ll.className='ri-lbl';ll.style.borderLeft='none';ll.innerHTML='위&nbsp;치';
+
+  // 위치 val
+  const lv=document.createElement('div');lv.className='ri-val';
+  const linp=document.createElement('input');
+  linp.dataset.sid=sl.id;linp.dataset.fi='1';
+  linp.value=sl.f1||'현장전경';
+  linp.addEventListener('input',()=>{
+    sl.f1=linp.value;
+    propagateLoc(sl.id,linp.value);
+    saveProject();
+  });
+  lv.appendChild(linp);
+
+  row.appendChild(sl1);row.appendChild(sv);row.appendChild(dv);row.appendChild(ll);row.appendChild(lv);
+  return row;
+}
+
+/* ── 위치 자동 전파: 수정한 카드 아래 모든 카드에 같은 값 반영 ── */
+function propagateLoc(fromId,val){
+  const i=slots.findIndex(s=>s.id===fromId);
+  if(i<0)return;
+  for(let k=i+1;k<slots.length;k++){
+    slots[k].f1=val;
+    // 화면에 표시 중인 해당 카드의 위치 input 도 동기화
+    const inp=document.querySelector(`.page[data-sid="${slots[k].id}"] input[data-fi="1"]`);
+    if(inp)inp.value=val;
+  }
+}
+function makeRow(sl,lbl,fi,val,ph){
+  const row=document.createElement('div');row.className='row-info';
+  row.innerHTML=`<div class="ri-lbl">${lbl}</div><div class="ri-val"><input data-sid="${sl.id}" data-fi="${fi}" value="${esc(val)}" placeholder="${ph}" oninput="sf(this)"></div>`;
+  return row;
+}
+function sf(inp){const sl=get(inp.dataset.sid);if(sl){if(inp.dataset.fi==='1')sl.f1=inp.value;else sl.f2=inp.value;saveProject();}}
+
+/* ── 페이지 이동·삭제 (카드 직접 버튼) ── */
+function movePage(id,d){
+  collect();
+  const i=slots.findIndex(s=>s.id===id),j=i+d;
+  if(j<0||j>=slots.length)return;
+  [slots[i],slots[j]]=[slots[j],slots[i]];
+  rebuild();
+  requestAnimationFrame(()=>{
+    const el=document.querySelector(`.page[data-sid="${id}"]`);
+    if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+}
+function deletePage(id){collect();slots=slots.filter(s=>s.id!==id);rebuild();}
+function reverseAll(){if(slots.length<2)return;collect();slots.reverse();rebuild();}
+
+/* ── 삭제·이동 ── */
+function delPh(id){const sl=get(id);if(sl){sl.src=null;rebuild();}}
+function doDelPh(){if(editId){const sl=get(editId);if(sl){slots=slots.filter(s=>s.id!==editId);rebuild();}closeSh();}}
+function doMv(d){
+  if(!editId)return;collect();
+  const i=slots.findIndex(s=>s.id===editId),j=i+d;
+  if(j<0||j>=slots.length)return;
+  [slots[i],slots[j]]=[slots[j],slots[i]];rebuild();closeSh();
+}
+
+/* ── 시트 ── */
+function openSh(id){editId=id;const sl=get(id);$('sh-thumb').innerHTML=sl?.src?`<img src="${sl.src}">`:`<span style="color:#555;display:flex">${camIcon(46)}</span>`;$('dim').classList.add('on');}
+function closeSh(){$('dim').classList.remove('on');editId=null;}
+$('dim').addEventListener('click',e=>{if(e.target===$('dim'))closeSh();});
+document.addEventListener('click',()=>document.querySelectorAll('.st-drop.open').forEach(d=>d.classList.remove('open')));
+
+function showProg(lbl){
+  const o=$('prog-ov');o.style.display='flex';
+  $('prog-lbl').textContent=lbl;
+  $('prog-bar').style.width='0%';
+  $('prog-cnt').textContent='';
+}
+function updProg(done,total){
+  $('prog-bar').style.width=Math.round(done/total*100)+'%';
+  $('prog-cnt').textContent=done+' / '+total;
+}
+function hideProg(){
+  $('prog-bar').style.width='100%';
+  setTimeout(()=>{$('prog-ov').style.display='none';},350);
+}
+
+function syncUI(){
+  $('guide').style.display=slots.length?'none':'flex';
+  $('hdr-cnt').textContent=slots.length?`${Math.ceil(slots.length/2)}장`:'';
+  updCamCount();
+  updCamStat();
+}
+
+/* ══════════════════
+   인앱 카메라 (getUserMedia)
+══════════════════ */
+const cam={
+  open:false, starting:false, flipBusy:false,
+  stream:null, track:null, facing:'environment',
+  zoom:1, dig:1, hwZoom:false, zoomCaps:null, hwApplied:1, hwPending:null, hwBusy:false,
+  caps:{}, torchOn:false, newIds:[], tray:[]
+};
+let camFocusTimer=null, camAfTimer=null, pinchGuard=0;
+
+/* 촬영 상태 선택 (양호/시정조치/주의) — 마지막 선택 유지 */
+const CAM_STATUSES=['양호','시정조치','주의'];
+let camStatus='양호';
+function loadCamStatus(){
+  try{ const v=localStorage.getItem(K_CAMST); if(v&&CAM_STATUSES.indexOf(v)!==-1)camStatus=v; }catch(e){}
+  syncCamStatusUI();
+}
+function setCamStatus(v){
+  if(CAM_STATUSES.indexOf(v)===-1)return;
+  camStatus=v;
+  try{ localStorage.setItem(K_CAMST,v); }catch(e){}
+  syncCamStatusUI();
+}
+function syncCamStatusUI(){
+  document.querySelectorAll('#cam-statusrow .cam-st').forEach(b=>{
+    const on=b.dataset.st===camStatus;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  updCamSaveInfo();
+}
+function statusCounts(){
+  const c={양호:0,시정조치:0,주의:0,권고사항:0,기타:0};
+  slots.forEach(s=>{
+    const v=(s&&s.f0)||'양호';
+    if(v==='양호')c.양호++;
+    else if(v==='시정조치')c.시정조치++;
+    else if(v==='주의')c.주의++;
+    else if(v==='권고사항')c.권고사항++;
+    else c.기타++;
+  });
+  return c;
+}
+function updCamStat(pulse){
+  const el=$('cam-stat');
+  if(!el)return;
+  const c=statusCounts();
+  let t=`양호 ${c.양호} · 시정조치 ${c.시정조치}`;
+  if(c.주의)t+=` · 주의 ${c.주의}`;
+  if(c.권고사항)t+=` · 권고사항 ${c.권고사항}`;
+  el.textContent=t;
+  el.classList.toggle('has-warn',(c.시정조치+c.주의+c.권고사항+c.기타)>0);
+  if(pulse){ el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); setTimeout(()=>el.classList.remove('pulse'),620); }
+}
+function updCamCount(){
+  const el=$('cam-cnt');
+  if(el)el.textContent=`사진 ${slots.length}장`;
+  updCamStat();
+}
+function updCamSaveInfo(){
+  const el=$('cam-saveinfo');
+  if(!el)return;
+  el.innerHTML=`촬영 상태 <b>${escH(camStatus)}</b> · 원본 자동 저장 <code>${ymd()}_NNN.jpg</code><span class="sub">촬영하면 사진대지에 바로 추가하고 임시저장합니다</span><span class="last" id="cam-last"></span>`;
+}
+function applyVideoTransform(){
+  const v=$('cam-video');
+  const t=[];
+  if(cam.facing==='user')t.push('scaleX(-1)');
+  if(cam.dig&&Math.abs(cam.dig-1)>0.001)t.push(`scale(${cam.dig.toFixed(3)})`);
+  v.style.transform=t.length?t.join(' '):'none';
+}
+function syncZoomUI(){
+  const z=cam.zoom;
+  $('cam-zoom').value=String(z);
+  $('cam-zlbl').textContent=z.toFixed(1)+'x';
+  document.querySelectorAll('#cam-chips .cam-chip').forEach(b=>{
+    b.classList.toggle('on',Math.abs(z-(+b.dataset.z))<0.05);
+  });
+}
+/* 촬영 순간 트레이로 날아오는 썸네일 */
+function renderTray(pop){
+  const tray=$('cam-tray'); if(!tray)return;
+  tray.innerHTML='';
+  if(!cam.tray.length){
+    const ph=document.createElement('div'); ph.id='cam-tray-ph';
+    ph.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CAM_SVG_INNER+'</svg>';
+    tray.appendChild(ph);
+    return;
+  }
+  cam.tray.slice(0,3).forEach((t,i)=>{
+    const d=document.createElement('div');
+    d.className='tray-tile'+(i===0?'':' t'+i)+(pop&&i===0?' pop':'');
+    if(t.st==='시정조치')d.style.borderColor='#ff8b7a';
+    else if(t.st==='주의')d.style.borderColor='#f4b400';
+    const img=document.createElement('img'); img.src=t.src; img.alt='';
+    d.appendChild(img); tray.appendChild(d);
+  });
+}
+function pushTray(src,st){
+  cam.tray.unshift({src,st});
+  if(cam.tray.length>3)cam.tray.length=3;
+  renderTray(true);
+}
+function initTrayFromSlots(){
+  cam.tray=slots.filter(s=>s&&s.src).slice(-3).reverse().map(s=>({src:s.src,st:s.f0||'양호'}));
+  renderTray(false);
+}
+function flyToTray(src){
+  const trayEl=$('cam-tray'); if(!trayEl)return;
+  const tr=trayEl.getBoundingClientRect();
+  if(!tr.width){ pushTray(src,camStatus); return; }
+  const cx=window.innerWidth/2, cy=Math.round(window.innerHeight*0.42);
+  const size=Math.max(84,Math.min(128,Math.round(window.innerWidth*0.32)));
+  const fly=document.createElement('div');
+  fly.className='cam-fly';
+  fly.style.width=size+'px'; fly.style.height=size+'px';
+  fly.style.left=cx+'px'; fly.style.top=cy+'px';
+  fly.style.transform='translate(-50%,-50%)';
+  const img=document.createElement('img'); img.src=src; img.alt='';
+  fly.appendChild(img);
+  $('cam').appendChild(fly);
+  const tx=tr.left+tr.width/2-2-cx, ty=tr.top+tr.height/2-2-cy;
+  const sc=46/size;
+  let done=false;
+  const land=()=>{ if(done)return; done=true; try{fly.remove();}catch(e){} pushTray(src,camStatus); };
+  if(typeof fly.animate==='function'){
+    const a=fly.animate([
+      {transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1},
+      {transform:`translate(-50%,-50%) translate(${(tx*0.55).toFixed(1)}px,${(ty*0.5).toFixed(1)}px) scale(${(sc*1.5).toFixed(3)}) rotate(-5deg)`,opacity:1,offset:.58},
+      {transform:`translate(-50%,-50%) translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${(sc*0.94).toFixed(3)}) rotate(0deg)`,opacity:1,offset:.84},
+      {transform:`translate(-50%,-50%) translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${(sc*1.12).toFixed(3)}) rotate(0deg)`,opacity:1,offset:.92},
+      {transform:`translate(-50%,-50%) translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(0deg)`,opacity:1}
+    ],{duration:540,easing:'cubic-bezier(.32,.72,.36,1)'});
+    a.onfinish=land; a.oncancel=land;
+    setTimeout(land,760);
+  }else{
+    setTimeout(land,160);
+  }
+}
+function resetCamUI(){
+  cam.torchOn=false; cam.zoom=1; cam.dig=1;
+  $('cam-torch').classList.remove('on'); $('cam-torch').hidden=true;
+  renderTray(false);
+  $('cam-focus').classList.remove('on');
+  $('cam-flash').classList.remove('on');
+  $('cam-loading').classList.add('on');
+  $('cam-video').style.transform='none';
+  syncZoomUI(); syncCamStatusUI(); updCamCount(); updCamSaveInfo();
+}
+function requestHwZoom(hw){
+  cam.hwPending=hw;
+  if(cam.hwBusy)return;
+  (async()=>{
+    cam.hwBusy=true;
+    while(cam.hwPending!==null&&cam.track&&cam.hwZoom){
+      const t=cam.hwPending; cam.hwPending=null;
+      try{
+        await cam.track.applyConstraints({advanced:[{zoom:t}]});
+        cam.hwApplied=t;
+      }catch(e){
+        // 하드웨어 줌 실패 → 디지털 폴백
+        cam.hwZoom=false; cam.zoomCaps=null; cam.hwApplied=1; cam.hwPending=null;
+        cam.dig=cam.zoom; applyVideoTransform();
+        break;
+      }
+    }
+    cam.hwBusy=false;
+  })();
+}
+function applyZoom(z){
+  z=Math.max(1,Math.min(3,Math.round((+z||1)*100)/100));
+  cam.zoom=z;
+  let hw=1, dig=z;
+  const c=cam.zoomCaps;
+  if(cam.hwZoom&&c&&typeof c.max==='number'&&c.max>1.001){
+    const mn=(typeof c.min==='number')?c.min:1;
+    hw=Math.min(c.max,Math.max(mn,z));
+    dig=z/hw;
+  }
+  cam.dig=dig;
+  applyVideoTransform();
+  syncZoomUI();
+  if(cam.hwZoom&&cam.track&&Math.abs(hw-cam.hwApplied)>0.001){
+    requestHwZoom(hw);
+  }
+}
+function stopStream(){
+  if(cam.stream){
+    try{ cam.stream.getTracks().forEach(t=>{ try{t.stop();}catch(e){} }); }catch(e){}
+  }
+  cam.stream=null; cam.track=null; cam.hwPending=null; cam.hwBusy=false;
+  cam.torchOn=false;
+  const tb=$('cam-torch'); if(tb){ tb.classList.remove('on'); tb.hidden=true; }
+  const v=$('cam-video');
+  if(v){ try{ v.pause(); }catch(e){} try{ v.srcObject=null; }catch(e){} }
+  clearTimeout(camAfTimer);
+}
+async function startStream(facing){
+  const base={audio:false,video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}}};
+  let stream;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia(base);
+  }catch(e){
+    if(e&&(e.name==='OverconstrainedError'||e.name==='ConstraintNotSatisfiedError'||e.name==='TypeError')){
+      stream=await navigator.mediaDevices.getUserMedia({audio:false,video:true});
+    }else{ throw e; }
+  }
+  if(!cam.open){
+    try{ stream.getTracks().forEach(t=>{ try{t.stop();}catch(e){} }); }catch(e){}
+    return;
+  }
+  stopStream();
+  cam.stream=stream;
+  cam.facing=facing;
+  cam.track=stream.getVideoTracks()[0]||null;
+  cam.caps={};
+  if(cam.track){
+    try{ cam.caps=(typeof cam.track.getCapabilities==='function'?cam.track.getCapabilities():{})||{}; }catch(e){ cam.caps={}; }
+  }
+  const zc=cam.caps.zoom;
+  cam.hwZoom=!!(zc&&typeof zc.max==='number'&&zc.max>1.001);
+  cam.zoomCaps=cam.hwZoom?zc:null;
+  cam.hwApplied=1; cam.hwPending=null; cam.hwBusy=false;
+  const v=$('cam-video');
+  v.srcObject=stream;
+  try{ await v.play(); }catch(e){}
+  $('cam-torch').hidden=!(cam.caps.torch===true);
+  $('cam-loading').classList.remove('on');
+  applyZoom(1);
+  updCamCount(); updCamSaveInfo();
+}
+function closeCamUI(){
+  $('cam').classList.remove('on');
+  $('cam').setAttribute('aria-hidden','true');
+  $('cam-loading').classList.remove('on');
+}
+const HTTPS_HINT='로컬 파일에서는 브라우저 보안상 카메라가 막힐 수 있어요.\n아래 웹 주소(HTTPS)로 열어 주세요\n'+LIVE_URL;
+function isInsecureCtx(){ return location.protocol==='file:' || window.isSecureContext===false; }
+async function openCamera(){
+  if(cam.open||cam.starting)return;
+  const md=navigator.mediaDevices;
+  if(!md||typeof md.getUserMedia!=='function'){
+    toast(HTTPS_HINT,4200);
+    openNativeCam(true);
+    return;
+  }
+  cam.starting=true; cam.open=true;
+  cam.facing='environment'; cam.zoom=1; cam.dig=1;
+  cam.hwZoom=false; cam.zoomCaps=null; cam.hwApplied=1; cam.hwPending=null; cam.hwBusy=false;
+  cam.newIds=[];
+  initTrayFromSlots();
+  resetCamUI();
+  $('cam').classList.add('on');
+  $('cam').setAttribute('aria-hidden','false');
+  try{
+    await startStream('environment');
+    if(!cam.open){ stopStream(); return; }
+    cam.starting=false;
+  }catch(err){
+    cam.open=false; cam.starting=false;
+    stopStream(); closeCamUI();
+    if(isInsecureCtx()){
+      toast(HTTPS_HINT,4200);
+      openNativeCam(true);
+      return;
+    }
+    let msg='인앱 카메라를 열 수 없어 기본 카메라로 전환합니다';
+    if(err&&err.name==='NotAllowedError')msg='카메라 권한이 없어 기본 카메라로 전환합니다\n브라우저 주소창의 카메라 권한을 허용하면 인앱 카메라도 쓸 수 있어요';
+    else if(err&&err.name==='NotFoundError'||err&&err.name==='DevicesNotFoundError')msg='카메라를 찾지 못해 기본 카메라로 전환합니다';
+    else if(err&&err.name==='NotReadableError')msg='카메라를 사용할 수 없어 기본 카메라로 전환합니다';
+    toast(msg,3200);
+    openNativeCam(true);
+  }
+}
+function closeCamera(){
+  cam.open=false; cam.starting=false;
+  stopStream();
+  closeCamUI();
+  saveProject();
+}
+/* 촬영 종료 → 대지 완성: 스트림 정리 + 사진대지 반영 + 인쇄 버튼으로 포커스 */
+function finishCamera(){
+  cam.open=false; cam.starting=false;
+  stopStream();
+  closeCamUI();
+  rebuild();
+  saveNow();
+  const c=statusCounts();
+  const parts=[`양호 ${c.양호}장`,`시정조치 ${c.시정조치}장`];
+  if(c.주의)parts.push(`주의 ${c.주의}장`);
+  if(c.권고사항)parts.push(`권고사항 ${c.권고사항}장`);
+  const n=cam.newIds.length;
+  const lastId=n?cam.newIds[n-1]:null;
+  cam.newIds=[];
+  toast(`${parts.join(' · ')} → 사진대지 작성 완료!`+(n?`\n새 사진 ${n}장이 대지에 반영됐어요. ‘출력’ 버튼으로 PDF로 저장하세요.`:'\n‘출력’ 버튼으로 PDF로 저장하세요.'),3600);
+  requestAnimationFrame(()=>{
+    const el=lastId?document.querySelector(`.page[data-sid="${lastId}"]`):null;
+    if(el){ try{ el.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){ try{el.scrollIntoView();}catch(e2){} } }
+    const pb=$('hdr-print');
+    if(pb){
+      pb.classList.remove('glow'); void pb.offsetWidth; pb.classList.add('glow');
+      try{ pb.focus({preventScroll:true}); }catch(e){ try{pb.focus();}catch(e2){} }
+      setTimeout(()=>pb.classList.remove('glow'),2700);
+    }
+  });
+}
+function openNativeCam(skipToast){
+  // 인앱 스트림을 먼저 멈추고 휴대폰 기본 카메라(input capture) 호출
+  cam.open=false; cam.starting=false;
+  stopStream();
+  closeCamUI();
+  if(!skipToast) toast(`기본 카메라로 전환합니다 · ‘${camStatus}’ 상태로 사진대지에 추가됩니다`,2400);
+  try{ $('file-cap').click(); }catch(e){}
+}
+async function flipCamera(){
+  if(cam.flipBusy||!cam.open)return;
+  cam.flipBusy=true;
+  const prev=cam.facing;
+  const target=prev==='environment'?'user':'environment';
+  try{
+    stopStream();
+    cam.zoom=1; cam.dig=1; cam.hwZoom=false; cam.zoomCaps=null; cam.hwApplied=1;
+    await startStream(target);
+  }catch(e){
+    try{ await startStream(prev); }catch(e2){ toast('카메라를 전환할 수 없어요',2200); }
+  }finally{
+    cam.flipBusy=false;
+    applyVideoTransform();
+    syncZoomUI();
+  }
+}
+async function toggleTorch(){
+  if(!cam.track)return;
+  const next=!cam.torchOn;
+  try{
+    await cam.track.applyConstraints({advanced:[{torch:next}]});
+    cam.torchOn=next;
+    $('cam-torch').classList.toggle('on',next);
+  }catch(e){
+    toast('이 기기에서는 플래시를 켤 수 없어요',1800);
+  }
+}
+function camFocusAt(cx,cy){
+  const tap=$('cam-tap'); const r=tap.getBoundingClientRect();
+  const px=cx-r.left, py=cy-r.top;
+  if(px<0||py<0||px>r.width||py>r.height)return;
+  const f=$('cam-focus');
+  f.style.left=px+'px'; f.style.top=py+'px';
+  f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+  clearTimeout(camFocusTimer);
+  camFocusTimer=setTimeout(()=>f.classList.remove('on'),950);
+  let nx=Math.max(0,Math.min(1,px/r.width));
+  let ny=Math.max(0,Math.min(1,py/r.height));
+  if(cam.facing==='user')nx=1-nx;
+  const t=cam.track; if(!t)return;
+  const caps=cam.caps||{};
+  const modes=Array.isArray(caps.focusMode)?caps.focusMode:[];
+  const canSingle=modes.indexOf('single-shot')!==-1;
+  const canManual=modes.indexOf('manual')!==-1;
+  const canCont=modes.indexOf('continuous')!==-1;
+  if((canSingle||canManual)&&typeof t.applyConstraints==='function'){
+    try{
+      const adv={pointsOfInterest:[{x:+nx.toFixed(3),y:+ny.toFixed(3)}]};
+      if(canSingle)adv.focusMode='single-shot';
+      Promise.resolve(t.applyConstraints({advanced:[adv]})).then(()=>{
+        clearTimeout(camAfTimer);
+        if(canCont){
+          camAfTimer=setTimeout(()=>{
+            if(!cam.open||!cam.track)return;
+            try{ Promise.resolve(cam.track.applyConstraints({advanced:[{focusMode:'continuous'}]})).catch(()=>{}); }catch(e){}
+          },1500);
+        }
+      }).catch(()=>{});
+    }catch(e){}
+  }
+}
+let shutBusy=false;
+function shoot(){
+  if(shutBusy||!cam.open)return;
+  const v=$('cam-video');
+  const vw=v.videoWidth, vh=v.videoHeight;
+  if(!vw||!vh){ toast('카메라 화면을 준비 중이에요. 잠시 후 다시 눌러 주세요',1800); return; }
+  shutBusy=true; setTimeout(()=>{ shutBusy=false; },350);
+  const fl=$('cam-flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
+  const d=(cam.dig&&cam.dig>1)?cam.dig:1;
+  const sw=vw/d, sh=vh/d, sx=(vw-sw)/2, sy=(vh-sh)/2;
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(sw)); c.height=Math.max(1,Math.round(sh));
+  const ctx=c.getContext('2d');
+  if(cam.facing==='user'){ ctx.translate(c.width,0); ctx.scale(-1,1); }
+  ctx.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
+  let full=null;
+  try{ full=c.toDataURL('image/jpeg',0.92); }catch(e){ toast('사진을 저장하지 못했어요',1800); return; }
+  seq++;
+  const nm=origFilename(seq,'jpg');
+  downloadDataURL(full,nm);
+  showLastSave(nm);
+  flyToTray(full);
+  compressImg(full, comp=>{
+    const sl=mkSlot(comp,camStatus);
+    rebuild();
+    saveNow();
+    updCamCount();
+    updCamStat(true);
+    if($('cam-last')) showLastSave(nm);
+    if(sl){
+      const num=slots.filter(s=>s&&s.src).length;
+      toast(`사진대지에 저장됨 · ${camStatus} (#${num})`,1800);
+    }
+  });
+}
+function camPinchDist(t){
+  const dx=t[0].clientX-t[1].clientX, dy=t[0].clientY-t[1].clientY;
+  return Math.sqrt(dx*dx+dy*dy)||1;
+}
+(function bindCam(){
+  const tap=$('cam-tap');
+  let pinch=null;
+  tap.addEventListener('touchstart',e=>{
+    if(e.touches.length===2){
+      pinch={d:camPinchDist(e.touches), z:cam.zoom};
+      e.preventDefault();
+    }
+  },{passive:false});
+  tap.addEventListener('touchmove',e=>{
+    if(pinch&&e.touches.length===2){
+      e.preventDefault();
+      const ratio=camPinchDist(e.touches)/pinch.d;
+      applyZoom(pinch.z*ratio);
+    }
+  },{passive:false});
+  tap.addEventListener('touchend',e=>{
+    if(pinch){ if(e.touches.length<2)pinch=null; pinchGuard=Date.now()+120; }
+  },{passive:true});
+  tap.addEventListener('touchcancel',()=>{ pinch=null; pinchGuard=Date.now()+120; },{passive:true});
+  tap.addEventListener('click',e=>{
+    if(Date.now()<pinchGuard)return;
+    camFocusAt(e.clientX,e.clientY);
+  });
+  document.querySelectorAll('#cam-chips .cam-chip').forEach(b=>{
+    b.addEventListener('click',()=>applyZoom(+b.dataset.z));
+  });
+  document.querySelectorAll('#cam-statusrow .cam-st').forEach(b=>{
+    b.addEventListener('click',()=>setCamStatus(b.dataset.st));
+  });
+  $('cam-zoom').addEventListener('input',e=>applyZoom(e.target.value));
+  $('cam-finish').addEventListener('click',finishCamera);
+  $('cam-sys').addEventListener('click',()=>openNativeCam());
+  $('cam-flip').addEventListener('click',flipCamera);
+  $('cam-torch').addEventListener('click',toggleTorch);
+  $('cam-shutter').addEventListener('click',shoot);
+})();
+
+/* ══════════════════
+   인쇄 시트 (표지 선택)
+══════════════════ */
+let coverType=''; // '', 'as', 'end', 'ot'
+const COVER_TITLES={
+  as:'A S 점 검 보 고 서',
+  end:'엔 딩 보 고 서',
+  ot:'특 근 보 고 서',
+};
+
+function openPrintSheet(){
+  collect();
+  if(!slots.length){alert('사진대지 내용이 없어요.');return;}
+  // 저장된 표지 정보 복원
+  const saved=(cvInfo&&typeof cvInfo==='object')?cvInfo:{};
+  $('cv-site').value=saved.site||'';
+  $('cv-by').value=saved.by||'';
+  coverType=saved.type||'';
+  // 날짜 기본값: 오늘
+  const t=new Date();
+  const y=t.getFullYear();
+  const m=String(t.getMonth()+1).padStart(2,'0');
+  const d=String(t.getDate()).padStart(2,'0');
+  $('cv-date').value=saved.date||`${y}-${m}-${d}`;
+  // 파일명 기본값: 사진대지_YYYYMMDD
+  $('cv-fname').value=saved.fname||`사진대지_${y}${m}${d}`;
+  // 옵션 UI 동기화
+  document.querySelectorAll('#cv-opts .cv-opt').forEach(b=>{
+    b.classList.toggle('sel',(b.dataset.cv||'')===coverType);
+  });
+  $('cv-fields').style.display=coverType?'flex':'none';
+  $('print-dim').classList.add('on');
+}
+function closePrintSheet(){$('print-dim').classList.remove('on');}
+
+document.addEventListener('click',e=>{
+  const opt=e.target.closest('#cv-opts .cv-opt');
+  if(!opt)return;
+  coverType=opt.dataset.cv||'';
+  document.querySelectorAll('#cv-opts .cv-opt').forEach(b=>b.classList.toggle('sel',b===opt));
+  $('cv-fields').style.display=coverType?'flex':'none';
+});
+$('print-dim').addEventListener('click',e=>{
+  if(e.target===$('print-dim'))closePrintSheet();
+});
+
+/* ══════════════════
+   인쇄
+══════════════════ */
+function doPrint(){
+  collect();
+  if(!slots.length){alert('사진대지 내용이 없어요.');return;}
+
+  // 표지 정보 수집·저장
+  const cvSite=$('cv-site')?.value.trim()||'';
+  const cvDate=$('cv-date')?.value||'';
+  const cvBy=$('cv-by')?.value.trim()||'';
+  // 저장 파일명 (확장자 제거, 금지문자 치환)
+  let cvFname=($('cv-fname')?.value||'').trim().replace(/\.(pdf|html?)$/i,'').replace(/[\\\/:*?"<>|]/g,'_');
+  if(!cvFname)cvFname='사진대지';
+  cvInfo={site:cvSite,date:cvDate,by:cvBy,type:coverType,fname:cvFname};
+  saveNow();
+  closePrintSheet();
+
+  const e2=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+  function stColorPrint(v){
+    if(!v||v==='양호')return '#1a7a2a';
+    if(v==='주의')return '#c76a00';
+    if(v==='시정조치'||v==='권고사항')return '#c03010';
+    return '#111';
+  }
+
+  function fmtDate(d){
+    if(!d)return '';
+    const m=d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m?`${m[1]}년 ${parseInt(m[2],10)}월 ${parseInt(m[3],10)}일`:d;
+  }
+
+  /* ── 표지 페이지 ── */
+  function coverHtml(type){
+    if(!type||!COVER_TITLES[type])return '';
+    return `<div class="a4 cover">
+  <div class="cv-top">
+    <div class="cv-brand">더 존 하 우 징</div>
+    <div class="cv-brand-en">DUZON HOUSING</div>
+  </div>
+  <div class="cv-mid">
+    <div class="cv-title">${COVER_TITLES[type]}</div>
+  </div>
+  <div class="cv-meta">
+    <div><span>현 장 명</span><span>${e2(cvSite)}</span></div>
+    <div><span>작 성 일</span><span>${e2(fmtDate(cvDate))}</span></div>
+    <div><span>작 성 자</span><span>${e2(cvBy)}</span></div>
+  </div>
+  <div class="cv-bot">
+    <div class="cv-line"></div>
+    <div class="cv-foot">D U Z O N &nbsp; H O U S I N G &nbsp; C O .</div>
+  </div>
+</div>`;
+  }
+
+  function cardHtml(sl){
+    const isWarn=sl.f0&&sl.f0!=='양호';
+    const sc=stColorPrint(sl.f0||'양호');
+    const fw=isWarn?700:400;
+
+    let bh='';
+    if(isWarn&&sl.badges&&sl.badges.length>0){
+      bh=sl.badges.map(bd=>{
+        const ps=(bd.apexXPct!==undefined&&bd.apexYPct!==undefined)
+          ?`top:calc(${(bd.apexYPct*100).toFixed(3)}% - 32px);left:calc(${(bd.apexXPct*100).toFixed(3)}% - 24px);`
+          :(bd.topPct!==undefined&&bd.leftPct!==undefined)
+          ?`top:${(bd.topPct*100).toFixed(2)}%;left:${(bd.leftPct*100).toFixed(2)}%;`
+          :`top:calc(50% - 16px);left:calc(50% - 24px);`;
+        return `<span style="position:absolute;${ps}display:block;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-top:32px solid #FF0000;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));z-index:10;"></span>`;
+      }).join('');
+    }
+
+    const ph=sl.src
+      ?`<div style="position:relative;width:70%;aspect-ratio:4/3;">
+          <img src="${sl.src}" style="display:block;width:100%;height:100%;object-fit:cover;">
+          ${bh}
+        </div>`
+      :`<div style="position:relative;width:60%;aspect-ratio:4/3;background:#eee;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:9pt;">사진 없음${bh}</div>`;
+
+    return `<div style="width:100%;height:100%;border:1.5px solid #333;box-sizing:border-box;display:flex;flex-direction:column;">
+  <div style="height:9mm;flex-shrink:0;border-bottom:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:11pt;font-weight:700;letter-spacing:.6em;font-family:sans-serif;">사 진 대 지</div>
+  <div style="flex:1;min-height:0;border-bottom:1.5px solid #333;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+    ${ph}
+  </div>
+  <div style="height:9mm;flex-shrink:0;border-bottom:1.5px solid #333;display:flex;align-items:stretch;">
+    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">상&nbsp;태</div>
+    <div style="flex:1;border-right:1.5px solid #333;display:flex;align-items:center;padding:0 3mm;font-size:10pt;font-weight:${fw};color:${sc};font-family:sans-serif;">${e2(sl.f0||'양호')}</div>
+    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">위&nbsp;치</div>
+    <div style="flex:1;display:flex;align-items:center;padding:0 3mm;font-size:10pt;font-family:sans-serif;">${e2(sl.f1)}</div>
+  </div>
+  <div style="height:9mm;flex-shrink:0;display:flex;align-items:stretch;">
+    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">내&nbsp;용</div>
+    <div style="flex:1;display:flex;align-items:center;padding:0 3mm;font-size:10pt;font-family:sans-serif;">${e2(sl.f2)}</div>
+  </div>
+</div>`;
+  }
+
+  function emptyCard(){
+    return `<div style="width:100%;height:100%;border:1.5px solid #333;box-sizing:border-box;display:flex;flex-direction:column;">
+  <div style="height:9mm;flex-shrink:0;border-bottom:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:11pt;font-weight:700;letter-spacing:.6em;font-family:sans-serif;">사 진 대 지</div>
+  <div style="flex:1;min-height:0;border-bottom:1.5px solid #333;"></div>
+  <div style="height:9mm;flex-shrink:0;border-bottom:1.5px solid #333;display:flex;align-items:stretch;">
+    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">상&nbsp;태</div>
+    <div style="flex:1;border-right:1.5px solid #333;"></div>
+    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">위&nbsp;치</div>
+    <div style="flex:1;"></div>
+  </div>
+  <div style="height:9mm;flex-shrink:0;display:flex;align-items:stretch;">
+    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">내&nbsp;용</div>
+    <div style="flex:1;"></div>
+  </div>
+</div>`;
+  }
+
+  const pairs=[];
+  for(let i=0;i<slots.length;i+=2) pairs.push([slots[i],slots[i+1]||null]);
+  const pages=pairs.map(p=>`
+<div class="a4">
+  <div class="cards">
+    <div class="cw">${cardHtml(p[0])}</div>
+    <div class="gap"></div>
+    <div class="cw">${p[1]?cardHtml(p[1]):emptyCard()}</div>
+  </div>
+</div>`).join('');
+
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8">
+<title>${e2(cvFname)}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#666;font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;display:flex;flex-direction:column;align-items:center;padding:10mm 0;gap:10mm;}
+  .a4{width:190mm;height:287mm;background:#fff;display:flex;flex-direction:column;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.5);flex-shrink:0;overflow:hidden;}
+  .cards{width:190mm;height:287mm;display:flex;flex-direction:column;justify-content:center;}
+  .cw{width:100%;height:131mm;flex-shrink:0;overflow:hidden;}
+  .gap{width:100%;height:5mm;background:#fff;flex-shrink:0;}
+  /* 표지 */
+  .cover{padding:32mm 24mm 22mm;}
+  .cv-top{text-align:center;border-bottom:3px double #1a1a1a;padding-bottom:8mm;}
+  .cv-brand{font-size:18pt;font-weight:800;letter-spacing:.55em;color:#c93010;}
+  .cv-brand-en{font-size:8pt;letter-spacing:.5em;color:#888;margin-top:3mm;}
+  .cv-mid{flex:1;display:flex;align-items:center;justify-content:center;}
+  .cv-title{font-size:30pt;font-weight:800;letter-spacing:.4em;color:#1a1a1a;text-align:center;border:2px solid #1a1a1a;padding:14mm 12mm;background:#faf4e8;line-height:1.3;}
+  .cv-meta{display:flex;flex-direction:column;gap:9mm;font-size:13pt;margin-bottom:18mm;padding:0 4mm;}
+  .cv-meta>div{display:flex;align-items:flex-end;gap:6mm;}
+  .cv-meta>div>span:first-child{font-weight:700;letter-spacing:.4em;color:#444;width:32mm;flex-shrink:0;font-size:11pt;}
+  .cv-meta>div>span:last-child{flex:1;color:#1a1a1a;border-bottom:1.5px solid #555;padding-bottom:2mm;min-height:8mm;font-size:13pt;}
+  .cv-bot{text-align:center;}
+  .cv-line{height:1px;background:#ccc;margin-bottom:4mm;}
+  .cv-foot{font-size:8pt;letter-spacing:.3em;color:#aaa;}
+  @page{size:A4 portrait;margin:0}
+  @media print{
+    body{background:#fff;padding:0;gap:0;}
+    .a4{box-shadow:none;page-break-after:always;margin:0;}
+    .cards{width:190mm;height:287mm;}
+  }
+</style>
+</head><body>
+${coverHtml(coverType)}
+${pages}
+<script>window.onload=function(){
+  var imgs=document.images,total=imgs.length,loaded=0;
+  function tryPrint(){if(++loaded>=total)setTimeout(function(){window.print();},400);}
+  if(total===0){setTimeout(function(){window.print();},400);return;}
+  for(var i=0;i<total;i++){
+    if(imgs[i].complete){tryPrint();}
+    else{imgs[i].onload=tryPrint;imgs[i].onerror=tryPrint;}
+  }
+};<\/script>
+</body></html>`;
+
+  const win=window.open('','_blank');
+  if(!win){alert('팝업이 차단되었어요.');return;}
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
+}
+
+/* ══════════════════
+   드라이브 업로드 시트
+══════════════════ */
+const DRIVE_FOLDER_URL='https://drive.google.com/drive/folders/1HndRIOXPMK-04_iXZLDeoswOe65tGZwP';
+const DRIVE_FOLDER_ID='1HndRIOXPMK-04_iXZLDeoswOe65tGZwP';
+let gasBusy=false;
+
+function gasUrl(){ try{ return (localStorage.getItem(K_GAS)||'').trim(); }catch(e){ return ''; } }
+function validGasUrl(u){
+  return /^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9_.-]+\/s|macros\/s)\/[A-Za-z0-9_-]+\/exec/.test(String(u||''));
+}
+function setDrvStatus(msg,cls){ const el=$('drv-status'); if(!el)return; el.textContent=msg||''; el.className=cls||''; }
+function drivePhotos(){
+  collect();
+  const list=[];
+  slots.forEach((s,i)=>{ if(s&&s.src)list.push({s,i}); });
+  return list;
+}
+function buildDriveFiles(list){
+  return list.map(({s,i})=>new File([dataURLtoBlob(s.src)], origFilename(i+1,'jpg'), {type:'image/jpeg'}));
+}
+function updGasBtns(){
+  const u=gasUrl(), ok=validGasUrl(u);
+  const run=$('drv-gas-run');
+  run.disabled=!ok||gasBusy;
+  run.classList.toggle('go',ok&&!gasBusy);
+  $('drv-gas-note').textContent = u ? (ok?'저장된 웹앱으로 현재 현장 사진을 한 장씩 전송합니다.':'저장된 URL 형식이 아니에요. https://script.google.com/macros/s/…/exec 형태인지 확인해 주세요.') : 'Apps Script 웹앱 URL을 저장하면 이 브라우저에서 바로 전송할 수 있어요. (미설정 시 위 1·2번만 사용)';
+}
+function openDriveSheet(){
+  const list=drivePhotos();
+  $('drv-target').innerHTML=`대상 폴더: <b>현장사진</b> · 현재 사진 <b>${list.length}장</b>`;
+  const savedGas=gasUrl();
+  if(savedGas)$('drv-gas-url').value=savedGas;
+  const shareBtn=$('drv-share'), fb=$('drv-dl-fallback');
+  if(!list.length){
+    setDrvStatus('현재 현장에 올릴 사진이 없어요. 먼저 사진을 촬영하거나 선택해 주세요.','err');
+    shareBtn.classList.add('off'); fb.hidden=true;
+  }else if(!(navigator.share&&window.File&&navigator.canShare)){
+    setDrvStatus('이 브라우저는 파일 공유(Web Share)를 지원하지 않아요.\n‘대신 현장 사진 일괄 저장’으로 내려받은 뒤 Drive 앱에서 위 폴더에 올려 주세요.','');
+    shareBtn.classList.add('off'); fb.hidden=false;
+  }else{
+    setDrvStatus('',''); shareBtn.classList.remove('off'); fb.hidden=true;
+  }
+  updGasBtns();
+  $('drv-dim').classList.add('on');
+}
+async function driveShare(){
+  const list=drivePhotos();
+  if(!list.length){ toast('올릴 사진이 없어요',1800); return; }
+  const fb=$('drv-dl-fallback');
+  if(!(navigator.share&&window.File&&navigator.canShare)){
+    setDrvStatus('이 브라우저는 파일 공유를 지원하지 않아요.\n‘대신 현장 사진 일괄 저장’으로 내려받은 뒤 Drive 앱에서 올려 주세요.','err');
+    fb.hidden=false; return;
+  }
+  let files;
+  try{ files=buildDriveFiles(list); }
+  catch(e){ setDrvStatus('사진 파일을 준비하지 못했어요: '+((e&&e.message)||e),'err'); return; }
+  let can=false;
+  try{ can=navigator.canShare({files}); }catch(e){ can=false; }
+  if(!can){
+    setDrvStatus(`공유 시트로 전달할 수 없는 형식/용량이에요(사진 ${files.length}장).\n‘대신 현장 사진 일괄 저장’으로 내려받은 뒤 Drive 앱에서 올려 주세요.`,'err');
+    fb.hidden=false; return;
+  }
+  setDrvStatus('공유 시트 여는 중…','');
+  try{
+    await navigator.share({files, title:`현장 사진 ${files.length}장`, text:`현장 사진 ${files.length}장 — Google Drive 대상 폴더에 저장해 주세요.`});
+    setDrvStatus(`공유 시트로 ${files.length}장을 전달했어요.\n공유 대상으로 고른 앱(Drive)에서 대상 폴더에 저장됐는지 꼭 확인해 주세요.`,'ok');
+  }catch(e){
+    if(e&&e.name==='AbortError'){ setDrvStatus('공유가 취소됐어요.',''); }
+    else { setDrvStatus('공유하지 못했어요: '+((e&&e.message)||e)+'\n‘대신 현장 사진 일괄 저장’ 후 Drive 앱에서 올려 주세요.','err'); fb.hidden=false; }
+  }
+}
+async function driveGasUpload(){
+  if(gasBusy)return;
+  const u=gasUrl();
+  if(!validGasUrl(u)){ setDrvStatus('먼저 Apps Script 웹앱 URL을 저장해 주세요.','err'); return; }
+  const list=drivePhotos();
+  if(!list.length){ setDrvStatus('올릴 사진이 없어요.','err'); return; }
+  gasBusy=true; updGasBtns();
+  let okCount=0, failCount=0, unclear=0, lastErr='';
+  for(let k=0;k<list.length;k++){
+    const {s,i}=list[k];
+    const name=origFilename(i+1,'jpg');
+    setDrvStatus(`웹앱으로 전송 중… ${k+1}/${list.length}\n${name}`,'');
+    const payload={folderId:DRIVE_FOLDER_ID, folderUrl:DRIVE_FOLDER_URL, project:'사진대지', name, mime:'image/jpeg', data:String(s.src).split(',')[1]||''};
+    try{
+      const res=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow'});
+      const txt=await res.text();
+      let j=null; try{ j=JSON.parse(txt); }catch(e){}
+      if(res.ok&&j&&j.ok===true){ okCount++; }
+      else if(res.ok){ unclear++; lastErr='HTTP '+res.status+' 응답을 성공으로 확인할 수 없음'; }
+      else { failCount++; lastErr=(j&&(j.error||j.message))||('HTTP '+res.status); }
+    }catch(e){
+      unclear++; lastErr=(e&&e.message)||String(e);
+    }
+  }
+  gasBusy=false; updGasBtns();
+  if(okCount===list.length&&failCount===0&&unclear===0){
+    setDrvStatus(`웹앱이 ${okCount}장 저장을 확인했어요(응답 ok:true).\nDrive 폴더에서 저장 여부를 확인해 주세요.`,'ok');
+    toast(`웹앱 업로드 확인: ${okCount}장`,2400);
+  }else if(okCount>0){
+    setDrvStatus(`일부만 확인됐어요 — 성공 ${okCount}장 · 실패 ${failCount}장 · 확인 불가 ${unclear}장${lastErr?`\n(${lastErr})`:''}\nDrive 폴더에서 저장 여부를 직접 확인해 주세요.`,'err');
+  }else if(unclear>0){
+    setDrvStatus(`요청은 보냈지만 응답을 읽지 못했어요(CORS/네트워크 등).\n웹앱이 저장했을 수 있으니 Drive 폴더를 직접 확인해 주세요.\n(${lastErr})`,'err');
+  }else{
+    setDrvStatus(`업로드에 실패했어요. (${lastErr||'웹앱 응답 오류'})\n웹앱 배포 권한(‘모든 사용자’)과 URL을 확인해 주세요.`,'err');
+  }
+}
+$('hdr-drive').addEventListener('click',openDriveSheet);
+$('drv-cancel').addEventListener('click',()=>$('drv-dim').classList.remove('on'));
+$('drv-dim').addEventListener('click',e=>{ if(e.target===$('drv-dim'))$('drv-dim').classList.remove('on'); });
+$('drv-share').addEventListener('click',driveShare);
+$('drv-dl-fallback').addEventListener('click',()=>{ downloadAll(); });
+$('drv-gas-save').addEventListener('click',()=>{
+  const u=$('drv-gas-url').value.trim();
+  if(u&&!validGasUrl(u)){ setDrvStatus('Apps Script 웹앱 URL 형식이 아니에요.\nhttps://script.google.com/macros/s/…/exec 형태를 입력해 주세요.','err'); return; }
+  try{ if(u)localStorage.setItem(K_GAS,u); else localStorage.removeItem(K_GAS); }catch(e){}
+  updGasBtns();
+  setDrvStatus(u?'웹앱 URL을 저장했어요.':'웹앱 URL을 지웠어요.','ok');
+});
+$('drv-gas-run').addEventListener('click',driveGasUpload);
+
+window.addEventListener('pagehide',()=>{ saveNow(); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden')saveNow(); });
+
+initStore();
+</script>
+</body>
+</html>
