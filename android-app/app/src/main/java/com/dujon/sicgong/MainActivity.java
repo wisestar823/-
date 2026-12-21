@@ -66,6 +66,11 @@ public class MainActivity extends AppCompatActivity {
     private Dialog popupDialog;
     private WebView popupWebView;
     private boolean exitDialogShowing = false;
+    private ActivityResultLauncher<String> storagePermissionLauncher;
+    private String pendingDownloadUrl;
+    private String pendingDownloadUA;
+    private String pendingDownloadCD;
+    private String pendingDownloadMime;
 
     // window.print() → Android 인쇄 프레임워크(PrintManager) 연결.
     // 문서 시작 시점에 후킹되어 페이지 스크립트가 인쇄를 호출해도 앱이 멈추지 않는다.
@@ -82,6 +87,25 @@ public class MainActivity extends AppCompatActivity {
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         getWindow().setStatusBarColor(NAVY);
         getWindow().setNavigationBarColor(NAVY);
+
+        storagePermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestPermission(),
+                granted -> {
+                    String url = pendingDownloadUrl;
+                    String ua = pendingDownloadUA;
+                    String cd = pendingDownloadCD;
+                    String mime = pendingDownloadMime;
+                    pendingDownloadUrl = null;
+                    pendingDownloadUA = null;
+                    pendingDownloadCD = null;
+                    pendingDownloadMime = null;
+                    if (granted && url != null) {
+                        enqueueDownloadInternal(url, ua, cd, mime);
+                    } else if (!granted) {
+                        Toast.makeText(this, "다운로드를 저장하려면 저장소 권한이 필요합니다.",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
 
         fileChooserLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
@@ -348,6 +372,26 @@ public class MainActivity extends AppCompatActivity {
 
     private void enqueueDownload(String url, String userAgent, String contentDisposition,
                                  String mimetype) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            pendingDownloadUrl = url;
+            pendingDownloadUA = userAgent;
+            pendingDownloadCD = contentDisposition;
+            pendingDownloadMime = mimetype;
+            try {
+                storagePermissionLauncher.launch(android.Manifest.permission.WRITE_EXTERNAL_STORAGE);
+            } catch (Exception e) {
+                pendingDownloadUrl = null;
+                openExternal(Uri.parse(url));
+            }
+            return;
+        }
+        enqueueDownloadInternal(url, userAgent, contentDisposition, mimetype);
+    }
+
+    private void enqueueDownloadInternal(String url, String userAgent, String contentDisposition,
+                                         String mimetype) {
         try {
             String fileName = URLUtil.guessFileName(url, contentDisposition, mimetype);
             if (fileName == null || fileName.trim().isEmpty()) {
@@ -671,7 +715,7 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
-    private class AppBridge {
+    public class AppBridge {
         private final WebView target;
 
         AppBridge(WebView target) {
