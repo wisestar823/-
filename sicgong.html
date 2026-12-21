@@ -449,6 +449,16 @@ mark{background:rgba(232,160,32,.3);color:var(--accent);border-radius:2px;paddin
 #capture-block .cb-icon{font-size:48px;}
 #capture-block .cb-msg{font-size:14px;font-weight:700;color:#fff;text-align:center;}
 #capture-block .cb-sub{font-size:12px;color:rgba(255,255,255,.5);text-align:center;}
+/* 캡처·복사·유출 방지: 콘텐츠 영역 선택 차단 (입력/공식 복사 영역은 허용) */
+#v-body, #v-canvas, #v-iframe, .card, #tab-view-content, #tab-ph-content, #tab-stake-content, #tab-reg-content, #v-scroll-img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+#v-body input, #v-body textarea, #v-body select, #v-body .allow-select,
+#tab-view-content input, #tab-view-content textarea, #tab-view-content select, #tab-view-content .allow-select,
+#tab-ph-content input, #tab-ph-content textarea, #tab-ph-content select, #tab-ph-content .allow-select,
+#tab-stake-content input, #tab-stake-content textarea, #tab-stake-content select, #tab-stake-content .allow-select,
+#tab-reg-content input, #tab-reg-content textarea, #tab-reg-content select, #tab-reg-content .allow-select,
+.card input, .card textarea, .card select, .card .allow-select,
+#auth-screen, #auth-screen input, #auth-screen textarea, #auth-screen select, #auth-screen .allow-select,
+input, textarea, select, .allow-select{-webkit-user-select:text !important;user-select:text !important;-webkit-touch-callout:default !important;}
 @media print{body{display:none!important;} @page{margin:0;}}
 /* 반응형 */
 @media(max-width:768px){.logo span{display:none;}.sw{flex:1;max-width:none;}main{padding:14px;}.grid{gap:10px;}}
@@ -902,7 +912,7 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
       <div class="auth-pending-sub">아래 기기 ID를 관리자에게 전달하여 등록 요청하세요.</div>
       <div class="auth-id-box">
         <div class="auth-id-label">내 기기 ID</div>
-        <div class="auth-id-value" id="auth-device-id">--------</div>
+        <div class="auth-id-value allow-select" id="auth-device-id">--------</div>
         <button class="auth-id-copy" onclick="copyDeviceId()">📋 ID 복사</button>
       </div>
       <div class="auth-err-box" id="auth-err-box"><div class="auth-err-txt" id="auth-err-txt"></div><button class="auth-retry" onclick="retryAuth()">🔄 다시 확인</button></div>
@@ -2401,7 +2411,8 @@ window.ghOpenGroup = function(riListStr){
   var loadingTxt = document.querySelector('#v-loading span');
   if(loadingTxt) loadingTxt.textContent = '묶음 로딩 중...';
 
-  // v-wm 오버레이는 사용 안 함 (각 사진에 Canvas 번인)
+  // 동적 추적 워터마크 오버레이 (기기ID · 시각)
+  hideWatermarkOverlay();
   var wmEl = document.getElementById('v-wm');
   if(wmEl){ wmEl.style.display = 'none'; wmEl.innerHTML = ''; }
 
@@ -2438,6 +2449,7 @@ window.ghOpenGroup = function(riListStr){
       setTimeout(function(){ sd.removeEventListener('scroll', onScroll); }, 300);
     }, 2000);
     document.getElementById('v-loading').style.display = 'none';
+    buildWatermarkOverlay(document.getElementById('v-wm'));
   }).catch(function(err){
     console.warn('묶음 렌더 실패:', err);
     document.getElementById('v-ns-icon').textContent = '🖼';
@@ -2526,6 +2538,7 @@ function ghPdfViewer(encodedUrl, name){
   var pb=document.getElementById('v-print-btn');
   if(pb) pb.style.display='none';
   showViewerPanel('v-loading');
+  hideWatermarkOverlay();
 
   // 2025-05-11 변경: PDF.js 자체 렌더링 (모바일에서 다운로드 화면 안 뜨도록)
   var loadingTxt = document.querySelector('#v-loading span');
@@ -2719,7 +2732,7 @@ function ghImgViewer(encodedUrl, name){
   var pb=document.getElementById('v-print-btn');
   if(pb) pb.style.display='none';
   showViewerPanel('v-loading');
-  document.getElementById('v-wm').style.display='none';
+  hideWatermarkOverlay();
   if(viewerBlobUrl){URL.revokeObjectURL(viewerBlobUrl);viewerBlobUrl=null;}
 
   var sd=document.getElementById('v-scroll-img');
@@ -2737,6 +2750,7 @@ function ghImgViewer(encodedUrl, name){
       canvas.style.cssText='display:block;max-width:100%;max-height:85vh;margin:auto;border-radius:4px;';
       drawImageWatermark(encodedUrl, canvas).then(function(){
         showViewerPanel('v-scroll-img');
+        buildWatermarkOverlay(document.getElementById('v-wm'));
       }).catch(function(){
         // Canvas 실패 시 → img 태그 + DOM 오버레이 워터마크
         fallbackImgViewer(encodedUrl, sd);
@@ -2776,6 +2790,7 @@ function fallbackImgViewer(encodedUrl, sd){
   img.style.cssText='max-width:100%;max-height:85vh;display:block;border-radius:4px;';
   img.onload=function(){
     showViewerPanel('v-scroll-img');
+    buildWatermarkOverlay(document.getElementById('v-wm'));
     // DOM 오버레이 워터마크
     var wm=document.createElement('div');
     wm.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:4px;';
@@ -6840,6 +6855,8 @@ function phShowProg(lbl){const o=document.getElementById('ph-prog-ov');o.style.d
 function phUpdProg(done,total){document.getElementById('ph-prog-bar').style.width=Math.round(done/total*100)+'%';document.getElementById('ph-prog-cnt').textContent=done+' / '+total;}
 function phHideProg(){document.getElementById('ph-prog-bar').style.width='100%';setTimeout(()=>{document.getElementById('ph-prog-ov').style.display='none';},350);}
 function phDoPrint(){
+  // 공식 사진대지 인쇄 플로우: 시스템 인쇄/팝업 다이얼로그 중 캡처 차단 오동작 방지
+  try{ window._allowSystemDialog=true; if(window._markSystemDialog) window._markSystemDialog(60000); }catch(e){}
   phCollect();if(!phSlots.length){alert('사진대지 내용이 없어요.');return;}
   const e2=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const cH=sl=>{const isW=sl.f0&&sl.f0!=='양호';const sc=isW?'#c03010':'#1a7a2a';const fw=isW?700:400;const ph=sl.src?`<img src="${sl.src}" style="display:block;width:70%;aspect-ratio:4/3;object-fit:cover;margin:5mm auto;">`:`<div style="width:60%;aspect-ratio:4/3;margin:0 auto;background:#eee;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:9pt;">사진 없음</div>`;const ps=sl.btPct!==undefined?`top:${(sl.btPct*100).toFixed(2)}%;left:${(sl.blPct*100).toFixed(2)}%;transform:translate(-50%,-50%);`:'top:50%;left:50%;transform:translate(-50%,-50%);';const bh=isW?`<span style="position:absolute;${ps}display:block;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-top:32px solid #FF0000;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));z-index:10;"></span>`:'';return `<div style="width:100%;height:100%;border:1.5px solid #333;box-sizing:border-box;display:flex;flex-direction:column;"><div style="height:9mm;border-bottom:1.5px solid #333;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11pt;font-weight:700;letter-spacing:.6em;font-family:sans-serif;">사 진 대 지</div><div style="flex:1;border-bottom:1.5px solid #333;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;">${ph}${bh}</div><div style="height:9mm;border-bottom:1.5px solid #333;flex-shrink:0;display:flex;align-items:stretch;"><div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">상&nbsp;태</div><div style="flex:1;border-right:1.5px solid #333;display:flex;align-items:center;padding:0 3mm;font-size:10pt;font-weight:${fw};color:${sc};font-family:sans-serif;">${e2(sl.f0||'양호')}</div><div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">위&nbsp;치</div><div style="flex:1;display:flex;align-items:center;padding:0 3mm;font-size:10pt;font-family:sans-serif;">${e2(sl.f1)}</div></div><div style="height:9mm;flex-shrink:0;display:flex;align-items:stretch;"><div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">내&nbsp;용</div><div style="flex:1;display:flex;align-items:center;padding:0 3mm;font-size:10pt;font-family:sans-serif;">${e2(sl.f2)}</div></div></div>`;};
@@ -6889,29 +6906,49 @@ let viewerRecs = [];       // 현재 열린 항목의 모든 파일 레코드
 let viewerCurIdx = 0;      // 현재 탭 인덱스
 let viewerBlobUrl = null;
 
-// 워터마크 생성 (DOM 오버레이 방식 — PDF, 미지원 파일용)
+// 워터마크 생성 (DOM 오버레이 방식 — PDF, 이미지, 미지원 파일용)
+// 동적 추적 워터마크: '더존하우징 · 기기ID · YYYY-MM-DD HH:MM' 사선 반복
+function _wmFormatStamp(d){
+  d = d || new Date();
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function hideWatermarkOverlay(){
+  if(window._wmTimer){ clearInterval(window._wmTimer); window._wmTimer=null; }
+  const wm = document.getElementById('v-wm');
+  if(wm){ wm.style.display='none'; wm.innerHTML=''; }
+}
 function buildWatermarkOverlay(container){
-  container.innerHTML='';
+  if(!container) return;
+  if(window._wmTimer){ clearInterval(window._wmTimer); window._wmTimer=null; }
   container.style.display='block';
-  // 컨테이너 크기 기반으로 촘촘하게 채우기
-  const cw = window.innerWidth;
-  const ch = window.innerHeight;
-  const text = '더존하우징';
-  const colStep = 200, rowStep = 120;
-  const cols = Math.ceil(cw / colStep) + 2;
-  const rows = Math.ceil(ch / rowStep) + 3;
-  let html = '';
-  for(let r = -1; r < rows; r++){
-    for(let c = -1; c < cols; c++){
-      const offsetX = (r % 2 === 0) ? 0 : colStep * 0.5;
-      const x = c * colStep + offsetX;
-      const y = r * rowStep;
-      // 두 줄 패턴: 위아래 살짝 다른 크기
-      html += `<span style="position:absolute;left:${x}px;top:${y}px;transform:rotate(-32deg);font-size:13px;font-weight:700;color:rgba(180,180,180,0.35);white-space:nowrap;user-select:none;pointer-events:none;font-family:'Noto Sans KR',sans-serif;letter-spacing:4px;">${text}</span>`;
-      html += `<span style="position:absolute;left:${x+40}px;top:${y+55}px;transform:rotate(-32deg);font-size:10px;font-weight:500;color:rgba(180,180,180,0.25);white-space:nowrap;user-select:none;pointer-events:none;font-family:'Noto Sans KR',sans-serif;letter-spacing:3px;">DUJON HOUSING</span>`;
+  container.style.pointerEvents='none';
+  container.style.userSelect='none';
+  container.style.webkitUserSelect='none';
+  function render(){
+    const parent = container.parentElement;
+    const pr = parent ? parent.getBoundingClientRect() : null;
+    const cw = Math.max(container.clientWidth || (pr && pr.width) || 0, window.innerWidth);
+    const ch = Math.max(container.clientHeight || (pr && pr.height) || 0, window.innerHeight);
+    let dev = 'unknown';
+    try{ dev = (typeof getDeviceId==='function') ? getDeviceId() : 'unknown'; }catch(e){}
+    const text = '더존하우징 · '+dev+' · '+_wmFormatStamp(new Date());
+    const colStep = 340, rowStep = 140;
+    const cols = Math.ceil(cw / colStep) + 2;
+    const rows = Math.ceil(ch / rowStep) + 3;
+    let html = '';
+    for(let r = -1; r < rows; r++){
+      for(let c = -1; c < cols; c++){
+        const offsetX = (r % 2 === 0) ? 0 : colStep * 0.5;
+        const x = c * colStep + offsetX;
+        const y = r * rowStep;
+        html += `<span style="position:absolute;left:${x}px;top:${y}px;transform:rotate(-30deg);transform-origin:left top;font-size:14px;font-weight:700;color:rgba(15,23,42,0.13);white-space:nowrap;user-select:none;-webkit-user-select:none;pointer-events:none;font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;letter-spacing:.3px;">${text}</span>`;
+      }
     }
+    container.innerHTML = html;
   }
-  container.innerHTML = html;
+  render();
+  window._wmTimer = setInterval(render, 30000);
 }
 
 // 이미지: canvas에 워터마크 직접 번인
@@ -6991,7 +7028,7 @@ async function renderViewerRec(rec){
   printBtn.style.display = (IMG_EXTS.has(ext)||PDF_EXTS.has(ext)) ? '' : 'none';
 
   showViewerPanel('v-loading');
-  document.getElementById('v-wm').style.display='none';
+  hideWatermarkOverlay();
 
   if(IMG_EXTS.has(ext)){
     const blob = recToBlob(rec);
@@ -7000,6 +7037,7 @@ async function renderViewerRec(rec){
     canvas.style.cssText='display:block;max-width:100%;max-height:100%;margin:auto;';
     await drawImageWatermark(viewerBlobUrl, canvas);
     showViewerPanel('v-scroll-img');
+    buildWatermarkOverlay(document.getElementById('v-wm'));
     // 이미지 다운로드 차단: 우클릭/드래그/키보드 단축키
     const cnv=document.getElementById('v-canvas');
     cnv.addEventListener('contextmenu',e=>e.preventDefault(),{capture:true});
@@ -7088,6 +7126,8 @@ async function openFile(encodedKey){
 
 // 프린트
 function viewerPrint(){
+  // 공식 뷰어 인쇄 플로우: 인쇄 다이얼로그 중 캡처 차단 오동작 방지
+  try{ window._allowSystemDialog=true; if(window._markSystemDialog) window._markSystemDialog(60000); }catch(e){}
   const ext = extOf((viewerRecs[viewerCurIdx]||{}).name||'');
   if(PDF_EXTS.has(ext)){
     const iframe=document.getElementById('v-iframe');
@@ -7146,8 +7186,7 @@ function _closeViewerInternal(){
   document.getElementById('viewer').classList.remove('open');
   document.body.style.overflow='';
   document.getElementById('v-iframe').src='about:blank';
-  document.getElementById('v-wm').style.display='none';
-  document.getElementById('v-wm').innerHTML='';
+  hideWatermarkOverlay();
   document.getElementById('v-filetabs').classList.remove('show');
   document.getElementById('v-filetabs').innerHTML='';
   if(viewerBlobUrl){ URL.revokeObjectURL(viewerBlobUrl); viewerBlobUrl=null; }
@@ -7169,19 +7208,9 @@ function _pushViewerHistory(){
   _viewerHistoryPushed = true;
 }
 
-// ESC 키로 뷰어 닫기
+// ESC 키로 뷰어 닫기 (단축키·캡처 차단은 하단 통합 보안 핸들러에서 처리)
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape'){ closeViewer(); return; }
-  // 뷰어 열린 상태에서 Ctrl+S / Ctrl+Shift+I 등 차단
-  const isViewerOpen = document.getElementById('viewer').classList.contains('open');
-  if(isViewerOpen){
-    if(e.ctrlKey && (e.key==='s'||e.key==='S'||e.key==='p'||e.key==='P'&&e.shiftKey)){
-      // Ctrl+S 차단, Ctrl+P는 허용 (인쇄)
-      if(!(e.ctrlKey && (e.key==='p'||e.key==='P') && !e.shiftKey)){
-        e.preventDefault(); e.stopPropagation();
-      }
-    }
-  }
 });
 
 
@@ -7323,17 +7352,143 @@ if(location.protocol==='file:'){
 
 // ══ 캡처 차단 ═══════════════════════════════════════════════════
 (function(){
-  function blk(){var e=document.getElementById('capture-block');if(e)e.classList.add('show');}
-  function unblk(){var e=document.getElementById('capture-block');if(e)e.classList.remove('show');}
-  document.addEventListener('keydown',function(e){
-    if(e.key==='PrintScreen'){e.preventDefault();blk();if(navigator.clipboard)navigator.clipboard.writeText('').catch(function(){});setTimeout(unblk,2000);return;}
-    if(e.metaKey&&e.shiftKey&&['3','4','5','6'].indexOf(e.key)>=0){e.preventDefault();blk();setTimeout(unblk,2000);return;}
-    if(e.ctrlKey&&(e.key==='p'||e.key==='P')){e.preventDefault();return;}
-    if(e.ctrlKey&&(e.key==='s'||e.key==='S')){e.preventDefault();return;}
-  },true);
-  document.addEventListener('visibilitychange',function(){if(document.hidden){blk();}else{setTimeout(unblk,800);}});
-  document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('#capture-block'))return;e.preventDefault();});
-  document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault();});
+  var cb = document.getElementById('capture-block');
+  var unblkTimer = null, allowTimer = null;
+  function blk(){ if(cb) cb.classList.add('show'); }
+  function unblk(){ if(cb) cb.classList.remove('show'); }
+  function cancelUnblk(){ if(unblkTimer){ clearTimeout(unblkTimer); unblkTimer=null; } }
+  function scheduleUnblk(ms){ cancelUnblk(); unblkTimer=setTimeout(function(){ unblk(); unblkTimer=null; }, ms); }
+  function clearClipboard(){
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText('').catch(function(){}); } }catch(e){}
+  }
+  function triggerCaptureBlock(ms){
+    blk();
+    clearClipboard();
+    scheduleUnblk(ms||2000);
+  }
+  function elOf(t){ return (t && t.nodeType===3) ? t.parentElement : t; }
+  function isEditableEl(el){
+    if(!el || !el.tagName) return false;
+    var tag = el.tagName;
+    if(tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT') return true;
+    if(el.isContentEditable) return true;
+    return false;
+  }
+  function isAllowedCopyTarget(el){
+    if(!el || !el.closest) return false;
+    if(isEditableEl(el)) return true;
+    return !!el.closest('.allow-select, #auth-screen, #sk-copy-btn, #sk-r-copy, .sk-copy-row');
+  }
+
+  // ── 시스템 다이얼로그(파일 선택·인쇄) 예외 플래그 ──
+  window._allowSystemDialog = false;
+  window._markSystemDialog = function(ms){
+    window._allowSystemDialog = true;
+    if(allowTimer){ clearTimeout(allowTimer); }
+    allowTimer = setTimeout(function(){ window._allowSystemDialog = false; allowTimer = null; }, ms||5000);
+  };
+  // 파일 <input type="file"> 클릭(프로그램적 .click() 포함) → OS 파일 선택 다이얼로그
+  document.addEventListener('click', function(e){
+    var t = elOf(e.target);
+    if(t && t.tagName==='INPUT' && t.type==='file'){ window._markSystemDialog(4000); }
+  }, true);
+  // 파일 선택 완료/취소 후 플래그 조기 해제
+  document.addEventListener('change', function(e){
+    var t = elOf(e.target);
+    if(t && t.tagName==='INPUT' && t.type==='file'){
+      setTimeout(function(){ window._allowSystemDialog = false; }, 500);
+    }
+  }, true);
+
+  // ── PrintScreen (Windows는 keyup에서만 발생) + 단축키 차단 ──
+  function isPrintScreen(e){ return e.key==='PrintScreen' || e.code==='PrintScreen'; }
+  function handleCaptureKey(e, isKeyup){
+    if(isPrintScreen(e)){
+      e.preventDefault(); e.stopPropagation();
+      triggerCaptureBlock(2000);
+      return true;
+    }
+    if(isKeyup) return false;
+    var k = (e.key || '').toLowerCase();
+    // Win/Meta + Shift + S (Windows 캡처 도구)
+    if(e.metaKey && e.shiftKey && k==='s'){
+      e.preventDefault(); e.stopPropagation();
+      triggerCaptureBlock(2000);
+      return true;
+    }
+    // Mac 화면 캡처 단축키 (Cmd+Shift+3/4/5/6)
+    if(e.metaKey && e.shiftKey && ['3','4','5','6'].indexOf(e.key)>=0){
+      e.preventDefault(); e.stopPropagation();
+      triggerCaptureBlock(2000);
+      return true;
+    }
+    // 개발자도구·소스보기·저장·인쇄
+    var mod = e.ctrlKey || (e.metaKey && !e.ctrlKey && /Mac|iPhone|iPad/i.test(navigator.platform||''));
+    if(e.key==='F12' || e.code==='F12'){
+      e.preventDefault(); e.stopPropagation(); return true;
+    }
+    if(mod && e.shiftKey && ['i','j','c'].indexOf(k)>=0){
+      e.preventDefault(); e.stopPropagation(); return true;
+    }
+    if(mod && e.shiftKey && k==='s'){
+      e.preventDefault(); e.stopPropagation(); return true;
+    }
+    if(mod && k==='u'){
+      e.preventDefault(); e.stopPropagation(); return true;
+    }
+    if(mod && k==='p'){
+      e.preventDefault(); e.stopPropagation(); return true;
+    }
+    if(mod && k==='s'){
+      e.preventDefault(); e.stopPropagation(); return true;
+    }
+    return false;
+  }
+  document.addEventListener('keydown', function(e){ handleCaptureKey(e, false); }, true);
+  document.addEventListener('keyup', function(e){ handleCaptureKey(e, true); }, true);
+
+  // ── 창 포커스 이탈(blur)·탭 전환 · 인쇄 미리보기 ──
+  window.addEventListener('blur', function(){
+    if(window._allowSystemDialog) return;
+    if(isEditableEl(document.activeElement)) return;
+    blk();
+  });
+  window.addEventListener('focus', function(){
+    scheduleUnblk(300);
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){
+      if(window._allowSystemDialog) return;
+      blk();
+    } else {
+      scheduleUnblk(800);
+    }
+  });
+  window.addEventListener('beforeprint', function(){
+    if(window._allowSystemDialog) return; // 공식 사진대지/뷰어 인쇄 플로우 제외
+    blk();
+  });
+  window.addEventListener('afterprint', function(){
+    if(!window._allowSystemDialog) scheduleUnblk(300);
+  });
+
+  // ── 컨텍스트 메뉴·복사·드래그 차단 ──
+  document.addEventListener('contextmenu', function(e){
+    var el = elOf(e.target);
+    if(el && el.closest && el.closest('#capture-block, input, textarea, select, .allow-select')) return;
+    e.preventDefault();
+  }, true);
+  ['copy','cut'].forEach(function(ev){
+    document.addEventListener(ev, function(e){
+      var el = elOf(e.target);
+      if(isAllowedCopyTarget(el)) return;
+      e.preventDefault();
+    }, true);
+  });
+  document.addEventListener('dragstart', function(e){
+    var t = elOf(e.target);
+    if(t && (t.tagName==='IMG' || t.tagName==='CANVAS')){ e.preventDefault(); }
+  }, true);
 })();
 
 // ═══ 초기화 ══════════════════════════════════════════════════════
