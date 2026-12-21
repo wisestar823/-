@@ -357,6 +357,9 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 .cam-chip{min-width:46px;height:36px;padding:0 12px;border-radius:99px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);color:#eee;font-size:.78rem;font-weight:700;line-height:1}
 .cam-chip:active{background:rgba(255,255,255,.22)}
 .cam-chip.on{background:#f4c542;color:#161616;border-color:#f4c542}
+#cam-widepick{height:30px;padding:0 14px;border-radius:99px;background:#f4c542;color:#161616;border:1px solid #f4c542;font-size:.72rem;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#cam-widepick:active{filter:brightness(.9)}
+#cam-widepick[hidden]{display:none}
 #cam-slidewrap{display:flex;align-items:center;gap:9px;width:min(310px,82vw)}
 #cam-zoom{flex:1;min-width:0;height:26px;accent-color:#f4c542;background:transparent}
 #cam-zlbl{min-width:38px;text-align:right;font-size:.76rem;font-weight:700;color:#f4c542;font-variant-numeric:tabular-nums}
@@ -552,6 +555,7 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
     <div id="cam-stat">양호 0 · 시정조치 0</div>
     <div id="cam-bottom">
       <div id="cam-zoomrow">
+        <button id="cam-widepick" hidden>이 렌즈가 0.6x</button>
         <div id="cam-chips">
           <button class="cam-chip" data-z="0.6">0.6x</button>
           <button class="cam-chip on" data-z="1">1x</button>
@@ -649,7 +653,7 @@ function toast(msg,ms){
 /* ══════════════════
    임시저장소 (localStorage 단일 키 pa_v26_data)
 ══════════════════ */
-const K_DATA='pa_v26_data', K_CAMST='pa_camstatus_v26', K_GAS='pa_gas_url_v26';
+const K_DATA='pa_v26_data', K_CAMST='pa_camstatus_v26', K_GAS='pa_gas_url_v26', K_WIDE='pa_wide_device_id';
 const LIVE_URL='https://wisestar823.github.io/-/photo-album.html';
 let seq=0, saveTimer=null, quotaToastAt=0, cvInfo={};
 
@@ -703,6 +707,9 @@ async function resetAll(){
   clearTimeout(saveTimer); saveTimer=null;
   slots=[]; idx=0; seq=0; cvInfo={};
   try{ localStorage.removeItem(K_DATA); }catch(e){}
+  /* 0.6x 초광각 렌즈 고정도 함께 해제 */
+  try{ localStorage.removeItem(K_WIDE); }catch(e){}
+  cam.wideId=null; cam.cycleMode=false; cam.lensIdx=-1; cam.lensLabel='';
   rebuild(true);
   toast('사진대지를 초기화했어요',1800);
 }
@@ -1303,7 +1310,8 @@ const cam={
   stream:null, track:null, facing:'environment',
   zoom:1, dig:1, hwZoom:false, zoomCaps:null, hwApplied:1, hwPending:null, hwBusy:false,
   caps:{}, torchOn:false, newIds:[], tray:[],
-  lens:'main', deviceId:null, mainDeviceId:null, wideId:null, wideBusy:false, wideSeq:0, pendingZoom:null
+  lens:'main', deviceId:null, mainDeviceId:null, wideId:null, wideBusy:false, wideSeq:0, pendingZoom:null,
+  cycleMode:false, lensIdx:-1, lensLabel:''
 };
 let camFocusTimer=null, camAfTimer=null, pinchGuard=0;
 
@@ -1439,6 +1447,7 @@ function flyToTray(src){
 function resetCamUI(){
   cam.torchOn=false; cam.zoom=1; cam.dig=1; cam.pendingZoom=null;
   $('cam-torch').classList.remove('on'); $('cam-torch').hidden=true;
+  const wp=$('cam-widepick'); if(wp)wp.hidden=true;
   renderTray(false);
   $('cam-focus').classList.remove('on');
   $('cam-flash').classList.remove('on');
@@ -1482,26 +1491,70 @@ function ultraUnavailable(){
   applyVideoTransform(); syncZoomUI();
   toast('이 브라우저에서는 0.6x 초광각 렌즈가 열리지 않아요 · 아래 ‘기본 카메라’ 버튼으로 광각 촬영해 주세요',3400);
 }
-async function findUltraWideDevice(){
-  if(cam.wideId&&cam.wideId!==cam.mainDeviceId)return cam.wideId;
-  try{
-    if(!navigator.mediaDevices||typeof navigator.mediaDevices.enumerateDevices!=='function')return null;
-    const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
-    const mainId=cam.mainDeviceId||'';
-    const rows=devs.map(d=>({id:d.deviceId||'',label:(d.label||'').trim(),lb:(d.label||'').toLowerCase()})).filter(x=>x.id&&x.id!==mainId);
-    const frontRe=/front|facing front|user facing|전면/;
-    /* 1순위: 라벨에 초광각 힌트(ultra / 0.6 / 초광각 / 광각) */
-    let pick=rows.find(x=>/ultra|0\.6|초광각|광각/.test(x.lb)&&!frontRe.test(x.lb));
-    /* 2순위: wide 라벨(전면·망원·접사 제외) */
-    if(!pick)pick=rows.find(x=>/\bwide\b/.test(x.lb)&&!/ultra|tele|macro|depth|front/.test(x.lb));
-    /* 3순위: 메인과 다른 두 번째 이상 후면 렌즈(예: camera2 2, facing back) */
-    if(!pick){
-      const rears=rows.filter(x=>!frontRe.test(x.lb)&&/back|rear|environment|camera2/.test(x.lb));
-      if(rears.length)pick=rears.find(x=>/camera2\s*2\b/.test(x.lb))||rears.find(x=>/facing\s*back|back|rear/.test(x.lb))||rears[0];
-    }
-    if(pick){ cam.wideId=pick.id; return pick.id; }
-  }catch(e){}
-  return null;
+/* ── 0.6x 초광각 렌즈 선택 ──
+   ① 사용자가 ‘이 렌즈가 0.6x’로 저장한 deviceId(pa_wide_device_id)가 현재 목록에 있으면 최우선
+   ② 라벨에 ultra|0.6|초광각|광각 — 비전면 렌즈
+   ③ 라벨에 \bwide\b(ultra/tele/macro/depth/front 제외)
+   ④ 라벨로 구분 불가한 기기: camera2 2 같은 번호를 추측하지 않고, 메인 외 후면 후보를 0.6x 탭마다 순환 선택 */
+function wideSavedId(){
+  try{ return (localStorage.getItem(K_WIDE)||'').trim(); }catch(e){ return ''; }
+}
+function setWideSavedId(id){
+  try{ if(id)localStorage.setItem(K_WIDE,id); else localStorage.removeItem(K_WIDE); }catch(e){}
+}
+function updWidePickUI(){
+  const b=$('cam-widepick'); if(!b)return;
+  b.hidden=!(cam.open&&cam.facing==='environment'&&cam.lens==='ultra'&&cam.cycleMode);
+}
+async function resolveWideLens(){
+  if(!navigator.mediaDevices||typeof navigator.mediaDevices.enumerateDevices!=='function')return {mode:'none'};
+  const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+  const all=devs.map(d=>({id:d.deviceId||'',label:(d.label||'').trim(),lb:(d.label||'').toLowerCase()})).filter(x=>x.id);
+  let mainId=cam.mainDeviceId||'';
+  if(!mainId&&cam.track&&typeof cam.track.getSettings==='function'){
+    try{ mainId=(cam.track.getSettings()||{}).deviceId||''; }catch(e){}
+  }
+  const others=all.filter(x=>x.id!==mainId);
+  const frontRe=/front|facing front|user facing|전면/;
+  /* ① 사용자 저장값 최우선 — 현재 디바이스 목록에 존재할 때만 */
+  const sid=wideSavedId();
+  if(sid){
+    const saved=others.find(x=>x.id===sid);
+    if(saved)return {mode:'saved',id:saved.id,label:saved.label,others};
+  }
+  /* ② 초광각 명시 라벨(비전면) */
+  let pick=others.find(x=>/ultra|0\.6|초광각|광각/.test(x.lb)&&!frontRe.test(x.lb));
+  /* ③ wide 라벨(ultra/tele/macro/depth/front 제외) */
+  if(!pick)pick=others.find(x=>/\bwide\b/.test(x.lb)&&!/ultra|tele|macro|depth|front/.test(x.lb));
+  if(pick)return {mode:'auto',id:pick.id,label:pick.label,others};
+  /* ④ 라벨로 구분 불가: 메인 외 후면 후보(전면·망원·접사·심도 라벨 제외) — 추측 고정 금지, 순환 선택 */
+  const cands=others.filter(x=>!frontRe.test(x.lb)&&!/tele|macro|depth/.test(x.lb));
+  if(cands.length)return {mode:'cycle',candidates:cands};
+  return {mode:'none'};
+}
+function pinCurrentWide(){
+  if(cam.lens!=='ultra'||!cam.deviceId)return;
+  setWideSavedId(cam.deviceId);
+  cam.wideId=cam.deviceId;
+  cam.cycleMode=false; cam.lensIdx=-1;
+  updWidePickUI();
+  toast('이 렌즈를 0.6x 초광각으로 저장했어요\n다음부터 0.6x를 누르면 바로 이 렌즈로 열려요',2400);
+}
+function clearWideSaved(){
+  const had=!!wideSavedId();
+  setWideSavedId('');
+  cam.wideId=null; cam.lensIdx=-1;
+  if(cam.lens==='ultra')cam.cycleMode=true;
+  updWidePickUI();
+  toast(had?'0.6x 렌즈 고정을 해제했어요 · 0.6x를 누르면 후면 렌즈를 순환 선택합니다':'0.6x를 누르면 후면 렌즈를 순환 선택합니다',2200);
+}
+function onUltraTap(){
+  if(!cam.open)return;
+  if(cam.facing!=='environment'){ ultraUnavailable(); return; }
+  /* 저장값/라벨로 고정된 초광각 렌즈 사용 중이거나 하드웨어 광각(min<1) 지원 시에는 일반 줌 처리 */
+  if(cam.lens==='ultra'&&!cam.cycleMode){ applyZoom(ULTRA_BASE); return; }
+  if(cam.lens!=='ultra'&&camRearCanWide()){ applyZoom(ULTRA_BASE); return; }
+  requestUltraLens(ULTRA_BASE);
 }
 async function requestUltraLens(z){
   if(cam.wideBusy||!cam.open||!cam.track)return;
@@ -1510,11 +1563,32 @@ async function requestUltraLens(z){
   cam.wideBusy=true;
   $('cam-loading').classList.add('on');
   try{
-    const wid=await findUltraWideDevice();
+    const res=await resolveWideLens();
     if(seq!==cam.wideSeq||!cam.open)return;
-    if(!wid||wid===(cam.deviceId||'')){
+    let wid='', cycling=false, total=0, label='';
+    if(res.mode==='saved'||res.mode==='auto'){
+      wid=res.id; label=res.label||'';
+      cam.cycleMode=false; cam.lensIdx=-1;
+    }else if(res.mode==='cycle'){
+      const list=res.candidates;
+      total=list.length;
+      cam.lensIdx=(cam.lensIdx+1)%total;
+      const c=list[cam.lensIdx];
+      wid=c.id; label=c.label||'';
+      cycling=true; cam.cycleMode=true;
+    }
+    cam.lensLabel=label;
+    if(!wid){
       $('cam-loading').classList.remove('on');
       ultraUnavailable();
+      return;
+    }
+    /* 순환 중 같은 후보를 다시 만났을 때: 전환 없이 현재 렌즈 안내 */
+    if(cycling&&wid===(cam.deviceId||'')&&cam.lens==='ultra'){
+      $('cam-loading').classList.remove('on');
+      cam.zoom=z; cam.dig=1;
+      applyVideoTransform(); syncZoomUI(); updWidePickUI();
+      toast(`현재 렌즈 ${cam.lensIdx+1}/${total} · ${label||'라벨 없음'}`,2200);
       return;
     }
     stopStream();
@@ -1529,15 +1603,19 @@ async function requestUltraLens(z){
     if(!stream){
       $('cam-loading').classList.remove('on');
       try{ await startStream('environment'); }catch(e){}
-      ultraUnavailable();
+      if(cycling)toast(`렌즈 ${cam.lensIdx+1}/${total}을 열지 못했어요 · 0.6x를 다시 눌러 다음 렌즈로 넘어가세요`,2600);
+      else ultraUnavailable();
       return;
     }
     const v=bindStream(stream,'environment','ultra',wid);
+    cam.wideId=wid;
     try{ await v.play(); }catch(e){}
     $('cam-torch').hidden=!(cam.caps.torch===true);
     $('cam-loading').classList.remove('on');
-    cam.zoom=z; cam.dig=Math.max(1,z/ULTRA_BASE);
-    applyVideoTransform(); syncZoomUI();
+    /* 순환 중에는 거짓 디지털 줌을 적용하지 않는다(cam.dig=1) */
+    cam.zoom=z; cam.dig=cam.cycleMode?1:Math.max(1,z/ULTRA_BASE);
+    applyVideoTransform(); syncZoomUI(); updWidePickUI();
+    if(cam.cycleMode)toast(`현재 렌즈 ${cam.lensIdx+1}/${total} · ${label||'라벨 없음'}`,2200);
   }catch(e){
     $('cam-loading').classList.remove('on');
     if(seq===cam.wideSeq) ultraUnavailable();
@@ -1594,7 +1672,8 @@ function applyZoom(z){
   if(nz<0.999){
     /* 초광각 렌즈(별도 device) 사용 중: 0.6x 기준으로 디지털 보정 */
     if(cam.lens==='ultra'){
-      cam.zoom=nz; cam.dig=Math.max(1,nz/ULTRA_BASE);
+      /* 순환 선택 중에는 거짓 디지털 줌을 적용하지 않는다(cam.dig=1) */
+      cam.zoom=nz; cam.dig=cam.cycleMode?1:Math.max(1,nz/ULTRA_BASE);
       applyVideoTransform(); syncZoomUI(); return;
     }
     /* 1순위: 현재 후면 트랙의 하드웨어 줌 min < 1 (광각 영역 지원) */
@@ -1665,6 +1744,8 @@ function bindStream(stream,facing,lens,deviceId){
   cam.hwZoom=canHw&&cam.lens!=='ultra';
   cam.zoomCaps=cam.hwZoom?zc:null;
   cam.hwApplied=1; cam.hwPending=null; cam.hwBusy=false;
+  if(cam.lens!=='ultra')cam.cycleMode=false;
+  updWidePickUI();
   const v=$('cam-video');
   v.srcObject=stream;
   return v;
@@ -1712,6 +1793,7 @@ async function openCamera(){
   cam.facing='environment'; cam.zoom=1; cam.dig=1;
   cam.hwZoom=false; cam.zoomCaps=null; cam.hwApplied=1; cam.hwPending=null; cam.hwBusy=false;
   cancelWideSwitch(); cam.lens='main'; cam.deviceId=null; cam.mainDeviceId=null; cam.wideId=null;
+  cam.cycleMode=false; cam.lensIdx=-1; cam.lensLabel='';
   cam.newIds=[];
   initTrayFromSlots();
   resetCamUI();
@@ -1904,8 +1986,23 @@ function camPinchDist(t){
     camFocusAt(e.clientX,e.clientY);
   });
   document.querySelectorAll('#cam-chips .cam-chip').forEach(b=>{
-    b.addEventListener('click',()=>applyZoom(+b.dataset.z));
+    const cz=+b.dataset.z;
+    if(Math.abs(cz-0.6)<0.001){
+      /* 0.6x: 짧게 누르면 초광각/후면 렌즈 순환, 650ms 길게 누르면 저장된 렌즈 고정 해제 */
+      let lpTimer=null, lpFired=false;
+      const lpStart=()=>{ lpFired=false; clearTimeout(lpTimer); lpTimer=setTimeout(()=>{ lpFired=true; lpTimer=null; clearWideSaved(); },650); };
+      const lpEnd=()=>{ clearTimeout(lpTimer); lpTimer=null; };
+      b.addEventListener('pointerdown',lpStart);
+      b.addEventListener('pointerup',lpEnd);
+      b.addEventListener('pointerleave',lpEnd);
+      b.addEventListener('pointercancel',lpEnd);
+      b.addEventListener('contextmenu',e=>e.preventDefault());
+      b.addEventListener('click',()=>{ if(lpFired){ lpFired=false; return; } onUltraTap(); });
+    }else{
+      b.addEventListener('click',()=>applyZoom(cz));
+    }
   });
+  $('cam-widepick').addEventListener('click',pinCurrentWide);
   document.querySelectorAll('#cam-statusrow .cam-st').forEach(b=>{
     b.addEventListener('click',()=>setCamStatus(b.dataset.st));
   });
