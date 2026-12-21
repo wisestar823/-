@@ -968,7 +968,7 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
             <button type="button" class="chip" data-phase="phase_structure" onclick="setPhaseFilter('phase_structure')"><span class="chip-num">2</span>토목·기초·골조</button>
             <button type="button" class="chip" data-phase="phase_envelope" onclick="setPhaseFilter('phase_envelope')"><span class="chip-num">3</span>외피·방수·지붕</button>
             <button type="button" class="chip" data-phase="phase_interior" onclick="setPhaseFilter('phase_interior')"><span class="chip-num">4</span>설비·전기·내장</button>
-            <button type="button" class="chip" data-phase="phase_closeout" onclick="setPhaseFilter('phase_closeout')"><span class="chip-num">5</span>품질·기준·준공</button>
+            <button type="button" class="chip" data-phase="phase_closeout" onclick="setPhaseFilter('phase_closeout')"><span class="chip-num">5</span>준공·엔딩</button>
           </div>
         </div>
         <div class="filter-row">
@@ -1961,31 +1961,31 @@ let DATA=[
   {"id": "rain", "cat": "phase_common", "title": "우천시 관리", "icon": "🌧️", "category": "mgmt", "struct": "common", "order": 5, "folder": "우천시 관리", "items": []},
   {"id": "winter", "cat": "phase_common", "title": "동절기 관리", "icon": "❄️", "category": "mgmt", "struct": "common", "order": 6, "folder": "동절기관리", "items": []},
   {"id": "protection", "cat": "phase_common", "title": "보양 관리", "icon": "🛡️", "category": "mgmt", "struct": "common", "order": 7, "folder": "보양관리", "items": []},
-  {"id": "disabled", "cat": "phase_common", "title": "장애인 설치기준 매뉴얼", "icon": "♿", "category": "mgmt", "struct": "common", "order": 8, "folder": "장애인설치기준매뉴얼", "items": []},
-  {"id": "design", "cat": "phase_common", "title": "도면 검토", "icon": "📐", "category": "design", "struct": "common", "order": 9, "folder": "도면검토", "items": []},
-  {"id": "civil", "cat": "phase_structure", "title": "토목 공사", "icon": "⛏️", "category": "structure", "struct": "common", "order": 10, "folder": "토목공사", "items": []},
-  {"id": "foundation", "cat": "phase_structure", "title": "기초 공사", "icon": "🧱", "category": "structure", "struct": "common", "order": 11, "folder": "기초공사", "items": []},
-  {"id": "frame", "cat": "phase_structure", "title": "목조 공사 (경량목)", "icon": "🪵", "category": "structure", "struct": "timber", "order": 12, "folder": "목골공사", "items": [], "substruct": "light"},
-  {"id": "heavy_timber", "cat": "phase_structure", "title": "중목·공학목재 공사", "icon": "🏗️", "category": "structure", "struct": "timber", "order": 13, "folder": "골조공사", "items": [], "substruct": "heavy"},
-  {"id": "Concrete", "cat": "phase_structure", "title": "RC(철근콘크리트) 공사", "icon": "🏢", "category": "structure", "struct": "rc", "order": 14, "folder": "콘크리트공사", "items": []},
-  {"id": "Steel", "cat": "phase_structure", "title": "철골 공사", "icon": "🔩", "category": "structure", "struct": "steel", "order": 15, "folder": "철골공사", "items": []},
-  {"id": "Brick", "cat": "phase_structure", "title": "조적·석재 공사", "icon": "🏛️", "category": "structure", "struct": "masonry", "order": 16, "folder": "조적공사시방", "items": []},
-  {"id": "window", "cat": "phase_envelope", "title": "창호 공사", "icon": "🪟", "category": "interior", "struct": "common", "order": 17, "folder": "창호공사", "items": []},
-  {"id": "insulation", "cat": "phase_envelope", "title": "단열 공사", "icon": "🌡️", "category": "exterior", "struct": "common", "order": 18, "folder": "단열공사", "items": []},
-  {"id": "thermal", "cat": "phase_envelope", "title": "열관류율", "icon": "📊", "category": "safety", "struct": "common", "order": 19, "folder": "열관류율", "items": []},
-  {"id": "waterproof", "cat": "phase_envelope", "title": "방수·타일", "icon": "💧", "category": "interior", "struct": "common", "order": 20, "folder": "방수타일", "items": []},
+  {"id": "material", "cat": "phase_common", "title": "자재·폐기물 관리", "icon": "📦", "category": "mgmt", "struct": "common", "order": 8, "folder": "자재폐기물", "items": []},
+  {"id": "penalty", "cat": "phase_common", "title": "패널티 기준", "icon": "⚠️", "category": "mgmt", "struct": "common", "order": 9, "folder": "패널티", "items": []},
+  {"id": "quality", "cat": "phase_common", "title": "품질시험계획", "icon": "✅", "category": "safety", "struct": "common", "order": 10, "folder": "품질시험계획", "items": []},
+  {"id": "railroad", "cat": "phase_common", "title": "철도인접지역 검토", "icon": "🚆", "category": "safety", "struct": "common", "order": 11, "folder": "철도인접지역검토", "items": []},
+  {"id": "disabled", "cat": "phase_common", "title": "장애인 설치기준 매뉴얼", "icon": "♿", "category": "mgmt", "struct": "common", "order": 12, "folder": "장애인설치기준매뉴얼", "items": []},
+  {"id": "design", "cat": "phase_common", "title": "도면 검토", "icon": "📐", "category": "design", "struct": "common", "order": 13, "folder": "도면검토", "items": []},
+  {"id": "civil", "cat": "phase_structure", "title": "토목 공사", "icon": "⛏️", "category": "structure", "struct": "common", "order": 14, "folder": "토목공사", "items": []},
+  {"id": "foundation", "cat": "phase_structure", "title": "기초 공사", "icon": "🧱", "category": "structure", "struct": "common", "order": 15, "folder": "기초공사", "items": []},
+  {"id": "frame", "cat": "phase_structure", "title": "목조 공사 (경량목)", "icon": "🪵", "category": "structure", "struct": "timber", "order": 16, "folder": "목골공사", "items": [], "substruct": "light"},
+  {"id": "heavy_timber", "cat": "phase_structure", "title": "중목·공학목재 공사", "icon": "🏗️", "category": "structure", "struct": "timber", "order": 17, "folder": "골조공사", "items": [], "substruct": "heavy"},
+  {"id": "Concrete", "cat": "phase_structure", "title": "RC(철근콘크리트) 공사", "icon": "🏢", "category": "structure", "struct": "rc", "order": 18, "folder": "콘크리트공사", "items": []},
+  {"id": "Steel", "cat": "phase_structure", "title": "철골 공사", "icon": "🔩", "category": "structure", "struct": "steel", "order": 19, "folder": "철골공사", "items": []},
+  {"id": "Brick", "cat": "phase_structure", "title": "조적·석재 공사", "icon": "🏛️", "category": "structure", "struct": "masonry", "order": 20, "folder": "조적공사시방", "items": []},
   {"id": "roof", "cat": "phase_envelope", "title": "지붕 공사", "icon": "🏡", "category": "exterior", "struct": "common", "order": 21, "folder": "지붕공사", "items": []},
   {"id": "exterior", "cat": "phase_envelope", "title": "외장 공사", "icon": "🏠", "category": "exterior", "struct": "common", "order": 22, "folder": "외장공사", "items": []},
   {"id": "metal", "cat": "phase_envelope", "title": "금속 공사", "icon": "🔧", "category": "exterior", "struct": "common", "order": 23, "folder": "금속공사", "items": []},
-  {"id": "hvac", "cat": "phase_interior", "title": "난방 설비·방통", "icon": "🔥", "category": "mep", "struct": "common", "order": 24, "folder": "난방설비", "items": []},
-  {"id": "electric", "cat": "phase_interior", "title": "전기·통신·소방", "icon": "⚡", "category": "mep", "struct": "common", "order": 25, "folder": "전기통신소방", "items": []},
-  {"id": "interior", "cat": "phase_interior", "title": "내장 공사", "icon": "🛋️", "category": "interior", "struct": "common", "order": 26, "folder": "내장공사", "items": []},
-  {"id": "painting", "cat": "phase_interior", "title": "도장·도배·필름", "icon": "🎨", "category": "interior", "struct": "common", "order": 27, "folder": "도장도배필름", "items": []},
-  {"id": "furniture", "cat": "phase_interior", "title": "가구 공사", "icon": "🪑", "category": "interior", "struct": "common", "order": 28, "folder": "가구공사", "items": []},
-  {"id": "quality", "cat": "phase_closeout", "title": "품질시험계획", "icon": "✅", "category": "safety", "struct": "common", "order": 29, "folder": "품질시험계획", "items": []},
-  {"id": "railroad", "cat": "phase_closeout", "title": "철도인접지역 검토", "icon": "🚆", "category": "safety", "struct": "common", "order": 30, "folder": "철도인접지역검토", "items": []},
-  {"id": "material", "cat": "phase_closeout", "title": "자재·폐기물 관리", "icon": "📦", "category": "mgmt", "struct": "common", "order": 31, "folder": "자재폐기물", "items": []},
-  {"id": "penalty", "cat": "phase_closeout", "title": "패널티 기준", "icon": "⚠️", "category": "mgmt", "struct": "common", "order": 32, "folder": "패널티", "items": []},
+  {"id": "window", "cat": "phase_envelope", "title": "창호 공사", "icon": "🪟", "category": "interior", "struct": "common", "order": 24, "folder": "창호공사", "items": []},
+  {"id": "insulation", "cat": "phase_envelope", "title": "단열 공사", "icon": "🌡️", "category": "exterior", "struct": "common", "order": 25, "folder": "단열공사", "items": []},
+  {"id": "thermal", "cat": "phase_envelope", "title": "열관류율", "icon": "📊", "category": "safety", "struct": "common", "order": 26, "folder": "열관류율", "items": []},
+  {"id": "waterproof", "cat": "phase_envelope", "title": "방수·타일", "icon": "💧", "category": "interior", "struct": "common", "order": 27, "folder": "방수타일", "items": []},
+  {"id": "electric", "cat": "phase_interior", "title": "전기·통신·소방", "icon": "⚡", "category": "mep", "struct": "common", "order": 28, "folder": "전기통신소방", "items": []},
+  {"id": "hvac", "cat": "phase_interior", "title": "난방 설비·방통", "icon": "🔥", "category": "mep", "struct": "common", "order": 29, "folder": "난방설비", "items": []},
+  {"id": "interior", "cat": "phase_interior", "title": "내장 공사", "icon": "🛋️", "category": "interior", "struct": "common", "order": 30, "folder": "내장공사", "items": []},
+  {"id": "painting", "cat": "phase_interior", "title": "도장·도배·필름", "icon": "🎨", "category": "interior", "struct": "common", "order": 31, "folder": "도장도배필름", "items": []},
+  {"id": "furniture", "cat": "phase_interior", "title": "가구 공사", "icon": "🪑", "category": "interior", "struct": "common", "order": 32, "folder": "가구공사", "items": []},
   {"id": "cleanup", "cat": "phase_closeout", "title": "준공 청소", "icon": "🧹", "category": "mgmt", "struct": "common", "order": 33, "folder": "준공청소", "items": []},
   {"id": "Inspection", "cat": "phase_closeout", "title": "준공관련검토사항", "icon": "📋", "category": "design", "struct": "common", "order": 34, "folder": "준공관련", "items": []},
   {"id": "ending", "cat": "phase_closeout", "title": "엔딩", "icon": "🏁", "category": "mgmt", "struct": "common", "order": 35, "folder": "엔딩", "items": []}
@@ -2002,7 +2002,7 @@ let DATA=[
 //   5. 실패 시 fallback 유지 (조용히)
 // ════════════════════════════════════════════════════════════════
 (function(){
-  var CACHE_KEY = 'sic_processes_cache_v3';
+  var CACHE_KEY = 'sic_processes_cache_v4';
 
   // step 1: localStorage 캐시 즉시 적용
   try {
@@ -2071,14 +2071,14 @@ const PHASES=[
   {id:'phase_structure',num:'2',label:'토목·기초·골조'},
   {id:'phase_envelope',num:'3',label:'외피·방수·지붕'},
   {id:'phase_interior',num:'4',label:'설비·전기·내장'},
-  {id:'phase_closeout',num:'5',label:'품질·기준·준공'},
+  {id:'phase_closeout',num:'5',label:'준공·엔딩'},
 ];
 const PHASE_INFO={
   phase_common:{label:'1단계 · 사전·공통관리'},
   phase_structure:{label:'2단계 · 토목·기초·골조'},
   phase_envelope:{label:'3단계 · 외피·방수·지붕'},
   phase_interior:{label:'4단계 · 설비·전기·내장'},
-  phase_closeout:{label:'5단계 · 품질·기준·준공'},
+  phase_closeout:{label:'5단계 · 준공·엔딩'},
 };
 const STRUCT_INFO={
   common:{label:'공통',badge:'공통'},
