@@ -546,13 +546,14 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
     <div id="cam-bottom">
       <div id="cam-zoomrow">
         <div id="cam-chips">
+          <button class="cam-chip" data-z="0.6">0.6x</button>
           <button class="cam-chip on" data-z="1">1x</button>
           <button class="cam-chip" data-z="1.5">1.5x</button>
           <button class="cam-chip" data-z="2">2x</button>
           <button class="cam-chip" data-z="3">3x</button>
         </div>
         <div id="cam-slidewrap">
-          <input type="range" id="cam-zoom" min="1" max="3" step="0.1" value="1" aria-label="줌">
+          <input type="range" id="cam-zoom" min="0.6" max="3" step="0.1" value="1" aria-label="줌">
           <span id="cam-zlbl">1.0x</span>
         </div>
       </div>
@@ -1294,7 +1295,8 @@ const cam={
   open:false, starting:false, flipBusy:false,
   stream:null, track:null, facing:'environment',
   zoom:1, dig:1, hwZoom:false, zoomCaps:null, hwApplied:1, hwPending:null, hwBusy:false,
-  caps:{}, torchOn:false, newIds:[], tray:[]
+  caps:{}, torchOn:false, newIds:[], tray:[],
+  lens:'main', deviceId:null, mainDeviceId:null, wideId:null, wideBusy:false, wideSeq:0, pendingZoom:null
 };
 let camFocusTimer=null, camAfTimer=null, pinchGuard=0;
 
@@ -1428,7 +1430,7 @@ function flyToTray(src){
   }
 }
 function resetCamUI(){
-  cam.torchOn=false; cam.zoom=1; cam.dig=1;
+  cam.torchOn=false; cam.zoom=1; cam.dig=1; cam.pendingZoom=null;
   $('cam-torch').classList.remove('on'); $('cam-torch').hidden=true;
   renderTray(false);
   $('cam-focus').classList.remove('on');
@@ -1457,15 +1459,162 @@ function requestHwZoom(hw){
     cam.hwBusy=false;
   })();
 }
-function applyZoom(z){
-  z=Math.max(1,Math.min(3,Math.round((+z||1)*100)/100));
-  cam.zoom=z;
-  let hw=1, dig=z;
+const ULTRA_BASE=0.6;
+function camRearCanWide(){
   const c=cam.zoomCaps;
-  if(cam.hwZoom&&c&&typeof c.max==='number'&&c.max>1.001){
+  return !!(cam.facing==='environment'&&cam.lens==='main'&&cam.hwZoom&&c&&typeof c.min==='number'&&c.min<0.999);
+}
+function cancelWideSwitch(){
+  cam.wideSeq=(cam.wideSeq||0)+1;
+  cam.wideBusy=false;
+  cam.pendingZoom=null;
+}
+function ultraUnavailable(){
+  cam.zoom=1; cam.dig=1;
+  if(cam.pendingZoom!==null&&cam.pendingZoom<0.999)cam.pendingZoom=null;
+  applyVideoTransform(); syncZoomUI();
+  toast('이 브라우저에서는 0.6x 초광각 렌즈가 열리지 않아요 · 아래 ‘기본 카메라’ 버튼으로 광각 촬영해 주세요',3400);
+}
+async function findUltraWideDevice(){
+  if(cam.wideId&&cam.wideId!==cam.mainDeviceId)return cam.wideId;
+  try{
+    if(!navigator.mediaDevices||typeof navigator.mediaDevices.enumerateDevices!=='function')return null;
+    const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+    const mainId=cam.mainDeviceId||'';
+    const rows=devs.map(d=>({id:d.deviceId||'',label:(d.label||'').trim(),lb:(d.label||'').toLowerCase()})).filter(x=>x.id&&x.id!==mainId);
+    const frontRe=/front|facing front|user facing|전면/;
+    /* 1순위: 라벨에 초광각 힌트(ultra / 0.6 / 초광각 / 광각) */
+    let pick=rows.find(x=>/ultra|0\.6|초광각|광각/.test(x.lb)&&!frontRe.test(x.lb));
+    /* 2순위: wide 라벨(전면·망원·접사 제외) */
+    if(!pick)pick=rows.find(x=>/\bwide\b/.test(x.lb)&&!/ultra|tele|macro|depth|front/.test(x.lb));
+    /* 3순위: 메인과 다른 두 번째 이상 후면 렌즈(예: camera2 2, facing back) */
+    if(!pick){
+      const rears=rows.filter(x=>!frontRe.test(x.lb)&&/back|rear|environment|camera2/.test(x.lb));
+      if(rears.length)pick=rears.find(x=>/camera2\s*2\b/.test(x.lb))||rears.find(x=>/facing\s*back|back|rear/.test(x.lb))||rears[0];
+    }
+    if(pick){ cam.wideId=pick.id; return pick.id; }
+  }catch(e){}
+  return null;
+}
+async function requestUltraLens(z){
+  if(cam.wideBusy||!cam.open||!cam.track)return;
+  if(cam.facing!=='environment'){ ultraUnavailable(); return; }
+  const seq=++cam.wideSeq;
+  cam.wideBusy=true;
+  $('cam-loading').classList.add('on');
+  try{
+    const wid=await findUltraWideDevice();
+    if(seq!==cam.wideSeq||!cam.open)return;
+    if(!wid||wid===(cam.deviceId||'')){
+      $('cam-loading').classList.remove('on');
+      ultraUnavailable();
+      return;
+    }
+    stopStream();
+    let stream=null;
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{deviceId:{exact:wid},width:{ideal:1920},height:{ideal:1080}}});
+    }catch(e){ stream=null; }
+    if(seq!==cam.wideSeq||!cam.open){
+      if(stream){ try{ stream.getTracks().forEach(t=>{try{t.stop();}catch(e){}}); }catch(e){} }
+      return;
+    }
+    if(!stream){
+      $('cam-loading').classList.remove('on');
+      try{ await startStream('environment'); }catch(e){}
+      ultraUnavailable();
+      return;
+    }
+    const v=bindStream(stream,'environment','ultra',wid);
+    try{ await v.play(); }catch(e){}
+    $('cam-torch').hidden=!(cam.caps.torch===true);
+    $('cam-loading').classList.remove('on');
+    cam.zoom=z; cam.dig=Math.max(1,z/ULTRA_BASE);
+    applyVideoTransform(); syncZoomUI();
+  }catch(e){
+    $('cam-loading').classList.remove('on');
+    if(seq===cam.wideSeq) ultraUnavailable();
+  }finally{
+    if(seq===cam.wideSeq){
+      cam.wideBusy=false;
+      if(cam.pendingZoom!==null){ const pz=cam.pendingZoom; cam.pendingZoom=null; applyZoom(pz); }
+    }
+  }
+}
+async function returnToMainLens(z){
+  if(cam.wideBusy||!cam.open)return;
+  const seq=++cam.wideSeq;
+  cam.wideBusy=true;
+  $('cam-loading').classList.add('on');
+  try{
+    const mainId=cam.mainDeviceId||'';
+    stopStream();
+    let stream=null;
+    if(mainId){
+      try{ stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{deviceId:{exact:mainId},width:{ideal:1920},height:{ideal:1080}}}); }catch(e){ stream=null; }
+    }
+    if(!stream){
+      try{ stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}}); }catch(e){ stream=null; }
+    }
+    if(seq!==cam.wideSeq||!cam.open){
+      if(stream){ try{ stream.getTracks().forEach(t=>{try{t.stop();}catch(e){}}); }catch(e){} }
+      return;
+    }
+    if(!stream){
+      $('cam-loading').classList.remove('on');
+      toast('카메라를 다시 열지 못했어요. 카메라를 다시 시작해 주세요',2400);
+      return;
+    }
+    const v=bindStream(stream,'environment','main',mainId||null);
+    try{ await v.play(); }catch(e){}
+    $('cam-torch').hidden=!(cam.caps.torch===true);
+    $('cam-loading').classList.remove('on');
+    cam.zoom=1; cam.dig=1; applyVideoTransform(); syncZoomUI();
+    applyZoom(z);
+  }catch(e){
+    $('cam-loading').classList.remove('on');
+    if(seq===cam.wideSeq) toast('카메라를 전환하지 못했어요',2200);
+  }finally{
+    if(seq===cam.wideSeq){
+      cam.wideBusy=false;
+      if(cam.pendingZoom!==null){ const pz=cam.pendingZoom; cam.pendingZoom=null; applyZoom(pz); }
+    }
+  }
+}
+function applyZoom(z){
+  const nz=Math.max(0.6,Math.min(3,Math.round((+z||1)*100)/100));
+  if(cam.wideBusy){ cam.pendingZoom=nz; return; }
+  if(nz<0.999){
+    /* 초광각 렌즈(별도 device) 사용 중: 0.6x 기준으로 디지털 보정 */
+    if(cam.lens==='ultra'){
+      cam.zoom=nz; cam.dig=Math.max(1,nz/ULTRA_BASE);
+      applyVideoTransform(); syncZoomUI(); return;
+    }
+    /* 1순위: 현재 후면 트랙의 하드웨어 줌 min < 1 (광각 영역 지원) */
+    if(camRearCanWide()){
+      cam.zoom=nz; cam.dig=1;
+      const c=cam.zoomCaps, mn=(typeof c.min==='number')?c.min:1, mx=Math.max((typeof c.max==='number')?c.max:1,1);
+      const hw=Math.min(mx,Math.max(mn,nz));
+      applyVideoTransform(); syncZoomUI();
+      if(cam.track&&Math.abs(hw-cam.hwApplied)>0.001) requestHwZoom(hw);
+      return;
+    }
+    /* 2순위: 별도 초광각 videoinput으로 전환 / 3순위: 안내 토스트 */
+    requestUltraLens(nz);
+    return;
+  }
+  /* 1x 이상: 초광각 렌즈 사용 중이면 메인 후면 렌즈로 복귀 */
+  if(cam.lens==='ultra'){ returnToMainLens(nz); return; }
+  cam.zoom=nz;
+  let hw=1, dig=nz;
+  const c=cam.zoomCaps;
+  if(cam.hwZoom&&c&&typeof c.max==='number'){
     const mn=(typeof c.min==='number')?c.min:1;
-    hw=Math.min(c.max,Math.max(mn,z));
-    dig=z/hw;
+    const mx=Math.max(c.max,1);
+    if(mx>1.001||mn<0.999){
+      hw=Math.min(mx,Math.max(mn,nz));
+      dig=nz/hw;
+    }
   }
   cam.dig=dig;
   applyVideoTransform();
@@ -1485,13 +1634,44 @@ function stopStream(){
   if(v){ try{ v.pause(); }catch(e){} try{ v.srcObject=null; }catch(e){} }
   clearTimeout(camAfTimer);
 }
-async function startStream(facing){
-  const base={audio:false,video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}}};
+function bindStream(stream,facing,lens,deviceId){
+  stopStream();
+  cam.stream=stream;
+  cam.facing=facing;
+  cam.lens=lens||'main';
+  cam.track=stream.getVideoTracks()[0]||null;
+  cam.caps={};
+  if(cam.track){
+    try{ cam.caps=(typeof cam.track.getCapabilities==='function'?cam.track.getCapabilities():{})||{}; }catch(e){ cam.caps={}; }
+  }
+  let sid=deviceId||null;
+  if(cam.track&&typeof cam.track.getSettings==='function'){
+    try{ const st=cam.track.getSettings()||{}; if(st.deviceId)sid=st.deviceId; }catch(e){}
+  }
+  cam.deviceId=sid;
+  if(cam.lens==='main'&&facing==='environment'&&sid){
+    cam.mainDeviceId=sid;
+    if(cam.wideId===sid)cam.wideId=null;
+  }
+  const zc=cam.caps.zoom;
+  const canHw=!!(zc&&((typeof zc.max==='number'&&zc.max>1.001)||(typeof zc.min==='number'&&zc.min<0.999)));
+  cam.hwZoom=canHw&&cam.lens!=='ultra';
+  cam.zoomCaps=cam.hwZoom?zc:null;
+  cam.hwApplied=1; cam.hwPending=null; cam.hwBusy=false;
+  const v=$('cam-video');
+  v.srcObject=stream;
+  return v;
+}
+async function startStream(facing,deviceId,lens){
+  const vSpec=deviceId
+    ?{deviceId:{exact:deviceId},width:{ideal:1920},height:{ideal:1080}}
+    :{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}};
+  const base={audio:false,video:vSpec};
   let stream;
   try{
     stream=await navigator.mediaDevices.getUserMedia(base);
   }catch(e){
-    if(e&&(e.name==='OverconstrainedError'||e.name==='ConstraintNotSatisfiedError'||e.name==='TypeError')){
+    if(!deviceId&&e&&(e.name==='OverconstrainedError'||e.name==='ConstraintNotSatisfiedError'||e.name==='TypeError')){
       stream=await navigator.mediaDevices.getUserMedia({audio:false,video:true});
     }else{ throw e; }
   }
@@ -1499,20 +1679,7 @@ async function startStream(facing){
     try{ stream.getTracks().forEach(t=>{ try{t.stop();}catch(e){} }); }catch(e){}
     return;
   }
-  stopStream();
-  cam.stream=stream;
-  cam.facing=facing;
-  cam.track=stream.getVideoTracks()[0]||null;
-  cam.caps={};
-  if(cam.track){
-    try{ cam.caps=(typeof cam.track.getCapabilities==='function'?cam.track.getCapabilities():{})||{}; }catch(e){ cam.caps={}; }
-  }
-  const zc=cam.caps.zoom;
-  cam.hwZoom=!!(zc&&typeof zc.max==='number'&&zc.max>1.001);
-  cam.zoomCaps=cam.hwZoom?zc:null;
-  cam.hwApplied=1; cam.hwPending=null; cam.hwBusy=false;
-  const v=$('cam-video');
-  v.srcObject=stream;
+  const v=bindStream(stream,facing,lens||'main',deviceId||null);
   try{ await v.play(); }catch(e){}
   $('cam-torch').hidden=!(cam.caps.torch===true);
   $('cam-loading').classList.remove('on');
@@ -1537,6 +1704,7 @@ async function openCamera(){
   cam.starting=true; cam.open=true;
   cam.facing='environment'; cam.zoom=1; cam.dig=1;
   cam.hwZoom=false; cam.zoomCaps=null; cam.hwApplied=1; cam.hwPending=null; cam.hwBusy=false;
+  cancelWideSwitch(); cam.lens='main'; cam.deviceId=null; cam.mainDeviceId=null; cam.wideId=null;
   cam.newIds=[];
   initTrayFromSlots();
   resetCamUI();
@@ -1563,14 +1731,14 @@ async function openCamera(){
   }
 }
 function closeCamera(){
-  cam.open=false; cam.starting=false;
+  cam.open=false; cam.starting=false; cancelWideSwitch();
   stopStream();
   closeCamUI();
   saveProject();
 }
 /* 촬영 종료 → 대지 완성: 스트림 정리 + 사진대지 반영 + 인쇄 버튼으로 포커스 */
 function finishCamera(){
-  cam.open=false; cam.starting=false;
+  cam.open=false; cam.starting=false; cancelWideSwitch();
   stopStream();
   closeCamUI();
   rebuild();
@@ -1596,7 +1764,7 @@ function finishCamera(){
 }
 function openNativeCam(skipToast){
   // 인앱 스트림을 먼저 멈추고 휴대폰 기본 카메라(input capture) 호출
-  cam.open=false; cam.starting=false;
+  cam.open=false; cam.starting=false; cancelWideSwitch();
   stopStream();
   closeCamUI();
   if(!skipToast) toast(`기본 카메라로 전환합니다 · ‘${camStatus}’ 상태로 사진대지에 추가됩니다`,2400);
@@ -1608,6 +1776,7 @@ async function flipCamera(){
   const prev=cam.facing;
   const target=prev==='environment'?'user':'environment';
   try{
+    cancelWideSwitch(); cam.lens='main';
     stopStream();
     cam.zoom=1; cam.dig=1; cam.hwZoom=false; cam.zoomCaps=null; cam.hwApplied=1;
     await startStream(target);
