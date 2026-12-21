@@ -1,13 +1,15 @@
 {
-  "version": "2026-12-18",
+  "version": "2026-12-21",
   "processes": [
     {
       "id": "education",
       "title": "소장 교육자료",
       "icon": "📚",
       "category": "mgmt",
+      "cat": "phase_common",
+      "struct": "common",
       "folder": "소장교육",
-      "order": 0,
+      "order": 1,
       "items": []
     },
     {
@@ -15,8 +17,10 @@
       "title": "현장 관리",
       "icon": "🏢",
       "category": "mgmt",
+      "cat": "phase_common",
+      "struct": "common",
       "folder": "현장관리",
-      "order": 1,
+      "order": 2,
       "items": []
     },
     {
@@ -24,17 +28,21 @@
       "title": "안전 관리",
       "icon": "🦺",
       "category": "safety",
+      "cat": "phase_common",
+      "struct": "common",
       "folder": "안전관리",
-      "order": 2,
+      "order": 3,
       "items": []
     },
     {
       "id": "safe",
       "title": "온열질환 예방 가이드",
-      "icon": "📦",
+      "icon": "🌡️",
       "category": "safety",
+      "cat": "phase_common",
+      "struct": "common",
       "folder": "온열질환 예방관리 자료",
-      "order": 3,
+      "order": 4,
       "items": []
     },
     {
@@ -42,8 +50,10 @@
       "title": "우천시 관리",
       "icon": "🌧️",
       "category": "mgmt",
+      "cat": "phase_common",
+      "struct": "common",
       "folder": "우천시 관리",
-      "order": 4,
+      "order": 5,
       "items": []
     },
     {
@@ -51,8 +61,10 @@
       "title": "동절기 관리",
       "icon": "❄️",
       "category": "mgmt",
+      "cat": "phase_common",
+      "struct": "common",
       "folder": "동절기관리",
-      "order": 5,
+      "order": 6,
       "items": []
     },
     {
@@ -60,17 +72,21 @@
       "title": "보양 관리",
       "icon": "🛡️",
       "category": "mgmt",
+      "cat": "phase_common",
+      "struct": "common",
       "folder": "보양관리",
-      "order": 6,
+      "order": 7,
       "items": []
     },
     {
       "id": "disabled",
       "title": "장애인 설치기준 매뉴얼",
-      "icon": "👨‍",
+      "icon": "♿",
       "category": "mgmt",
+      "cat": "phase_common",
+      "struct": "common",
       "folder": "장애인설치기준매뉴얼",
-      "order": 7,
+      "order": 8,
       "items": []
     },
     {
@@ -78,8 +94,10 @@
       "title": "도면 검토",
       "icon": "📐",
       "category": "design",
+      "cat": "phase_common",
+      "struct": "common",
       "folder": "도면검토",
-      "order": 8,
+      "order": 9,
       "items": []
     },
     {
@@ -87,8 +105,10 @@
       "title": "토목 공사",
       "icon": "⛏️",
       "category": "structure",
+      "cat": "phase_structure",
+      "struct": "common",
       "folder": "토목공사",
-      "order": 9,
+      "order": 10,
       "items": []
     },
     {
@@ -96,44 +116,67 @@
       "title": "기초 공사",
       "icon": "🧱",
       "category": "structure",
+      "cat": "phase_structure",
+      "struct": "common",
       "folder": "기초공사",
-      "order": 10,
-      "items": []
-    },
-    {
-      "id": "frame",
-      "title": "목조 공사",
-      "icon": "🏗️",
-      "category": "structure",
-      "folder": "목골공사",
       "order": 11,
       "items": []
     },
     {
-      "id": "Concrete",
-      "title": "콘크리트공사",
-      "icon": "📦",
+      "id": "frame",
+      "title": "목조 공사 (경량목)",
+      "icon": "🪵",
       "category": "structure",
-      "folder": "콘크리트공사",
+      "cat": "phase_structure",
+      "struct": "timber",
+      "substruct": "light",
+      "folder": "목골공사",
       "order": 12,
       "items": []
     },
     {
-      "id": "Steel",
-      "title": "철골공사",
-      "icon": "📦",
+      "id": "heavy_timber",
+      "title": "중목·공학목재 공사",
+      "icon": "🏗️",
       "category": "structure",
-      "folder": "철골공사",
+      "cat": "phase_structure",
+      "struct": "timber",
+      "substruct": "heavy",
+      "folder": "골조공사",
       "order": 13,
       "items": []
     },
     {
-      "id": "Brick",
-      "title": "조적 석재공사",
-      "icon": "📦",
+      "id": "Concrete",
+      "title": "RC(철근콘크리트) 공사",
+      "icon": "🏢",
       "category": "structure",
-      "folder": "조적공사시방",
+      "cat": "phase_structure",
+      "struct": "rc",
+      "folder": "콘크리트공사",
       "order": 14,
+      "items": []
+    },
+    {
+      "id": "Steel",
+      "title": "철골 공사",
+      "icon": "🔩",
+      "category": "structure",
+      "cat": "phase_structure",
+      "struct": "steel",
+      "folder": "철골공사",
+      "order": 15,
+      "items": []
+    },
+    {
+      "id": "Brick",
+      "title": "조적·석재 공사",
+      "icon": "🏛️",
+      "category": "structure",
+      "cat": "phase_structure",
+      "struct": "masonry",
+      "folder": "조적공사시방",
+      "order": 16,
       "items": []
     },
     {
@@ -141,17 +184,10 @@
       "title": "창호 공사",
       "icon": "🪟",
       "category": "interior",
+      "cat": "phase_envelope",
+      "struct": "common",
       "folder": "창호공사",
-      "order": 15,
-      "items": []
-    },
-    {
-      "id": "hvac",
-      "title": "난방 설비",
-      "icon": "🔥",
-      "category": "mep",
-      "folder": "난방설비",
-      "order": 16,
+      "order": 17,
       "items": []
     },
     {
@@ -159,26 +195,10 @@
       "title": "단열 공사",
       "icon": "🌡️",
       "category": "exterior",
+      "cat": "phase_envelope",
+      "struct": "common",
       "folder": "단열공사",
-      "order": 17,
-      "items": []
-    },
-    {
-      "id": "electric",
-      "title": "전기·통신·소방",
-      "icon": "⚡",
-      "category": "mep",
-      "folder": "전기통신소방",
       "order": 18,
-      "items": []
-    },
-    {
-      "id": "interior",
-      "title": "내장 공사",
-      "icon": "🪟",
-      "category": "interior",
-      "folder": "내장공사",
-      "order": 19,
       "items": []
     },
     {
@@ -186,17 +206,10 @@
       "title": "방수·타일",
       "icon": "💧",
       "category": "interior",
+      "cat": "phase_envelope",
+      "struct": "common",
       "folder": "방수타일",
-      "order": 20,
-      "items": []
-    },
-    {
-      "id": "painting",
-      "title": "도장·도배·필름",
-      "icon": "🎨",
-      "category": "interior",
-      "folder": "도장도배필름",
-      "order": 21,
+      "order": 19,
       "items": []
     },
     {
@@ -204,8 +217,10 @@
       "title": "지붕 공사",
       "icon": "🏡",
       "category": "exterior",
+      "cat": "phase_envelope",
+      "struct": "common",
       "folder": "지붕공사",
-      "order": 22,
+      "order": 20,
       "items": []
     },
     {
@@ -213,8 +228,10 @@
       "title": "외장 공사",
       "icon": "🏠",
       "category": "exterior",
+      "cat": "phase_envelope",
+      "struct": "common",
       "folder": "외장공사",
-      "order": 23,
+      "order": 21,
       "items": []
     },
     {
@@ -222,8 +239,54 @@
       "title": "금속 공사",
       "icon": "🔧",
       "category": "exterior",
+      "cat": "phase_envelope",
+      "struct": "common",
       "folder": "금속공사",
+      "order": 22,
+      "items": []
+    },
+    {
+      "id": "hvac",
+      "title": "난방 설비",
+      "icon": "🔥",
+      "category": "mep",
+      "cat": "phase_interior",
+      "struct": "common",
+      "folder": "난방설비",
+      "order": 23,
+      "items": []
+    },
+    {
+      "id": "electric",
+      "title": "전기·통신·소방",
+      "icon": "⚡",
+      "category": "mep",
+      "cat": "phase_interior",
+      "struct": "common",
+      "folder": "전기통신소방",
       "order": 24,
+      "items": []
+    },
+    {
+      "id": "interior",
+      "title": "내장 공사",
+      "icon": "🛋️",
+      "category": "interior",
+      "cat": "phase_interior",
+      "struct": "common",
+      "folder": "내장공사",
+      "order": 25,
+      "items": []
+    },
+    {
+      "id": "painting",
+      "title": "도장·도배·필름",
+      "icon": "🎨",
+      "category": "interior",
+      "cat": "phase_interior",
+      "struct": "common",
+      "folder": "도장도배필름",
+      "order": 26,
       "items": []
     },
     {
@@ -231,8 +294,10 @@
       "title": "가구 공사",
       "icon": "🪑",
       "category": "interior",
+      "cat": "phase_interior",
+      "struct": "common",
       "folder": "가구공사",
-      "order": 25,
+      "order": 27,
       "items": []
     },
     {
@@ -240,25 +305,9 @@
       "title": "열관류율",
       "icon": "📊",
       "category": "safety",
+      "cat": "phase_closeout",
+      "struct": "common",
       "folder": "열관류율",
-      "order": 26,
-      "items": []
-    },
-    {
-      "id": "material",
-      "title": "자재·폐기물 관리",
-      "icon": "📦",
-      "category": "mgmt",
-      "folder": "자재폐기물",
-      "order": 27,
-      "items": []
-    },
-    {
-      "id": "penalty",
-      "title": "패널티 기준",
-      "icon": "⚠️",
-      "category": "mgmt",
-      "folder": "패널티",
       "order": 28,
       "items": []
     },
@@ -267,6 +316,8 @@
       "title": "품질시험계획",
       "icon": "✅",
       "category": "safety",
+      "cat": "phase_closeout",
+      "struct": "common",
       "folder": "품질시험계획",
       "order": 29,
       "items": []
@@ -276,8 +327,32 @@
       "title": "철도인접지역 검토",
       "icon": "🚆",
       "category": "safety",
+      "cat": "phase_closeout",
+      "struct": "common",
       "folder": "철도인접지역검토",
       "order": 30,
+      "items": []
+    },
+    {
+      "id": "material",
+      "title": "자재·폐기물 관리",
+      "icon": "📦",
+      "category": "mgmt",
+      "cat": "phase_closeout",
+      "struct": "common",
+      "folder": "자재폐기물",
+      "order": 31,
+      "items": []
+    },
+    {
+      "id": "penalty",
+      "title": "패널티 기준",
+      "icon": "⚠️",
+      "category": "mgmt",
+      "cat": "phase_closeout",
+      "struct": "common",
+      "folder": "패널티",
+      "order": 32,
       "items": []
     },
     {
@@ -285,17 +360,21 @@
       "title": "준공 청소",
       "icon": "🧹",
       "category": "mgmt",
+      "cat": "phase_closeout",
+      "struct": "common",
       "folder": "준공청소",
-      "order": 31,
+      "order": 33,
       "items": []
     },
     {
       "id": "Inspection",
       "title": "준공관련검토사항",
-      "icon": "📦",
+      "icon": "📋",
       "category": "design",
+      "cat": "phase_closeout",
+      "struct": "common",
       "folder": "준공관련",
-      "order": 32,
+      "order": 34,
       "items": []
     },
     {
@@ -303,8 +382,10 @@
       "title": "엔딩",
       "icon": "🏁",
       "category": "mgmt",
+      "cat": "phase_closeout",
+      "struct": "common",
       "folder": "엔딩",
-      "order": 33,
+      "order": 35,
       "items": []
     }
   ]
