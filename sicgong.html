@@ -7241,6 +7241,8 @@ async function loadGhIndex(){
 // standalone(홈 화면 아이콘) → device ID 표시 + 정상 인증 흐름
 function isStandaloneMode(){
   try {
+    // Android APK WebView (MainActivity가 window.DujonApp 브리지·window.__dujonNativePrint 주입) → standalone 취급
+    if(window.DujonApp || window.__dujonNativePrint) return true;
     // Android Chrome / 일반: matchMedia
     if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
     // iOS Safari
@@ -7312,7 +7314,7 @@ function showAddToHomeScreenGuide(){
   if(!auth) return;
   // 기존 인증 화면 내용을 안내로 교체
   auth.innerHTML =
-    '<div style="max-width:480px;margin:0 auto;padding:24px 20px;color:#1e293b;">' +
+    '<div style="position:relative;z-index:2;width:100%;max-width:480px;box-sizing:border-box;margin:0 auto;padding:24px 20px;color:#1e293b;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 12px 40px rgba(15,31,56,.10);">' +
       '<div style="text-align:center;margin-bottom:20px;">' +
         '<div style="font-size:48px;margin-bottom:8px;">📱</div>' +
         '<div style="font-size:18px;font-weight:800;color:#1d4ed8;margin-bottom:6px;">홈 화면에 앱 추가 필요</div>' +
