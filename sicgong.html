@@ -946,8 +946,9 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
 <div class="tbar">
   <div class="tab active" id="tab-view-btn" onclick="switchTab('view')">📋 자료 보기</div>
   <div class="tab" id="tab-ph-btn" onclick="switchTab('photo')">📷 사진대지</div>
-  <div class="tab" id="tab-stake-btn" onclick="switchTab('stake')">📐 경계말뚝</div>
-  <div class="tab" id="tab-reg-btn" onclick="switchTab('reg')">⚖️ 법적규제</div>
+  <!-- VWorld 키 만료로 임시 숨김 (복구 시 style 및 주석 제거) -->
+  <div class="tab" id="tab-stake-btn" onclick="switchTab('stake')" style="display:none;">📐 경계말뚝</div>
+  <div class="tab" id="tab-reg-btn" onclick="switchTab('reg')" style="display:none;">⚖️ 법적규제</div>
 </div>
 
 <!-- ══ VIEW TAB ══ -->
