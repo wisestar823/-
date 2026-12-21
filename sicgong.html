@@ -1972,16 +1972,16 @@ let DATA=[
   {"id": "Brick", "cat": "phase_structure", "title": "조적·석재 공사", "icon": "🏛️", "category": "structure", "struct": "masonry", "order": 16, "folder": "조적공사시방", "items": []},
   {"id": "window", "cat": "phase_envelope", "title": "창호 공사", "icon": "🪟", "category": "interior", "struct": "common", "order": 17, "folder": "창호공사", "items": []},
   {"id": "insulation", "cat": "phase_envelope", "title": "단열 공사", "icon": "🌡️", "category": "exterior", "struct": "common", "order": 18, "folder": "단열공사", "items": []},
-  {"id": "waterproof", "cat": "phase_envelope", "title": "방수·타일", "icon": "💧", "category": "interior", "struct": "common", "order": 19, "folder": "방수타일", "items": []},
-  {"id": "roof", "cat": "phase_envelope", "title": "지붕 공사", "icon": "🏡", "category": "exterior", "struct": "common", "order": 20, "folder": "지붕공사", "items": []},
-  {"id": "exterior", "cat": "phase_envelope", "title": "외장 공사", "icon": "🏠", "category": "exterior", "struct": "common", "order": 21, "folder": "외장공사", "items": []},
-  {"id": "metal", "cat": "phase_envelope", "title": "금속 공사", "icon": "🔧", "category": "exterior", "struct": "common", "order": 22, "folder": "금속공사", "items": []},
-  {"id": "hvac", "cat": "phase_interior", "title": "난방 설비", "icon": "🔥", "category": "mep", "struct": "common", "order": 23, "folder": "난방설비", "items": []},
-  {"id": "electric", "cat": "phase_interior", "title": "전기·통신·소방", "icon": "⚡", "category": "mep", "struct": "common", "order": 24, "folder": "전기통신소방", "items": []},
-  {"id": "interior", "cat": "phase_interior", "title": "내장 공사", "icon": "🛋️", "category": "interior", "struct": "common", "order": 25, "folder": "내장공사", "items": []},
-  {"id": "painting", "cat": "phase_interior", "title": "도장·도배·필름", "icon": "🎨", "category": "interior", "struct": "common", "order": 26, "folder": "도장도배필름", "items": []},
-  {"id": "furniture", "cat": "phase_interior", "title": "가구 공사", "icon": "🪑", "category": "interior", "struct": "common", "order": 27, "folder": "가구공사", "items": []},
-  {"id": "thermal", "cat": "phase_closeout", "title": "열관류율", "icon": "📊", "category": "safety", "struct": "common", "order": 28, "folder": "열관류율", "items": []},
+  {"id": "thermal", "cat": "phase_envelope", "title": "열관류율", "icon": "📊", "category": "safety", "struct": "common", "order": 19, "folder": "열관류율", "items": []},
+  {"id": "waterproof", "cat": "phase_envelope", "title": "방수·타일", "icon": "💧", "category": "interior", "struct": "common", "order": 20, "folder": "방수타일", "items": []},
+  {"id": "roof", "cat": "phase_envelope", "title": "지붕 공사", "icon": "🏡", "category": "exterior", "struct": "common", "order": 21, "folder": "지붕공사", "items": []},
+  {"id": "exterior", "cat": "phase_envelope", "title": "외장 공사", "icon": "🏠", "category": "exterior", "struct": "common", "order": 22, "folder": "외장공사", "items": []},
+  {"id": "metal", "cat": "phase_envelope", "title": "금속 공사", "icon": "🔧", "category": "exterior", "struct": "common", "order": 23, "folder": "금속공사", "items": []},
+  {"id": "hvac", "cat": "phase_interior", "title": "난방 설비·방통", "icon": "🔥", "category": "mep", "struct": "common", "order": 24, "folder": "난방설비", "items": []},
+  {"id": "electric", "cat": "phase_interior", "title": "전기·통신·소방", "icon": "⚡", "category": "mep", "struct": "common", "order": 25, "folder": "전기통신소방", "items": []},
+  {"id": "interior", "cat": "phase_interior", "title": "내장 공사", "icon": "🛋️", "category": "interior", "struct": "common", "order": 26, "folder": "내장공사", "items": []},
+  {"id": "painting", "cat": "phase_interior", "title": "도장·도배·필름", "icon": "🎨", "category": "interior", "struct": "common", "order": 27, "folder": "도장도배필름", "items": []},
+  {"id": "furniture", "cat": "phase_interior", "title": "가구 공사", "icon": "🪑", "category": "interior", "struct": "common", "order": 28, "folder": "가구공사", "items": []},
   {"id": "quality", "cat": "phase_closeout", "title": "품질시험계획", "icon": "✅", "category": "safety", "struct": "common", "order": 29, "folder": "품질시험계획", "items": []},
   {"id": "railroad", "cat": "phase_closeout", "title": "철도인접지역 검토", "icon": "🚆", "category": "safety", "struct": "common", "order": 30, "folder": "철도인접지역검토", "items": []},
   {"id": "material", "cat": "phase_closeout", "title": "자재·폐기물 관리", "icon": "📦", "category": "mgmt", "struct": "common", "order": 31, "folder": "자재폐기물", "items": []},
@@ -2002,7 +2002,7 @@ let DATA=[
 //   5. 실패 시 fallback 유지 (조용히)
 // ════════════════════════════════════════════════════════════════
 (function(){
-  var CACHE_KEY = 'sic_processes_cache_v2';
+  var CACHE_KEY = 'sic_processes_cache_v3';
 
   // step 1: localStorage 캐시 즉시 적용
   try {

@@ -202,6 +202,17 @@
       "items": []
     },
     {
+      "id": "thermal",
+      "title": "열관류율",
+      "icon": "📊",
+      "category": "safety",
+      "cat": "phase_envelope",
+      "struct": "common",
+      "folder": "열관류율",
+      "order": 19,
+      "items": []
+    },
+    {
       "id": "waterproof",
       "title": "방수·타일",
       "icon": "💧",
@@ -209,7 +220,7 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "방수타일",
-      "order": 19,
+      "order": 20,
       "items": []
     },
     {
@@ -220,7 +231,7 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "지붕공사",
-      "order": 20,
+      "order": 21,
       "items": []
     },
     {
@@ -231,7 +242,7 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "외장공사",
-      "order": 21,
+      "order": 22,
       "items": []
     },
     {
@@ -242,18 +253,18 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "금속공사",
-      "order": 22,
+      "order": 23,
       "items": []
     },
     {
       "id": "hvac",
-      "title": "난방 설비",
+      "title": "난방 설비·방통",
       "icon": "🔥",
       "category": "mep",
       "cat": "phase_interior",
       "struct": "common",
       "folder": "난방설비",
-      "order": 23,
+      "order": 24,
       "items": []
     },
     {
@@ -264,7 +275,7 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "전기통신소방",
-      "order": 24,
+      "order": 25,
       "items": []
     },
     {
@@ -275,7 +286,7 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "내장공사",
-      "order": 25,
+      "order": 26,
       "items": []
     },
     {
@@ -286,7 +297,7 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "도장도배필름",
-      "order": 26,
+      "order": 27,
       "items": []
     },
     {
@@ -297,17 +308,6 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "가구공사",
-      "order": 27,
-      "items": []
-    },
-    {
-      "id": "thermal",
-      "title": "열관류율",
-      "icon": "📊",
-      "category": "safety",
-      "cat": "phase_closeout",
-      "struct": "common",
-      "folder": "열관류율",
       "order": 28,
       "items": []
     },
