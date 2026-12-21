@@ -874,11 +874,6 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
   .mdesc{font-size:12px;margin-bottom:12px;line-height:1.55;}
   .ri{font-size:11px;}
   .foldbtns{margin-left:0;}
-  .filter-panel{padding:11px 12px;gap:9px;border-radius:10px;margin-bottom:12px;}
-  .filter-row{gap:6px;}
-  .filter-label{width:100%;font-size:10.5px;}
-  .chip{padding:5px 10px;font-size:11px;}
-  .chip-num{width:14px;height:14px;font-size:9px;}
   .grid{grid-template-columns:1fr;gap:10px;}
   .ch{padding:11px 11px 10px 15px;gap:8px;}
   .cnum{min-width:24px;height:22px;font-size:10px;}
@@ -890,6 +885,16 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
   .struct-badge{font-size:8.5px;padding:1px 4px;}
   .gh-file-btn{padding:5px 8px;font-size:10.5px;min-width:38px;}
   #toast{font-size:12px;bottom:16px;max-width:90vw;white-space:normal;text-align:center;}
+}
+/* ── 모바일 필터: 한 줄 가로 스크롤 레일 (≤768px) ── */
+@media(max-width:768px){
+  .filter-panel{padding:12px;gap:10px;border-radius:10px;margin-bottom:12px;}
+  .filter-row{flex-direction:column;align-items:stretch;gap:0;flex-wrap:nowrap;}
+  .filter-label{width:100%;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;letter-spacing:.02em;}
+  .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:2px;scrollbar-width:none;flex:1 1 100%;min-width:0;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{flex-shrink:0;white-space:nowrap;height:32px;padding:0 12px;font-size:12px;}
+  .chip-num{width:15px;height:15px;font-size:9.5px;flex-shrink:0;}
 }
 </style>
 </head>
