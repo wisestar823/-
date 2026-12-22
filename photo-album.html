@@ -443,7 +443,7 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
   .cam-st{font-size:.7rem;padding:8px 2px}
 }
 
-/* 드라이브 업로드 시트 */
+/* 사진 공유 시트 */
 #drv-dim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:none;align-items:flex-end}
 #drv-dim.on{display:flex}
 #drv-sheet{background:#1c1c1c;border-radius:18px 18px 0 0;width:100%;padding:20px 16px 30px;display:flex;flex-direction:column;gap:10px;color:#ddd;max-height:92vh;overflow-y:auto}
@@ -457,7 +457,17 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 .drv-act.primary:active{background:#174723}
 .drv-act:active{filter:brightness(1.12)}
 .drv-act.off{opacity:.55}
-.drv-adv{display:flex;flex-direction:column;gap:6px;margin-top:2px;padding-top:10px;border-top:1px solid #2c2c2c}
+#drv-chunks{display:flex;flex-direction:column;gap:8px}
+#drv-chunks:empty{display:none}
+.drv-save-all{background:#2c2c2c;color:#ddd;border-radius:11px;padding:12px 14px;width:100%;font-size:.8rem;font-weight:700;text-align:center;font-family:inherit}
+.drv-save-all:active{filter:brightness(1.2)}
+.drv-save-all[hidden]{display:none}
+.drv-adv{margin-top:2px}
+.drv-adv summary{font-size:.7rem;color:#888;letter-spacing:.03em;padding:8px 0;cursor:pointer;list-style:none;user-select:none}
+.drv-adv summary::-webkit-details-marker{display:none}
+.drv-adv summary::before{content:'▸ ';font-size:.72rem}
+.drv-adv[open] summary::before{content:'▾ '}
+.drv-adv-body{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid #2c2c2c}
 .drv-adv-h{font-size:.7rem;color:#888;letter-spacing:.03em}
 .drv-adv-row{display:flex;gap:6px}
 .drv-btn{flex:1;background:#2c2c2c;color:#ccc;border-radius:9px;padding:11px 0;font-size:.76rem;font-weight:700}
@@ -655,26 +665,26 @@ body.savefail #toast{top:calc(84px + env(safe-area-inset-top,0px))}
 
 <div id="drv-dim">
   <div id="drv-sheet">
-    <h3>드라이브 업로드</h3>
+    <h3>사진 공유</h3>
     <div id="drv-target"></div>
-    <button class="drv-act primary" id="drv-share">
-      <span>공유로 Google Drive에 올리기</span>
-      <small>공유 시트에서 ‘Drive’ 앱을 선택해 대상 폴더로 저장하세요 (여러 장 한 번에 전달)</small>
-    </button>
-    <a class="drv-act" id="drv-open" href="https://drive.google.com/drive/folders/1HndRIOXPMK-04_iXZLDeoswOe65tGZwP" target="_blank" rel="noopener">
-      <span>현장사진 드라이브 폴더 열기</span>
-      <small>오늘 생성된 드라이브 폴더를 새 탭으로 엽니다</small>
-    </a>
-    <button class="drv-btn" id="drv-dl-fallback" hidden>대신 현장 사진 일괄 저장</button>
-    <div class="drv-adv">
-      <div class="drv-adv-h">고급 (선택) · Google Apps Script 웹앱 자동 업로드</div>
-      <div class="cv-fld"><input id="drv-gas-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
-      <div class="drv-adv-row">
-        <button class="drv-btn" id="drv-gas-save">URL 저장</button>
-        <button class="drv-btn" id="drv-gas-run" disabled>현재 현장 사진 업로드</button>
+    <div id="drv-chunks"></div>
+    <button class="drv-save-all" id="drv-dl-fallback">전체 사진 기기에 저장</button>
+    <details class="drv-adv" id="drv-adv">
+      <summary>고급 설정 · Google Apps Script 자동 업로드</summary>
+      <div class="drv-adv-body">
+        <a class="drv-act" id="drv-open" href="https://drive.google.com/drive/folders/1HndRIOXPMK-04_iXZLDeoswOe65tGZwP" target="_blank" rel="noopener">
+          <span>현장사진 드라이브 폴더 열기</span>
+          <small>드라이브 폴더를 새 탭으로 엽니다</small>
+        </a>
+        <div class="drv-adv-h">Google Apps Script 웹앱 자동 업로드</div>
+        <div class="cv-fld"><input id="drv-gas-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
+        <div class="drv-adv-row">
+          <button class="drv-btn" id="drv-gas-save">URL 저장</button>
+          <button class="drv-btn" id="drv-gas-run" disabled>현재 현장 사진 업로드</button>
+        </div>
+        <div id="drv-gas-note"></div>
       </div>
-      <div id="drv-gas-note"></div>
-    </div>
+    </details>
     <div id="drv-status"></div>
     <button id="drv-cancel">닫기</button>
   </div>
@@ -782,30 +792,115 @@ function toast(msg,ms,act){
 }
 
 /* ══════════════════
-   임시저장소 (localStorage 단일 키 pa_v26_data)
+   임시저장소 (IndexedDB pa_v26_idb > state/current, 예외 환경만 localStorage pa_v26_data)
 ══════════════════ */
 const K_DATA='pa_v26_data', K_CAMST='pa_camstatus_v26', K_GAS='pa_gas_url_v26', K_WIDE='pa_wide_device_id';
+const IDB_NAME='pa_v26_idb', IDB_VER=1, IDB_STORE='state', IDB_KEY='current';
 const LIVE_URL='https://wisestar823.github.io/-/photo-album.html';
 let seq=0, saveTimer=null, quotaToastAt=0, cvInfo={};
 
-function readStore(){
-  let d={};
-  try{ d=JSON.parse(localStorage.getItem(K_DATA)||'{}')||{}; }catch(e){ d={}; }
+/* ── IndexedDB ── */
+let idbDb=null, idbChecked=false, idbOpenPromise=null;
+let idbPending=null, idbWriting=false, idbWritePromise=Promise.resolve();
+function idbOpen(){
+  if(idbOpenPromise)return idbOpenPromise;
+  idbOpenPromise=new Promise(resolve=>{
+    let done=false;
+    const fin=db=>{ if(done)return; done=true; idbChecked=true; resolve(db||null); };
+    try{
+      if(!window.indexedDB){ fin(null); return; }
+      const req=indexedDB.open(IDB_NAME, IDB_VER);
+      req.onupgradeneeded=()=>{ const db=req.result; if(!db.objectStoreNames.contains(IDB_STORE))db.createObjectStore(IDB_STORE); };
+      req.onsuccess=()=>{
+        const db=req.result;
+        db.onversionchange=()=>{ try{db.close();}catch(e){} if(idbDb===db)idbDb=null; };
+        fin(db);
+      };
+      req.onerror=()=>fin(null);
+      req.onblocked=()=>fin(null);
+    }catch(e){ fin(null); }
+  });
+  return idbOpenPromise;
+}
+function idbGet(db){
+  return new Promise((resolve,reject)=>{
+    try{
+      const tx=db.transaction(IDB_STORE,'readonly');
+      const req=tx.objectStore(IDB_STORE).get(IDB_KEY);
+      req.onsuccess=()=>resolve(req.result||null);
+      req.onerror=()=>reject(req.error||new Error('IndexedDB 읽기 실패'));
+    }catch(e){ reject(e); }
+  });
+}
+function idbPut(db,obj){
+  return new Promise((resolve,reject)=>{
+    try{
+      const tx=db.transaction(IDB_STORE,'readwrite');
+      tx.objectStore(IDB_STORE).put(obj, IDB_KEY);
+      tx.oncomplete=()=>resolve(true);
+      tx.onerror=()=>reject(tx.error||new Error('IndexedDB 저장 실패'));
+      tx.onabort=()=>reject(tx.error||new Error('IndexedDB 저장 중단'));
+    }catch(e){ reject(e); }
+  });
+}
+function idbDelete(db){
+  return new Promise((resolve,reject)=>{
+    try{
+      const tx=db.transaction(IDB_STORE,'readwrite');
+      tx.objectStore(IDB_STORE).delete(IDB_KEY);
+      tx.oncomplete=()=>resolve(true);
+      tx.onerror=()=>reject(tx.error||new Error('IndexedDB 삭제 실패'));
+      tx.onabort=()=>reject(tx.error||new Error('IndexedDB 삭제 중단'));
+    }catch(e){ reject(e); }
+  });
+}
+/* 비동기 쓰기를 직렬화 — 연속 호출되면 항상 최신 payload가 마지막에 기록된다 */
+function idbQueueWrite(payload){
+  idbPending=payload;
+  if(idbWriting)return idbWritePromise;
+  idbWriting=true;
+  idbWritePromise=(async()=>{
+    while(idbPending){
+      const p=idbPending; idbPending=null;
+      let ok=true;
+      try{
+        if(!idbDb)throw new Error('IndexedDB 연결 없음');
+        await idbPut(idbDb,p);
+      }catch(e){
+        ok=false;
+        setSaveFailBadge(true);
+        /* IndexedDB 저장이 실패하면 보조로 localStorage에라도 남겨 둔다 */
+        try{ localStorage.setItem(K_DATA, JSON.stringify(p)); }catch(e2){}
+      }
+      if(ok&&saveFailed)setSaveFailBadge(false);
+    }
+    idbWriting=false;
+  })();
+  return idbWritePromise;
+}
+
+function normalizeStore(d){
   const out={slots:[],idx:0,seq:0,cv:{}};
-  if(Array.isArray(d.slots)){
+  if(d&&Array.isArray(d.slots)){
     out.slots=d.slots.filter(s=>s&&s.id).map(s=>({
       id:String(s.id), src:s.src||null, f0:s.f0||'양호', f1:s.f1||'현장전경', f2:s.f2||'',
       badges:Array.isArray(s.badges)?s.badges:[]
     }));
   }
-  out.idx=Math.max(0, d.idx|0);
+  out.idx=Math.max(0, (d&&(d.idx|0))||0);
   out.slots.forEach(s=>{ const n=parseInt(String(s.id).replace(/^s/,''),10); if(n>out.idx)out.idx=n; });
-  out.seq=Math.max(0, d.seq|0, out.slots.length);
-  if(d.cv&&typeof d.cv==='object'&&!Array.isArray(d.cv)) out.cv=d.cv;
+  out.seq=Math.max(0, (d&&(d.seq|0))||0, out.slots.length);
+  if(d&&d.cv&&typeof d.cv==='object'&&!Array.isArray(d.cv)) out.cv=d.cv;
   return out;
 }
+function readLocalRaw(){
+  try{ return JSON.parse(localStorage.getItem(K_DATA)||'null'); }catch(e){ return null; }
+}
+function readStore(){
+  return normalizeStore(readLocalRaw()||{});
+}
 let saveFailed=false, nearQuotaWarned=false;
-const QUOTA_WARN_CHARS=Math.round(3.8*1024*1024);   /* localStorage 한도(약 5MiB 문자) 대비 3.8MB 임박 안내 */
+const QUOTA_WARN_CHARS=Math.round(3.8*1024*1024);   /* localStorage fallback 한도(약 5MiB 문자) 대비 3.8MB 임박 안내 */
 function setSaveFailBadge(on){
   saveFailed=!!on;
   const el=$('save-fail-bar');
@@ -829,8 +924,14 @@ function saveNow(opt){
   clearTimeout(saveTimer); saveTimer=null;
   saveNow.nearJustWarned=false;
   try{ collect(); }catch(e){}
+  const payload={slots,idx,seq,cv:cvInfo,savedAt:Date.now()};
+  /* IndexedDB 사용 중: 비동기 저장(직렬화)하고 localStorage 5MB 경고는 띄우지 않는다 */
+  if(idbDb){
+    idbQueueWrite(payload);
+    return true;
+  }
   let str;
-  try{ str=JSON.stringify({slots,idx,seq,cv:cvInfo,savedAt:Date.now()}); }
+  try{ str=JSON.stringify(payload); }
   catch(e){ setSaveFailBadge(true); if(!(opt&&opt.quiet))quotaWarn(); return false; }
   let ok=true;
   try{ localStorage.setItem(K_DATA, str); }
@@ -847,9 +948,31 @@ function saveProject(){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{ saveTimer=null; saveNow(); },280);
 }
-function initStore(){
+async function initStore(){
   loadCamStatus();
-  const d=readStore();
+  let d=null;
+  const db=await idbOpen();
+  if(db){
+    idbDb=db;
+    let rec=null;
+    try{ rec=await idbGet(db); }catch(e){ rec=null; }
+    if(rec&&typeof rec==='object') d=normalizeStore(rec);
+    /* IndexedDB에 데이터가 없으면 기존 localStorage(pa_v26_data)를 1회 마이그레이션 */
+    if(!d){
+      const legacy=readLocalRaw();
+      if(legacy&&typeof legacy==='object'){
+        d=normalizeStore(legacy);
+        try{
+          await idbPut(db, {slots:d.slots, idx:d.idx, seq:d.seq, cv:d.cv, savedAt:Date.now()});
+          localStorage.removeItem(K_DATA);
+        }catch(e){}
+      }else{
+        d=normalizeStore({});
+      }
+    }
+  }else{
+    d=readStore();
+  }
   slots=d.slots; idx=d.idx; seq=d.seq; cvInfo=d.cv||{};
   $('hdr-print').addEventListener('click',openPrintSheet);
   $('hdr-reset').addEventListener('click',resetAll);
@@ -864,6 +987,12 @@ async function resetAll(){
   clearTimeout(saveTimer); saveTimer=null;
   slots=[]; idx=0; seq=0; cvInfo={};
   try{ localStorage.removeItem(K_DATA); }catch(e){}
+  /* 대기 중인 IndexedDB 저장을 취소하고 현재 레코드도 삭제 */
+  idbPending=null;
+  try{ await idbWritePromise; }catch(e){}
+  if(idbDb){
+    try{ await idbDelete(idbDb); }catch(e){}
+  }
   /* 0.6x 초광각 렌즈 고정도 함께 해제 */
   try{ localStorage.removeItem(K_WIDE); }catch(e){}
   setSaveFailBadge(false); nearQuotaWarned=false; quotaToastAt=0;
@@ -979,17 +1108,20 @@ function mkSlot(src,st){
 }
 
 /* ── 파일 ── */
-/* 이미지 압축: 최대 1200px, JPEG 0.78 */
+/* 이미지 압축: 긴 변 최대 1024px, JPEG 0.62 (세로 사진도 긴 변 기준) */
 function compressImg(src, cb){
   const img=new Image();
   img.onload=function(){
-    const MAX=1200;
+    const MAX=1024;
     let w=img.width, h=img.height;
-    if(w>MAX){h=Math.round(h*MAX/w);w=MAX;}
+    if(w>MAX||h>MAX){
+      const r=Math.min(MAX/w, MAX/h);
+      w=Math.max(1,Math.round(w*r)); h=Math.max(1,Math.round(h*r));
+    }
     const c=document.createElement('canvas');
     c.width=w;c.height=h;
     c.getContext('2d').drawImage(img,0,0,w,h);
-    cb(c.toDataURL('image/jpeg',0.78));
+    cb(c.toDataURL('image/jpeg',0.62));
   };
   img.src=src;
 }
@@ -2531,7 +2663,7 @@ ${pages}
 }
 
 /* ══════════════════
-   드라이브 업로드 시트
+   사진 공유 시트 (10장 단위 묶음 공유 + 고급 설정 접기)
 ══════════════════ */
 const DRIVE_FOLDER_URL='https://drive.google.com/drive/folders/1HndRIOXPMK-04_iXZLDeoswOe65tGZwP';
 const DRIVE_FOLDER_ID='1HndRIOXPMK-04_iXZLDeoswOe65tGZwP';
@@ -2556,51 +2688,69 @@ function updGasBtns(){
   const run=$('drv-gas-run');
   run.disabled=!ok||gasBusy;
   run.classList.toggle('go',ok&&!gasBusy);
-  $('drv-gas-note').textContent = u ? (ok?'저장된 웹앱으로 현재 현장 사진을 한 장씩 전송합니다.':'저장된 URL 형식이 아니에요. https://script.google.com/macros/s/…/exec 형태인지 확인해 주세요.') : 'Apps Script 웹앱 URL을 저장하면 이 브라우저에서 바로 전송할 수 있어요. (미설정 시 위 1·2번만 사용)';
+  $('drv-gas-note').textContent = u ? (ok?'저장된 웹앱으로 현재 현장 사진을 한 장씩 전송합니다.':'저장된 URL 형식이 아니에요. https://script.google.com/macros/s/…/exec 형태인지 확인해 주세요.') : 'Apps Script 웹앱 URL을 저장하면 이 브라우저에서 바로 전송할 수 있어요.';
 }
-function openDriveSheet(){
+function shareSupported(){ return !!(navigator.share&&window.File&&navigator.canShare); }
+/* 해당 묶음(≤10장)을 클릭 이벤트 안에서 바로 OS 공유창으로 넘김 */
+function shareChunk(from,to){
   const list=drivePhotos();
-  $('drv-target').innerHTML=`대상 폴더: <b>현장사진</b> · 현재 사진 <b>${list.length}장</b>`;
-  const savedGas=gasUrl();
-  if(savedGas)$('drv-gas-url').value=savedGas;
-  const shareBtn=$('drv-share'), fb=$('drv-dl-fallback');
-  if(!list.length){
-    setDrvStatus('현재 현장에 올릴 사진이 없어요. 먼저 사진을 촬영하거나 선택해 주세요.','err');
-    shareBtn.classList.add('off'); fb.hidden=true;
-  }else if(!(navigator.share&&window.File&&navigator.canShare)){
-    setDrvStatus('이 브라우저는 파일 공유(Web Share)를 지원하지 않아요.\n‘대신 현장 사진 일괄 저장’으로 내려받은 뒤 Drive 앱에서 위 폴더에 올려 주세요.','');
-    shareBtn.classList.add('off'); fb.hidden=false;
-  }else{
-    setDrvStatus('',''); shareBtn.classList.remove('off'); fb.hidden=true;
-  }
-  updGasBtns();
-  $('drv-dim').classList.add('on');
-}
-async function driveShare(){
-  const list=drivePhotos();
-  if(!list.length){ toast('올릴 사진이 없어요',1800); return; }
-  const fb=$('drv-dl-fallback');
-  if(!(navigator.share&&window.File&&navigator.canShare)){
-    setDrvStatus('이 브라우저는 파일 공유를 지원하지 않아요.\n‘대신 현장 사진 일괄 저장’으로 내려받은 뒤 Drive 앱에서 올려 주세요.','err');
-    fb.hidden=false; return;
-  }
+  const part=list.slice(from,to);
+  if(!part.length){ setDrvStatus('공유할 사진이 없어요.','err'); return; }
   let files;
-  try{ files=buildDriveFiles(list); }
+  try{ files=buildDriveFiles(part); }
   catch(e){ setDrvStatus('사진 파일을 준비하지 못했어요: '+((e&&e.message)||e),'err'); return; }
   let can=false;
   try{ can=navigator.canShare({files}); }catch(e){ can=false; }
-  if(!can){
-    setDrvStatus(`공유 시트로 전달할 수 없는 형식/용량이에요(사진 ${files.length}장).\n‘대신 현장 사진 일괄 저장’으로 내려받은 뒤 Drive 앱에서 올려 주세요.`,'err');
-    fb.hidden=false; return;
-  }
-  setDrvStatus('공유 시트 여는 중…','');
-  try{
-    await navigator.share({files, title:`현장 사진 ${files.length}장`, text:`현장 사진 ${files.length}장 — Google Drive 대상 폴더에 저장해 주세요.`});
-    setDrvStatus(`공유 시트로 ${files.length}장을 전달했어요.\n공유 대상으로 고른 앱(Drive)에서 대상 폴더에 저장됐는지 꼭 확인해 주세요.`,'ok');
-  }catch(e){
+  if(!can){ setDrvStatus('이 묶음은 공유할 수 없는 형식/용량이에요.\n‘전체 사진 기기에 저장’을 이용해 주세요.','err'); return; }
+  setDrvStatus(`공유창 여는 중… (${part.length}장)`,'');
+  let pr;
+  try{ pr=navigator.share({files, title:'사진대지'}); }
+  catch(e){ pr=Promise.reject(e); }
+  return Promise.resolve(pr).then(()=>{
+    setDrvStatus(`${part.length}장을 공유창으로 넘겼어요.`,'ok');
+  }).catch(e=>{
     if(e&&e.name==='AbortError'){ setDrvStatus('공유가 취소됐어요.',''); }
-    else { setDrvStatus('공유하지 못했어요: '+((e&&e.message)||e)+'\n‘대신 현장 사진 일괄 저장’ 후 Drive 앱에서 올려 주세요.','err'); fb.hidden=false; }
+    else{ setDrvStatus('공유하지 못했어요: '+((e&&e.message)||e)+'\n‘전체 사진 기기에 저장’을 이용해 주세요.','err'); }
+  });
+}
+/* opt: {chunkSize, retry, error} — 11장 이상은 10장 묶음, 직접 공유 실패 시 5장 묶음 재시도 */
+function openShareSheet(opt){
+  opt=opt||{};
+  const list=drivePhotos();
+  const n=list.length;
+  const chunkSize=opt.chunkSize||10;
+  const sup=shareSupported();
+  $('drv-target').innerHTML=`현재 사진 <b>${n}장</b> · 카톡·드라이브 등 원하는 앱으로 공유하세요`;
+  const box=$('drv-chunks'); box.innerHTML='';
+  const savedGas=gasUrl();
+  if(savedGas&&$('drv-gas-url'))$('drv-gas-url').value=savedGas;
+  if(sup&&n>0&&(n>chunkSize||opt.retry)){
+    const total=Math.ceil(n/chunkSize);
+    for(let k=0;k<total;k++){
+      const from=k*chunkSize+1, to=Math.min(n,(k+1)*chunkSize), cnt=to-from+1;
+      const b=document.createElement('button');
+      b.type='button'; b.className='drv-act primary drv-chunk';
+      const lbl=cnt>1?`${from}~${to}번 공유 (${cnt}장)`:`${to}번 공유 (1장)`;
+      b.innerHTML='<span>'+lbl+'</span><small>누르면 카톡·드라이브 등 공유창이 바로 열려요</small>';
+      b.addEventListener('click',()=>{ shareChunk(from-1,to); });
+      box.appendChild(b);
+    }
   }
+  const fb=$('drv-dl-fallback');
+  if(fb)fb.hidden=!(n>0);
+  if(!n){
+    setDrvStatus('공유할 사진이 없어요. 먼저 사진을 촬영하거나 선택해 주세요.','err');
+  }else if(!sup){
+    setDrvStatus('이 브라우저는 파일 공유(Web Share)를 지원하지 않아요.\n‘전체 사진 기기에 저장’으로 내려받아 공유해 주세요.','err');
+  }else if(opt.retry&&opt.error){
+    setDrvStatus(`한 번에 공유하지 못했어요 (${opt.error}).\n${n>5?'5장씩 나눠 다시 시도하거나 ':''}‘전체 사진 기기에 저장’을 이용해 주세요.`,'err');
+  }else if(n>10){
+    setDrvStatus('한 번에 10장까지 공유창에 넘길 수 있어요. 보낼 묶음을 골라 주세요.','');
+  }else{
+    setDrvStatus('','');
+  }
+  updGasBtns();
+  $('drv-dim').classList.add('on');
 }
 async function driveGasUpload(){
   if(gasBusy)return;
@@ -2638,32 +2788,35 @@ async function driveGasUpload(){
     setDrvStatus(`업로드에 실패했어요. (${lastErr||'웹앱 응답 오류'})\n웹앱 배포 권한(‘모든 사용자’)과 URL을 확인해 주세요.`,'err');
   }
 }
-/* 헤더 ‘공유’ 버튼: 지원 환경은 즉시 시스템 공유 시트, 미지원 환경만 시트 표시 */
+/* 헤더 ‘공유’ 버튼: 1~10장은 즉시 OS 공유창, 11장 이상은 10장 단위 묶음 시트 */
 async function onHeaderShare(){
   const list=drivePhotos();
   if(!list.length){ toast('공유할 사진이 없습니다',1800); return; }
-  let files=null, can=false;
-  if(navigator.share&&window.File&&navigator.canShare){
-    try{ files=buildDriveFiles(list); }catch(e){ files=null; }
-    if(files){ try{ can=navigator.canShare({files}); }catch(e){ can=false; } }
-  }
-  if(can){
-    try{
-      await navigator.share({files, title:'사진대지'});
-    }catch(e){
-      if(e&&e.name==='AbortError') return;
-      openDriveSheet();
-      setDrvStatus('공유하지 못했어요: '+((e&&e.message)||e),'err');
-      const fb=$('drv-dl-fallback'); if(fb) fb.hidden=false;
-    }
+  if(!shareSupported()){
+    openShareSheet({chunkSize:5, retry:true, error:'이 브라우저는 파일 공유를 지원하지 않아요'});
     return;
   }
-  openDriveSheet();
+  if(list.length>10){
+    openShareSheet({chunkSize:10});
+    return;
+  }
+  let files=null, can=false;
+  try{ files=buildDriveFiles(list); }catch(e){ files=null; }
+  if(files){ try{ can=navigator.canShare({files}); }catch(e){ can=false; } }
+  if(!can){
+    openShareSheet({chunkSize:5, retry:true, error:'공유할 수 없는 형식/용량이에요'});
+    return;
+  }
+  try{
+    await navigator.share({files, title:'사진대지'});
+  }catch(e){
+    if(e&&e.name==='AbortError') return;
+    openShareSheet({chunkSize:5, retry:true, error:(e&&e.message)||String(e)});
+  }
 }
 $('hdr-drive').addEventListener('click',onHeaderShare);
 $('drv-cancel').addEventListener('click',()=>$('drv-dim').classList.remove('on'));
 $('drv-dim').addEventListener('click',e=>{ if(e.target===$('drv-dim'))$('drv-dim').classList.remove('on'); });
-$('drv-share').addEventListener('click',driveShare);
 $('drv-dl-fallback').addEventListener('click',()=>{ downloadAll(); });
 $('drv-gas-save').addEventListener('click',()=>{
   const u=$('drv-gas-url').value.trim();
