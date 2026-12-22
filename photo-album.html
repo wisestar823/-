@@ -357,6 +357,17 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 .pm-btn.ok{background:#1e4d99;color:#fff}
 .pm-btn.ok.danger{background:#8c2314;color:#fff}
 
+/* PDF 파일명 입력 모달 */
+#pft-dim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:610;display:none;align-items:center;justify-content:center;padding:20px}
+#pft-dim.on{display:flex}
+#pft-box{width:100%;max-width:340px;background:#1c1c1c;border-radius:16px;padding:18px 16px 14px;color:#ddd;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+#pft-title{font-size:.92rem;font-weight:700;color:#fff;letter-spacing:.02em}
+#pft-sub{font-size:.72rem;color:#9c9c9c;line-height:1.5}
+#pft-input{width:100%;box-sizing:border-box;background:#111;border:1px solid #3a3a3a;border-radius:10px;padding:12px;font-size:.86rem;font-weight:700;color:#fff;font-family:inherit;outline:none}
+#pft-input:focus{border-color:#2f6fd0;box-shadow:0 0 0 2px rgba(47,111,208,.3)}
+#pft-ext{font-size:.66rem;color:#8a8a8a;margin-top:-4px}
+#pft-row{display:flex;gap:8px;margin-top:4px}
+
 /* 인앱 카메라 */
 #cam{position:fixed;inset:0;background:#000;z-index:700;display:none}
 #cam.on{display:block}
@@ -658,6 +669,19 @@ body.savefail #toast{top:calc(84px + env(safe-area-inset-top,0px))}
     <div class="pm-row">
       <button class="pm-btn" id="pm-cancel">취소</button>
       <button class="pm-btn ok" id="pm-ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="pft-dim">
+  <div id="pft-box" role="dialog" aria-modal="true" aria-label="PDF 파일명 입력">
+    <div id="pft-title">PDF 파일명 입력</div>
+    <div id="pft-sub">사진대지 PDF 파일 이름이에요. 비워 두면 사진대지_YYYYMMDD로 저장돼요.</div>
+    <input id="pft-input" type="text" placeholder="예: 장기동_김동구_1222" autocomplete="off" enterkeyhint="done" maxlength="70" aria-label="PDF 파일명">
+    <div id="pft-ext">확장자 .pdf는 자동으로 붙습니다</div>
+    <div id="pft-row">
+      <button type="button" class="pm-btn" id="pft-cancel">취소</button>
+      <button type="button" class="pm-btn ok" id="pft-ok">PDF 만들기 · 공유</button>
     </div>
   </div>
 </div>
@@ -1080,12 +1104,10 @@ async function initStore(){
   updCamCount();
   if(badgeClamped){ badgeClamped=false; saveNow({quiet:true}); }
 }
-async function resetAll(){
-  const n=slots.filter(s=>s&&s.src).length;
-  const ok=await pmConfirm({title:'초기화', msg:n?`사진 ${n}장과 입력 내용을 모두 지울까요? 지우면 되돌릴 수 없어요.`:'사진대지를 비울까요?', okLabel:'초기화'});
-  if(!ok)return;
+/* 초기화·공유 성공 공통 안전 초기화: 대기 중인 IDB 쓰기 취소 → IndexedDB current·localStorage 삭제 → 상태 비우기 → 다시 그리기 */
+async function resetAlbumData(){
   clearTimeout(saveTimer); saveTimer=null;
-  slots=[]; idx=0; seq=0; cvInfo={};
+  slots=[]; idx=0; seq=0; cvInfo={}; contSession=0;
   try{ localStorage.removeItem(K_DATA); }catch(e){}
   /* 대기 중인 IndexedDB 저장을 취소하고 현재 레코드도 삭제 */
   idbPending=null;
@@ -1093,12 +1115,29 @@ async function resetAll(){
   if(idbDb){
     try{ await idbDelete(idbDb); }catch(e){}
   }
+  setSaveFailBadge(false); nearQuotaWarned=false; quotaToastAt=0;
+  rebuild(true);
+}
+async function resetAll(){
+  const n=slots.filter(s=>s&&s.src).length;
+  const ok=await pmConfirm({title:'초기화', msg:n?`사진 ${n}장과 입력 내용을 모두 지울까요? 지우면 되돌릴 수 없어요.`:'사진대지를 비울까요?', okLabel:'초기화'});
+  if(!ok)return;
+  await resetAlbumData();
   /* 0.6x 초광각 렌즈 고정도 함께 해제 */
   try{ localStorage.removeItem(K_WIDE); }catch(e){}
-  setSaveFailBadge(false); nearQuotaWarned=false; quotaToastAt=0;
   cam.wideId=null; cam.cycleMode=false; cam.lensIdx=-1; cam.lensLabel='';
-  rebuild(true);
   toast('사진대지를 초기화했어요',1800);
+}
+/* navigator.share가 정상 완료(resolve)했을 때만 호출 — 취소(AbortError)·실패 시에는 절대 부르지 않는다 */
+async function autoResetAfterShare(){
+  try{
+    await resetAlbumData();
+    closePdfReadySheet();
+    lastPdfFile=null;
+    toast('공유 완료 · 다음 현장을 위해 사진대지를 초기화했어요',2800);
+  }catch(e){
+    toast('공유는 됐지만 초기화하지 못했어요',2800);
+  }
 }
 
 /* ── 확인 모달 ── */
@@ -3132,6 +3171,16 @@ function pdfLoadImage(src){
   });
 }
 
+/* ── PDF 파일명 정리: 금지 문자(\ / : * ? " < > |) 제거, 빈 값이면 사진대지_YYYYMMDD, .pdf는 한 번만 ── */
+function pdfStripForbidden(s){
+  return String(s==null?'':s).replace(/[\\\/:*?"<>|]/g,'').replace(/\s+/g,' ').trim();
+}
+function pdfTitleBase(raw){
+  let s=pdfStripForbidden(raw).replace(/\.pdf$/i,'').trim();
+  s=pdfStripForbidden(s).replace(/^\.+|\.+$/g,'').trim();
+  return s || `사진대지_${ymd()}`;
+}
+
 async function buildAlbumPdfFile(opt){
   opt=opt||{};
   collect();
@@ -3155,7 +3204,8 @@ async function buildAlbumPdfFile(opt){
     if(opt.onProgress)opt.onProgress(p+1, pageCount);
     await new Promise(r=>setTimeout(r,0));
   }
-  const fname=`사진대지_${ymd()}.pdf`;
+  const base=pdfTitleBase(opt.title || (cvInfo&&cvInfo.pdfTitle) || '');
+  const fname=base+'.pdf';
   doc.setProperties({title:fname.replace(/\.pdf$/i,''), creator:'사진대지'});
   const blob=doc.output('blob');
   const file=new File([blob], fname, {type:'application/pdf'});
@@ -3201,8 +3251,10 @@ $('pdf-share-open').addEventListener('click',()=>{
   pdfShareBusy=true;
   Promise.resolve(pr).then(()=>{
     pdfShareBusy=false;
-    setPdfStatus('공유창으로 PDF를 넘겼어요.','ok');
-    setTimeout(()=>{ if($('pdf-dim').classList.contains('on') && lastPdfFile===f) closePdfReadySheet(); },700);
+    closePdfReadySheet();
+    lastPdfFile=null;
+    /* 정상 완료(resolve)된 경우에만 자동 초기화 — 취소·실패 시에는 유지 */
+    autoResetAfterShare();
   }).catch(e=>{
     pdfShareBusy=false;
     if(e&&e.name==='AbortError'){ setPdfStatus('공유를 취소했어요.',''); return; }
@@ -3210,8 +3262,48 @@ $('pdf-share-open').addEventListener('click',()=>{
   });
 });
 
-/* 헤더 ‘공유’ 버튼: A4 사진대지 PDF 1개를 만들어 순정 공유창(카톡·드라이브 등)으로 넘김 */
-async function onHeaderShare(){
+/* 헤더 ‘공유’ 버튼: 먼저 PDF 파일명 입력 모달 → ‘PDF 만들기 · 공유’ 때 A4 사진대지 PDF 1개를 만들어 순정 공유창으로 넘김 */
+let pdfTitleOpen=false;
+function openPdfTitleModal(){
+  const saved=(cvInfo&&typeof cvInfo==='object'&&cvInfo.pdfTitle)?String(cvInfo.pdfTitle):'';
+  const inp=$('pft-input');
+  inp.value=saved?pdfTitleBase(saved):`사진대지_${ymd()}`;
+  $('pft-dim').classList.add('on');
+  pdfTitleOpen=true;
+  setTimeout(()=>{ try{ inp.focus(); inp.select(); }catch(e){} },30);
+}
+function closePdfTitleModal(){ $('pft-dim').classList.remove('on'); pdfTitleOpen=false; }
+function submitPdfTitle(){
+  if(!pdfTitleOpen)return;
+  const base=pdfTitleBase($('pft-input').value);
+  $('pft-input').value=base;
+  closePdfTitleModal();
+  /* 제목은 다음 공유 전까지 cvInfo에 유지, 공유 성공 시 자동 초기화로 함께 비워진다 */
+  cvInfo=Object.assign({}, (cvInfo&&typeof cvInfo==='object')?cvInfo:{}, {pdfTitle:base});
+  saveNow();
+  startPdfShare(base);
+}
+$('pft-ok').addEventListener('click',submitPdfTitle);
+$('pft-cancel').addEventListener('click',closePdfTitleModal);
+$('pft-dim').addEventListener('click',e=>{ if(e.target===$('pft-dim'))closePdfTitleModal(); });
+$('pft-input').addEventListener('input',()=>{
+  const inp=$('pft-input');
+  const clean=inp.value.replace(/[\\\/:*?"<>|]/g,'');
+  if(clean!==inp.value)inp.value=clean;
+});
+$('pft-input').addEventListener('keydown',e=>{
+  if(e.key==='Enter' && !e.isComposing && e.keyCode!==229){ e.preventDefault(); submitPdfTitle(); }
+  else if(e.key==='Escape'){ closePdfTitleModal(); }
+});
+
+function onHeaderShare(){
+  if(pdfBuilding)return;
+  collect();
+  if(!slots.some(s=>s&&s.src)){ toast('공유할 사진이 없습니다',1800); return; }
+  openPdfTitleModal();
+}
+
+async function startPdfShare(title){
   if(pdfBuilding)return;
   collect();
   if(!slots.some(s=>s&&s.src)){ toast('공유할 사진이 없습니다',1800); return; }
@@ -3221,7 +3313,7 @@ async function onHeaderShare(){
   updProg(0,pageCount);
   let file=null;
   try{
-    file=await buildAlbumPdfFile({onProgress:(k,total)=>updProg(k,total)});
+    file=await buildAlbumPdfFile({title, onProgress:(k,total)=>updProg(k,total)});
   }catch(e){
     pdfBuilding=false; hideProg();
     toast('PDF를 만들지 못했어요\n'+((e&&e.message)||e), 4200);
@@ -3233,6 +3325,8 @@ async function onHeaderShare(){
   if(pdfShareSupported(file)){
     try{
       await navigator.share({files:[file], title:file.name});
+      /* 정상 완료(resolve)된 경우에만 자동 초기화 — AbortError는 조용히 종료, 그 외 실패는 시트로 */
+      await autoResetAfterShare();
       return;
     }catch(e){
       if(e&&e.name==='AbortError') return;
