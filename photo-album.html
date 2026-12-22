@@ -36,6 +36,11 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 #hdr-print.glow{animation:printGlow .85s ease 3}
 @keyframes printGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 22px rgba(244,197,66,.95)}}
 @media (max-width:430px){ #hdr-cnt{display:none} }
+/* 임시저장 실패 상시 배지 (다음 저장 성공 시 자동 해제) */
+#save-fail-bar{display:none;flex-shrink:0;align-items:center;justify-content:center;gap:5px;background:#b91c1c;color:#fff;font-size:.68rem;font-weight:800;letter-spacing:-.01em;padding:5px 10px;line-height:1.25;text-align:center;border-bottom:1px solid #7f1d1d}
+#save-fail-bar.on{display:flex}
+#save-fail-bar b{background:#fff;color:#b91c1c;border-radius:5px;padding:1px 6px;font-size:.64rem;letter-spacing:0;white-space:nowrap}
+@media (max-width:360px){ #save-fail-bar{font-size:.62rem;padding:4px 8px} }
 @media (max-width:360px){
   #hdr{padding:10px 10px;gap:6px}
   #hdr-title{font-size:.8rem;letter-spacing:.06em}
@@ -120,34 +125,36 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 .good-badge.quality,.good-badge.legacy{background:#1f9d45}
 .good-badge.safety{background:#0e7490}
 
-/* 화살촉 배지 컨테이너 */
+/* 화살촉 배지 컨테이너 — 상자(34×23)가 곧 삼각형 영역, 좌상단=apex-17/-23 */
 .warn-badge-container{
   position:absolute;
-  display:flex;
-  align-items:flex-start;
+  width:34px;height:23px;
   z-index:20;
   user-select:none;
   touch-action:none;
 }
-/* 삼각형 (드래그 핸들) */
+/* 삼각형 (드래그 핸들) — 기본 48×32 → 34×23(약 71%) 축소, 반투명 .72 */
 .warn-badge-inner{
+  display:block;
   width:0;height:0;
-  border-left:24px solid transparent;
-  border-right:24px solid transparent;
-  border-top:32px solid #FF0000;
+  border-left:17px solid transparent;
+  border-right:17px solid transparent;
+  border-top:23px solid #FF0000;
+  opacity:.72;
   cursor:grab;
-  filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.45));
   flex-shrink:0;
 }
-.warn-badge-inner:active{opacity:.75;cursor:grabbing}
-/* +/- 버튼 영역 */
+.warn-badge-inner:active{opacity:.55;cursor:grabbing}
+/* +/- 버튼 영역 (가로 배치 — 삼각형 높이 안에 들어와 사진 밖 이탈 없음) */
 .badge-ctrl{
+  position:absolute;
+  left:37px;top:2px;
   display:flex;
-  flex-direction:column;
+  flex-direction:row;
   gap:2px;
-  margin-left:3px;
-  margin-top:2px;
 }
+.warn-badge-container.ctrl-left .badge-ctrl{left:auto;right:37px;}
 .badge-ctrl-btn{
   width:18px;height:18px;
   background:rgba(0,0,0,.65);
@@ -465,14 +472,14 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 #drv-status.err{color:#f08374}
 #drv-cancel{background:transparent;color:#888;border-radius:10px;padding:11px 0;font-size:.8rem;text-align:center;font-family:inherit}
 
-/* 토스트 */
-#toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:max-content;transform:translate(-50%,10px);background:rgba(18,18,18,.96);color:#fff;font-size:.76rem;font-weight:600;padding:11px 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);z-index:900;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:calc(100vw - 28px);text-align:center;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;border:1px solid rgba(255,255,255,.08)}
+/* 토스트 — 헤더 바로 아래 상단 중앙(입력칸을 가리지 않음). 본체는 터치 통과, 버튼만 터치 */
+#toast{position:fixed;left:50%;top:calc(60px + env(safe-area-inset-top,0px));bottom:auto;width:max-content;transform:translate(-50%,-8px);background:rgba(18,18,18,.94);color:#fff;font-size:.76rem;font-weight:600;padding:10px 15px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);z-index:900;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:calc(100vw - 20px);text-align:center;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;border:1px solid rgba(255,255,255,.08)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#toast.has-act{pointer-events:auto}
-#toast .toast-msg{display:block}
-#toast .toast-act{margin-top:8px;display:inline-block;background:#fff;color:#111;font-weight:800;font-size:.74rem;border-radius:9px;padding:8px 14px;line-height:1.1;white-space:nowrap;font-family:inherit}
+#toast .toast-msg{display:block;pointer-events:none}
+#toast .toast-act{margin-top:8px;display:inline-block;background:#fff;color:#111;font-weight:800;font-size:.78rem;border-radius:10px;padding:11px 18px;line-height:1.1;white-space:nowrap;font-family:inherit;pointer-events:auto;touch-action:manipulation}
 #toast .toast-act:active{background:#d9d9d9}
-#cam.on ~ #toast{bottom:auto;top:calc(144px + env(safe-area-inset-top,0px))}
+body.savefail #toast{top:calc(84px + env(safe-area-inset-top,0px))}
+#cam.on ~ #toast{top:calc(144px + env(safe-area-inset-top,0px))}
 </style>
 </head>
 <body>
@@ -492,6 +499,7 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
     </button>
   </div>
 </div>
+<div id="save-fail-bar" class="no-print" role="alert"><b>임시저장 실패</b><span>저장 공간 부족 — 출력(PDF)으로 먼저 저장하세요</span></div>
 
 <div id="scroll">
   <div id="guide">
@@ -685,6 +693,43 @@ const esc=s=>(s||'').replace(/"/g,'&quot;');
 const escH=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const get=id=>slots.find(s=>s.id===id);
 
+/* ── 부모(시공관리 sicgong.html) iframe 대시보드에 OS 다이얼로그 허용 알림 ── */
+const IN_FRAME=(()=>{ try{ return !!(window.parent&&window.parent!==window); }catch(e){ return false; } })();
+function notifyAllowDialog(ms){
+  if(!IN_FRAME)return;
+  try{ window.parent.postMessage({type:'dujon:allowDialog', ms:ms||120000}, '*'); }catch(e){}
+}
+function notifyDialogDone(){
+  if(!IN_FRAME)return;
+  try{ window.parent.postMessage({type:'dujon:dialogDone'}, '*'); }catch(e){}
+}
+/* 파일/camera input 클릭(프로그램적 .click() 포함)을 포착해 부모에 알림 */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t&&t.tagName==='INPUT'&&t.type==='file') notifyAllowDialog();
+},true);
+window.addEventListener('focus',()=>{ notifyDialogDone(); });
+
+/* ── 시정조치 삼각형(34×23) 기하 — 드래그·렌더·인쇄 공통 클램프 ── */
+const TRI_HALF_W=17, TRI_H=23, CTRL_FLIP_PX=58;
+let badgeClamped=false;
+function badgeClampBounds(pw,ph){
+  const b={minX:0.07,maxX:0.93,minY:0.13,maxY:1};
+  if(pw>0&&ph>0){
+    b.minX=Math.max(b.minX,TRI_HALF_W/pw);
+    b.maxX=Math.min(b.maxX,1-TRI_HALF_W/pw);
+    b.minY=Math.max(b.minY,TRI_H/ph);
+  }
+  return b;
+}
+function clampApexPct(x,y,pw,ph){
+  const b=badgeClampBounds(pw||0,ph||0);
+  let nx=Number(x), ny=Number(y);
+  if(!Number.isFinite(nx))nx=0.5;
+  if(!Number.isFinite(ny))ny=0.5;
+  return {x:Math.min(b.maxX,Math.max(b.minX,nx)), y:Math.min(b.maxY,Math.max(b.minY,ny))};
+}
+
 /* ── SVG 아이콘 (인라인, currentColor) ── */
 const CAM_SVG_INNER='<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-1.8a1.5 1.5 0 0 1 1.25-.7h4.3a1.5 1.5 0 0 1 1.25.7L16.6 6h1.9A2.5 2.5 0 0 1 21 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.3" r="3.4"/>';
 function camIcon(size){
@@ -759,18 +804,43 @@ function readStore(){
   if(d.cv&&typeof d.cv==='object'&&!Array.isArray(d.cv)) out.cv=d.cv;
   return out;
 }
+let saveFailed=false, nearQuotaWarned=false;
+const QUOTA_WARN_CHARS=Math.round(3.8*1024*1024);   /* localStorage 한도(약 5MiB 문자) 대비 3.8MB 임박 안내 */
+function setSaveFailBadge(on){
+  saveFailed=!!on;
+  const el=$('save-fail-bar');
+  if(el)el.classList.toggle('on',saveFailed);
+  if(document.body)document.body.classList.toggle('savefail',saveFailed);
+}
 function quotaWarn(){
   const now=Date.now();
   if(now-quotaToastAt<8000)return;
   quotaToastAt=now;
-  toast('저장 공간이 부족해 임시저장하지 못했어요.\n사진 수를 줄이거나 초기화 후 다시 시도해 주세요.',3600);
+  toast('임시저장 공간 부족! 방금 사진은 새로고침 시 사라집니다.\n출력(PDF)으로 먼저 저장하세요.',5200);
 }
-function saveNow(){
+function nearQuotaWarn(){
+  if(nearQuotaWarned)return false;
+  nearQuotaWarned=true;
+  toast('임시저장 공간이 3.8MB를 넘었어요.\n사진이 몇 장 더 늘면 임시저장이 멈출 수 있으니 출력(PDF)으로 저장해 두세요.',4200);
+  return true;
+}
+const NEAR_QUOTA_NOTE='저장 공간이 3.8MB를 넘었어요 — 출력(PDF)으로 저장해 두세요.';
+function saveNow(opt){
   clearTimeout(saveTimer); saveTimer=null;
+  saveNow.nearJustWarned=false;
   try{ collect(); }catch(e){}
+  let str;
+  try{ str=JSON.stringify({slots,idx,seq,cv:cvInfo,savedAt:Date.now()}); }
+  catch(e){ setSaveFailBadge(true); if(!(opt&&opt.quiet))quotaWarn(); return false; }
   let ok=true;
-  try{ localStorage.setItem(K_DATA, JSON.stringify({slots,idx,seq,cv:cvInfo,savedAt:Date.now()})); }
-  catch(e){ ok=false; quotaWarn(); }
+  try{ localStorage.setItem(K_DATA, str); }
+  catch(e){ ok=false; setSaveFailBadge(true); if(!(opt&&opt.quiet))quotaWarn(); }
+  if(ok){
+    if(saveFailed)setSaveFailBadge(false);
+    if(!nearQuotaWarned && str.length>=QUOTA_WARN_CHARS){
+      saveNow.nearJustWarned=nearQuotaWarn();
+    }
+  }
   return ok;
 }
 function saveProject(){
@@ -785,6 +855,7 @@ function initStore(){
   $('hdr-reset').addEventListener('click',resetAll);
   rebuild(true);
   updCamCount();
+  if(badgeClamped){ badgeClamped=false; saveNow({quiet:true}); }
 }
 async function resetAll(){
   const n=slots.filter(s=>s&&s.src).length;
@@ -795,6 +866,7 @@ async function resetAll(){
   try{ localStorage.removeItem(K_DATA); }catch(e){}
   /* 0.6x 초광각 렌즈 고정도 함께 해제 */
   try{ localStorage.removeItem(K_WIDE); }catch(e){}
+  setSaveFailBadge(false); nearQuotaWarned=false; quotaToastAt=0;
   cam.wideId=null; cam.cycleMode=false; cam.lensIdx=-1; cam.lensLabel='';
   rebuild(true);
   toast('사진대지를 초기화했어요',1800);
@@ -929,9 +1001,20 @@ function onFiles(inp){
   let done=0;const res=new Array(files.length);
   const finish=()=>{
     const ok=res.filter(Boolean);
-    if(ok.length){ ok.forEach(s=>mkSlot(s)); rebuild(); }
+    let saved=true;
+    if(ok.length){ ok.forEach(s=>mkSlot(s)); rebuild(); saved=saveNow(); }
     hideProg();
-    if(ok.length)toast(`${ok.length}장을 사진대지에 추가했어요`,2000);
+    if(ok.length){
+      if(saved){
+        let m=`${ok.length}장을 사진대지에 추가했어요`;
+        const nq=saveNow.nearJustWarned;
+        if(nq)m+='\n\n'+NEAR_QUOTA_NOTE;
+        toast(m,nq?4200:2000);
+      }else{
+        setSaveFailBadge(true);
+        toast('임시저장 공간 부족! 방금 사진은 새로고침 시 사라집니다.\n출력(PDF)으로 먼저 저장하세요.',5200);
+      }
+    }
   };
   files.forEach((f,i)=>{
     const r=new FileReader();
@@ -976,24 +1059,45 @@ function onCaptureFiles(inp){
   });
   function finish(){
     const ok=res.filter(Boolean);
-    let lastId=null;
+    let lastId=null, saved=true;
     if(ok.length){
       ok.forEach(s=>{ const sl=mkSlot(s,status); lastId=sl.id; });
       rebuild();
-      saveNow();
+      saved=saveNow();
     }
     hideProg();
     if(ok.length){
       const num=slots.filter(s=>s&&s.src).length;
-      let m=`사진대지에 저장됨 · ${status} (#${num})`;
-      if(savedNames.length)m+=`\n원본 저장: ${savedNames[0]}${savedNames.length>1?` 외 ${savedNames.length-1}장`:''}`;
-      toast(m,5200,{label:'연속으로 또 찍기',fn:directCapture});
+      if(saved){
+        let m=`사진대지에 저장됨 · ${status} (#${num})`;
+        if(savedNames.length)m+=`\n원본 저장: ${savedNames[0]}${savedNames.length>1?` 외 ${savedNames.length-1}장`:''}`;
+        const nq=saveNow.nearJustWarned;
+        if(nq)m+='\n\n'+NEAR_QUOTA_NOTE;
+        toast(m,nq?4200:3100,{label:'연속으로 또 찍기',fn:directCapture});
+      }else{
+        setSaveFailBadge(true);
+        toast('임시저장 공간 부족! 방금 사진은 새로고침 시 사라집니다.\n출력(PDF)으로 먼저 저장하세요.',5200,{label:'연속으로 또 찍기',fn:directCapture});
+      }
       requestAnimationFrame(()=>{
         const el=lastId?document.querySelector(`.page[data-sid="${lastId}"]`):null;
-        if(el){ try{ el.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} } }
+        if(el) scrollCardAboveFab(el);
       });
     }
   }
+}
+/* 방금 찍은 카드가 하단 FAB 바로 위까지 오도록 스크롤 — 상태·위치·내용 입력칸이 항상 보임 */
+function scrollCardAboveFab(el){
+  try{
+    const sc=$('scroll'), fab=$('fab');
+    if(!sc||!el)return;
+    const r=el.getBoundingClientRect(), scR=sc.getBoundingClientRect();
+    const fabH=fab?fab.getBoundingClientRect().height:150;
+    const targetBottom=scR.bottom-fabH-8;
+    const delta=r.bottom-targetBottom;
+    if(delta>0.5){
+      sc.scrollTo({top:Math.max(0,sc.scrollTop+delta),behavior:'smooth'});
+    }
+  }catch(e){ try{ el.scrollIntoView({block:'end'}); }catch(e2){} }
 }
 function onEditFile(inp){
   if(!inp.files[0]||!editId)return;
@@ -1032,9 +1136,9 @@ function collect(){
           const apexX=tr.left+tr.width/2;
           const apexY=tr.top+tr.height;
           const cr=cont.getBoundingClientRect();
+          const cl=clampApexPct((apexX-pr.left)/pr.width,(apexY-pr.top)/pr.height,pr.width,pr.height);
           sl.badges.push({
-            apexXPct:(apexX-pr.left)/pr.width,
-            apexYPct:(apexY-pr.top)/pr.height,
+            apexXPct:cl.x, apexYPct:cl.y,
             top:Math.round(cr.top-pr.top),
             left:Math.round(cr.left-pr.left),
           });
@@ -1049,8 +1153,20 @@ function rebuild(noCollect){
   if(!noCollect) collect();
   document.querySelectorAll('.page').forEach(el=>el.remove());
   slots.forEach(sl=>$('scroll').appendChild(makePage(sl)));
+  refreshBadgeCtrlFlip();
   syncUI();
   if(!noCollect) saveProject();
+}
+/* DOM 배치 후 오른쪽 끝 배지의 +/- 버튼을 왼쪽으로 뒤집어 사진 밖 이탈 방지 */
+function refreshBadgeCtrlFlip(){
+  document.querySelectorAll('.warn-badge-container').forEach(cont=>{
+    const pr=cont.closest('.photo-wrap');
+    if(!pr)return;
+    const c=cont.getBoundingClientRect(), p=pr.getBoundingClientRect();
+    if(!(p.width>0))return;
+    const apexX=c.left+c.width/2;
+    cont.classList.toggle('ctrl-left', apexX > p.right-CTRL_FLIP_PX);
+  });
 }
 
 /* ── 카드 ── */
@@ -1142,21 +1258,33 @@ function renderPhoto(rp,sl){
 
 /* ── 배지 컨테이너 (삼각형 + +/- 버튼) ── */
 function makeBadgeContainer(sl, bd, parent){
+  if(!bd)bd={};
   const wrap=document.createElement('div');
   wrap.className='warn-badge-container';
+  const pr=(parent&&parent.getBoundingClientRect)?parent.getBoundingClientRect():{width:0,height:0};
+  const pw=pr.width||0, ph=pr.height||0;
 
-  if(bd&&bd.apexXPct!==undefined&&bd.apexYPct!==undefined){
-    // 새 포맷: apex(삼각형 꼭짓점) % 좌표 → 인쇄와 동일하게 calc 보정
-    wrap.style.left=`calc(${(bd.apexXPct*100).toFixed(3)}% - 24px)`;
-    wrap.style.top=`calc(${(bd.apexYPct*100).toFixed(3)}% - 32px)`;
-  }else if(bd&&bd.top!==undefined&&bd.left!==undefined){
-    wrap.style.top=bd.top+'px';
-    wrap.style.left=bd.left+'px';
+  /* 저장된 apex % (없으면 top/left px 레거시 → % 변환, 그것도 없으면 중앙)을 항상 안전 범위로 클램프 */
+  let ax, ay;
+  if(bd.apexXPct!==undefined&&bd.apexYPct!==undefined){
+    ax=+bd.apexXPct; ay=+bd.apexYPct;
+  }else if(bd.top!==undefined&&bd.left!==undefined&&pw>0&&ph>0){
+    ax=(+bd.left+TRI_HALF_W)/pw; ay=(+bd.top+TRI_H)/ph;
+  }else if(bd.topPct!==undefined&&bd.leftPct!==undefined){
+    ax=+bd.leftPct; ay=+bd.topPct;
   }else{
-    wrap.style.top='50%';
-    wrap.style.left='50%';
-    wrap.style.transform='translate(-50%,-50%)';
+    ax=0.5; ay=0.5;
   }
+  const cl=clampApexPct(ax,ay,pw,ph);
+  if(Math.abs(cl.x-ax)>1e-6||Math.abs(cl.y-ay)>1e-6) badgeClamped=true;
+  bd.apexXPct=cl.x; bd.apexYPct=cl.y;
+  if(pw>0&&ph>0){
+    bd.left=Math.round(cl.x*pw-TRI_HALF_W);
+    bd.top=Math.round(cl.y*ph-TRI_H);
+  }
+  wrap.style.left=`calc(${(cl.x*100).toFixed(3)}% - ${TRI_HALF_W}px)`;
+  wrap.style.top=`calc(${(cl.y*100).toFixed(3)}% - ${TRI_H}px)`;
+  if(pw>0)wrap.classList.toggle('ctrl-left',(cl.x*pw)>pw-CTRL_FLIP_PX);
 
   // 삼각형 (드래그 핸들)
   const tri=document.createElement('span');
@@ -1174,18 +1302,9 @@ function makeBadgeContainer(sl, bd, parent){
   bPlus.addEventListener('click',e=>{
     e.stopPropagation();
     // 현재 배지 위치에서 약간 오프셋하여 새 배지 추가 (기준: photo-wrap)
-    const pr=parent.getBoundingClientRect();
-    const wr=wrap.getBoundingClientRect();
-    const newTop=Math.round(wr.top-pr.top)+20;
-    const newLeft=Math.round(wr.left-pr.left)+20;
-    // apex % 도 함께 저장 (즉시 일관 좌표)
-    const apexX=wr.left+wr.width/2+20;
-    const apexY=wr.top+wr.height+20;
-    const newBd={
-      top:newTop,left:newLeft,
-      apexXPct:(apexX-pr.left)/pr.width,
-      apexYPct:(apexY-pr.top)/pr.height,
-    };
+    const cpr=parent.getBoundingClientRect();
+    const cl2=clampApexPct(cl.x+0.09,cl.y+0.09,cpr.width,cpr.height);
+    const newBd={apexXPct:cl2.x,apexYPct:cl2.y};
     parent.appendChild(makeBadgeContainer(sl,newBd,parent));
     saveProject();
   });
@@ -1211,21 +1330,32 @@ function makeBadgeContainer(sl, bd, parent){
   return wrap;
 }
 
-/* ── 드래그 (핸들 요소 → 이동 요소 분리) ── */
+/* ── 드래그 (핸들 요소 → 이동 요소 분리) — 사진(photo-wrap) 내부 [0.07~0.93 / 0.13~1] 엄격 클램프 ── */
 function makeDraggableEl(handle,el){
   let sx,sy,ox,oy;
+  function parentRect(){ return el.parentElement.getBoundingClientRect(); }
+  function apply(px,py){
+    const pr=parentRect();
+    const pw=pr.width, ph=pr.height;
+    if(!(pw>0&&ph>0))return;
+    const b=badgeClampBounds(pw,ph);
+    let ax=px+TRI_HALF_W, ay=py+TRI_H;
+    ax=Math.min(b.maxX*pw,Math.max(b.minX*pw,ax));
+    ay=Math.min(b.maxY*ph,Math.max(b.minY*ph,ay));
+    el.style.left=(ax-TRI_HALF_W)+'px';
+    el.style.top=(ay-TRI_H)+'px';
+    el.style.right='auto'; el.style.bottom='auto';
+    el.classList.toggle('ctrl-left',ax>pw-CTRL_FLIP_PX);
+  }
   function start(cx,cy){
     sx=cx;sy=cy;
-    const pr=el.parentElement.getBoundingClientRect(),br=el.getBoundingClientRect();
+    const pr=parentRect(),br=el.getBoundingClientRect();
     ox=br.left-pr.left;
     oy=br.top-pr.top;
     el.style.transform='none';
     el.style.left=ox+'px';el.style.top=oy+'px';el.style.bottom='auto';
   }
-  function move(cx,cy){
-    el.style.left=(ox+(cx-sx))+'px';
-    el.style.top=(oy+(cy-sy))+'px';
-  }
+  function move(cx,cy){ apply(ox+(cx-sx),oy+(cy-sy)); }
   handle.addEventListener('touchstart',e=>{e.stopPropagation();const t=e.touches[0];start(t.clientX,t.clientY);},{passive:true});
   handle.addEventListener('touchmove',e=>{e.preventDefault();e.stopPropagation();const t=e.touches[0];move(t.clientX,t.clientY);},{passive:false});
   handle.addEventListener('touchend',()=>{saveProject();},{passive:true});
@@ -1943,16 +2073,24 @@ function finishCamera(){
   stopStream();
   closeCamUI();
   rebuild();
-  saveNow();
+  const saved=saveNow();
   const c=statusCounts();
   const parts=[`양호 ${c.good}장`,`시정조치 ${c.warn}장`];
   const n=cam.newIds.length;
   const lastId=n?cam.newIds[n-1]:null;
   cam.newIds=[];
-  toast(`${parts.join(' · ')} → 사진대지 작성 완료!`+(n?`\n새 사진 ${n}장이 대지에 반영됐어요. ‘출력’ 버튼으로 PDF로 저장하세요.`:'\n‘출력’ 버튼으로 PDF로 저장하세요.'),3600);
+  if(saved){
+    let m=`${parts.join(' · ')} → 사진대지 작성 완료!`+(n?`\n새 사진 ${n}장이 대지에 반영됐어요. ‘출력’ 버튼으로 PDF로 저장하세요.`:'\n‘출력’ 버튼으로 PDF로 저장하세요.');
+    const nq=saveNow.nearJustWarned;
+    if(nq)m+='\n\n'+NEAR_QUOTA_NOTE;
+    toast(m,nq?4200:3100);
+  }else{
+    setSaveFailBadge(true);
+    toast('임시저장 공간 부족! 방금 사진은 새로고침 시 사라집니다.\n출력(PDF)으로 먼저 저장하세요.',5200);
+  }
   requestAnimationFrame(()=>{
     const el=lastId?document.querySelector(`.page[data-sid="${lastId}"]`):null;
-    if(el){ try{ el.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){ try{el.scrollIntoView();}catch(e2){} } }
+    if(el) scrollCardAboveFab(el);
     const pb=$('hdr-print');
     if(pb){
       pb.classList.remove('glow'); void pb.offsetWidth; pb.classList.add('glow');
@@ -1967,6 +2105,7 @@ function openNativeCam(skipToast){
   stopStream();
   closeCamUI();
   if(!skipToast) toast(`기본 카메라로 전환합니다 · ‘${camStatus}’ 상태로 사진대지에 추가됩니다`,2400);
+  notifyAllowDialog(120000);
   try{ $('file-cap').click(); }catch(e){}
 }
 /* 메인 하단 ‘직접 촬영’: 클릭 이벤트 안에서 동기적으로 기본 카메라(input capture) 바로 열기 */
@@ -1975,6 +2114,7 @@ function directCapture(){
   if(capLpFired){ capLpFired=false; return; }
   const inp=$('file-cap');
   if(!inp)return;
+  notifyAllowDialog(120000);
   try{ inp.value=''; }catch(e){}
   try{ inp.click(); }catch(e){}
 }
@@ -2080,13 +2220,21 @@ function shoot(){
   compressImg(full, comp=>{
     const sl=mkSlot(comp,camStatus);
     rebuild();
-    saveNow();
+    const saved=saveNow();
     updCamCount();
     updCamStat(true);
     if($('cam-last')) showLastSave(nm);
     if(sl){
       const num=slots.filter(s=>s&&s.src).length;
-      toast(`사진대지에 저장됨 · ${camStatus} (#${num})`,1800);
+      if(saved){
+        let m=`사진대지에 저장됨 · ${camStatus} (#${num})`;
+        const nq=saveNow.nearJustWarned;
+        if(nq)m+='\n'+NEAR_QUOTA_NOTE;
+        toast(m,nq?3600:1800);
+      }else{
+        setSaveFailBadge(true);
+        toast('임시저장 공간 부족! 방금 사진은 새로고침 시 사라집니다.\n출력(PDF)으로 먼저 저장하세요.',4200);
+      }
     }
   });
 }
@@ -2256,56 +2404,63 @@ function doPrint(){
     const sc=stColorPrint(sl.f0||'양호');
     const fw=isWarn?700:400;
 
+    /* 인쇄용 시정조치 삼각형: 화면과 동일 34×23 · opacity .72 · 좌표 클램프 */
     let bh='';
     if(isWarn&&sl.badges&&sl.badges.length>0){
       bh=sl.badges.map(bd=>{
-        const ps=(bd.apexXPct!==undefined&&bd.apexYPct!==undefined)
-          ?`top:calc(${(bd.apexYPct*100).toFixed(3)}% - 32px);left:calc(${(bd.apexXPct*100).toFixed(3)}% - 24px);`
-          :(bd.topPct!==undefined&&bd.leftPct!==undefined)
-          ?`top:${(bd.topPct*100).toFixed(2)}%;left:${(bd.leftPct*100).toFixed(2)}%;`
-          :`top:calc(50% - 16px);left:calc(50% - 24px);`;
-        return `<span style="position:absolute;${ps}display:block;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-top:32px solid #FF0000;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));z-index:10;"></span>`;
+        let ax=0.5, ay=0.5;
+        if(bd.apexXPct!==undefined&&bd.apexYPct!==undefined){ ax=+bd.apexXPct; ay=+bd.apexYPct; }
+        else if(bd.topPct!==undefined&&bd.leftPct!==undefined){ ax=+bd.leftPct; ay=+bd.topPct; }
+        const cl=clampApexPct(ax,ay,0,0);
+        const ps=`top:calc(${(cl.y*100).toFixed(3)}% - ${TRI_H}px);left:calc(${(cl.x*100).toFixed(3)}% - ${TRI_HALF_W}px);`;
+        return `<span style="position:absolute;${ps}display:block;width:0;height:0;border-left:${TRI_HALF_W}px solid transparent;border-right:${TRI_HALF_W}px solid transparent;border-top:${TRI_H}px solid #FF0000;opacity:.72;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45));z-index:10;"></span>`;
       }).join('');
     }
 
     const ph=sl.src
-      ?`<div style="position:relative;width:70%;aspect-ratio:4/3;">
+      ?`<div style="position:relative;height:100%;max-height:100%;max-width:70%;aspect-ratio:4/3;flex:0 0 auto;">
           <img src="${sl.src}" style="display:block;width:100%;height:100%;object-fit:cover;">
           ${bh}
         </div>`
-      :`<div style="position:relative;width:60%;aspect-ratio:4/3;background:#eee;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:9pt;">사진 없음${bh}</div>`;
+      :`<div style="position:relative;height:100%;max-height:100%;max-width:60%;aspect-ratio:4/3;background:#eee;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:9pt;">사진 없음${bh}</div>`;
+
+    const rowSt='min-height:9mm;height:auto;flex-shrink:0;display:flex;align-items:stretch;';
+    const lblSt='width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;padding:1mm 0;text-align:center;';
+    const valSt='flex:1;min-width:0;display:flex;align-items:center;padding:1.2mm 3mm;font-size:10pt;font-family:sans-serif;line-height:1.38;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;';
 
     return `<div style="width:100%;height:100%;border:1.5px solid #333;box-sizing:border-box;display:flex;flex-direction:column;">
   <div style="height:9mm;flex-shrink:0;border-bottom:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:11pt;font-weight:700;letter-spacing:.6em;font-family:sans-serif;">사 진 대 지</div>
-  <div style="flex:1;min-height:0;border-bottom:1.5px solid #333;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <div style="flex:1 1 auto;min-height:0;border-bottom:1.5px solid #333;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:1.5mm 0;">
     ${ph}
   </div>
-  <div style="height:9mm;flex-shrink:0;border-bottom:1.5px solid #333;display:flex;align-items:stretch;">
-    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">상&nbsp;태</div>
-    <div style="flex:1;border-right:1.5px solid #333;display:flex;align-items:center;padding:0 3mm;font-size:10pt;font-weight:${fw};color:${sc};font-family:sans-serif;">${e2(sl.f0||'양호')}</div>
-    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">위&nbsp;치</div>
-    <div style="flex:1;display:flex;align-items:center;padding:0 3mm;font-size:10pt;font-family:sans-serif;">${e2(sl.f1)}</div>
+  <div style="${rowSt}border-bottom:1.5px solid #333;">
+    <div style="${lblSt}">상&nbsp;태</div>
+    <div style="${valSt}border-right:1.5px solid #333;font-weight:${fw};color:${sc};">${e2(sl.f0||'양호')}</div>
+    <div style="${lblSt}">위&nbsp;치</div>
+    <div style="${valSt}">${e2(sl.f1)}</div>
   </div>
-  <div style="height:9mm;flex-shrink:0;display:flex;align-items:stretch;">
-    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">내&nbsp;용</div>
-    <div style="flex:1;display:flex;align-items:center;padding:0 3mm;font-size:10pt;font-family:sans-serif;">${e2(sl.f2)}</div>
+  <div style="${rowSt}">
+    <div style="${lblSt}">내&nbsp;용</div>
+    <div style="${valSt}">${e2(sl.f2)}</div>
   </div>
 </div>`;
   }
 
   function emptyCard(){
+    const rowSt='min-height:9mm;height:auto;flex-shrink:0;display:flex;align-items:stretch;';
+    const lblSt='width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;padding:1mm 0;';
     return `<div style="width:100%;height:100%;border:1.5px solid #333;box-sizing:border-box;display:flex;flex-direction:column;">
   <div style="height:9mm;flex-shrink:0;border-bottom:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:11pt;font-weight:700;letter-spacing:.6em;font-family:sans-serif;">사 진 대 지</div>
-  <div style="flex:1;min-height:0;border-bottom:1.5px solid #333;"></div>
-  <div style="height:9mm;flex-shrink:0;border-bottom:1.5px solid #333;display:flex;align-items:stretch;">
-    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">상&nbsp;태</div>
-    <div style="flex:1;border-right:1.5px solid #333;"></div>
-    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">위&nbsp;치</div>
-    <div style="flex:1;"></div>
+  <div style="flex:1 1 auto;min-height:0;border-bottom:1.5px solid #333;padding:1.5mm 0;"></div>
+  <div style="${rowSt}border-bottom:1.5px solid #333;">
+    <div style="${lblSt}">상&nbsp;태</div>
+    <div style="flex:1;min-width:0;border-right:1.5px solid #333;"></div>
+    <div style="${lblSt}">위&nbsp;치</div>
+    <div style="flex:1;min-width:0;"></div>
   </div>
-  <div style="height:9mm;flex-shrink:0;display:flex;align-items:stretch;">
-    <div style="width:18mm;flex-shrink:0;border-right:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:10pt;font-weight:700;font-family:sans-serif;">내&nbsp;용</div>
-    <div style="flex:1;"></div>
+  <div style="${rowSt}">
+    <div style="${lblSt}">내&nbsp;용</div>
+    <div style="flex:1;min-width:0;"></div>
   </div>
 </div>`;
   }
@@ -2328,7 +2483,8 @@ function doPrint(){
   body{background:#666;font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;display:flex;flex-direction:column;align-items:center;padding:10mm 0;gap:10mm;}
   .a4{width:190mm;height:287mm;background:#fff;display:flex;flex-direction:column;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.5);flex-shrink:0;overflow:hidden;}
   .cards{width:190mm;height:287mm;display:flex;flex-direction:column;justify-content:center;}
-  .cw{width:100%;height:131mm;flex-shrink:0;overflow:hidden;}
+  .cw{width:100%;height:131mm;flex-shrink:0;overflow:hidden;display:flex;flex-direction:column;}
+  .cw>div{flex:1 1 auto;min-height:0;}
   .gap{width:100%;height:5mm;background:#fff;flex-shrink:0;}
   /* 표지 */
   .cover{padding:32mm 24mm 22mm;}

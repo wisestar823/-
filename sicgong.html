@@ -934,7 +934,7 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
 
 <!-- ══ 사진대지 TAB ══ -->
 <div id="tab-ph-content">
-  <iframe id="photo-v26-frame" src="./photo-album.html?v=20261222b" allow="camera; web-share; clipboard-write; fullscreen" style="width:100%;height:calc(100vh - 110px);border:0;display:block;background:#1a1a1a;" loading="lazy"></iframe>
+  <iframe id="photo-v26-frame" src="./photo-album.html?v=20261222c" allow="camera; web-share; clipboard-write; fullscreen" style="width:100%;height:calc(100vh - 110px);border:0;display:block;background:#1a1a1a;" loading="lazy"></iframe>
 </div>
 
 <!-- ══ 경계말뚝 복원 TAB ══ -->
@@ -7187,11 +7187,34 @@ if(location.protocol==='file:'){
 
   // ── 시스템 다이얼로그(파일 선택·인쇄) 예외 플래그 ──
   window._allowSystemDialog = false;
+  var lastAllowAt = 0;
   window._markSystemDialog = function(ms){
     window._allowSystemDialog = true;
+    lastAllowAt = Date.now();
     if(allowTimer){ clearTimeout(allowTimer); }
     allowTimer = setTimeout(function(){ window._allowSystemDialog = false; allowTimer = null; }, ms||5000);
   };
+  // 공식 사진대지(iframe) 탭 활성 여부 — 이 탭은 카메라·파일앱을 자주 오가므로 blur 블랙아웃 예외
+  function photoTabActive(){
+    var el = document.getElementById('tab-ph-content');
+    if(!el) return false;
+    if(el.style.display === 'none') return false;
+    try{ return getComputedStyle(el).display !== 'none'; }catch(e){ return el.style.display !== 'none'; }
+  }
+  // 사진대지 iframe(photo-album.html)이 파일/기본카메라 다이얼로그를 열 때 보내는 허용 알림
+  window.addEventListener('message', function(e){
+    var d = e && e.data;
+    if(!d || typeof d !== 'object') return;
+    var fr = document.getElementById('photo-v26-frame');
+    if(fr && e.source && fr.contentWindow && e.source !== fr.contentWindow) return;
+    if(d.type === 'dujon:allowDialog'){
+      window._markSystemDialog(d.ms || 120000);
+    }else if(d.type === 'dujon:dialogDone'){
+      // 방금 세운 허용 플래그는 최소 800ms 유지 후 해제(메시지/포커스 경합 방지)
+      var left = 800 - (Date.now() - lastAllowAt);
+      setTimeout(function(){ window._allowSystemDialog = false; }, Math.max(0, left));
+    }
+  });
   // 파일 <input type="file"> 클릭(프로그램적 .click() 포함) → OS 파일 선택 다이얼로그
   document.addEventListener('click', function(e){
     var t = elOf(e.target);
@@ -7255,7 +7278,12 @@ if(location.protocol==='file:'){
   // ── 창 포커스 이탈(blur)·탭 전환 · 인쇄 미리보기 ──
   window.addEventListener('blur', function(){
     if(window._allowSystemDialog) return;
-    if(isEditableEl(document.activeElement)) return;
+    // iframe(사진대지)으로 포커스가 들어갈 때 부모 blur가 발생 — 블랙아웃 금지
+    var ae = document.activeElement;
+    if(ae && ae.tagName === 'IFRAME') return;
+    // 사진대지 탭 활성 중에는 카메라/파일앱 전환·탭 클릭에 블랙오버레이를 띄우지 않는다
+    if(photoTabActive()) return;
+    if(isEditableEl(ae)) return;
     blk();
   });
   window.addEventListener('focus', function(){
