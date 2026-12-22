@@ -511,6 +511,41 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 #toast .toast-act:active{background:#d9d9d9}
 body.savefail #toast{top:calc(84px + env(safe-area-inset-top,0px))}
 #cam.on ~ #toast{top:calc(144px + env(safe-area-inset-top,0px))}
+
+/* ── 연속 촬영 대기 패널 (기본 카메라 1장 촬영 직후 전체화면) ── */
+#cont-dim{position:fixed;inset:0;z-index:800;display:none;background:#0b0b0b}
+#cont-dim.on{display:flex}
+#cont-panel{width:100%;height:100%;display:flex;flex-direction:column;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));color:#fff;overflow:hidden}
+#cont-head{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0}
+#cont-title{font-size:1.02rem;font-weight:900;letter-spacing:.02em;color:#fff;white-space:nowrap;display:flex;align-items:center;gap:7px}
+#cont-title::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#ef4444;animation:contBlink 1.1s ease-in-out infinite}
+@keyframes contBlink{0%,100%{opacity:1}50%{opacity:.25}}
+#cont-count{font-size:.78rem;font-weight:800;color:#a7f3d0;font-variant-numeric:tabular-nums;white-space:nowrap}
+#cont-preview{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#cont-thumbbox{position:relative;width:100%;height:100%;max-width:560px;max-height:100%;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.14)}
+#cont-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000}
+#cont-badge{position:absolute;left:8px;top:8px;padding:5px 11px;border-radius:99px;background:#1a7a2a;color:#fff;font-size:.7rem;font-weight:800;letter-spacing:-.01em;box-shadow:0 2px 8px rgba(0,0,0,.5);white-space:nowrap}
+#cont-statusrow{flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cont-st{height:44px;border-radius:10px;font-size:.8rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:#c9c9c9;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);white-space:nowrap;text-align:center;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation;user-select:none;-webkit-touch-callout:none;transition:background .12s,color .12s}
+.cont-st:active{background:rgba(255,255,255,.2)}
+.cont-st[data-st="안전 양호"]:not(.on){color:#9bd8e8}
+.cont-st[data-st="품질 시정조치"]:not(.on){color:#f3c27a}
+.cont-st[data-st="안전 시정조치"]:not(.on){color:#f6a79b}
+.cont-st.on[data-st="품질 양호"]{background:#1f9d45;color:#fff;border-color:#1f9d45}
+.cont-st.on[data-st="안전 양호"]{background:#0e7490;color:#fff;border-color:#0e7490}
+.cont-st.on[data-st="품질 시정조치"]{background:#d97706;color:#fff;border-color:#d97706}
+.cont-st.on[data-st="안전 시정조치"]{background:#c93010;color:#fff;border-color:#c93010}
+#cont-next{flex-shrink:0;width:100%;min-height:76px;height:76px;border-radius:16px;background:#c93010;color:#fff;font-size:1.08rem;font-weight:900;letter-spacing:-.01em;box-shadow:0 6px 20px rgba(201,48,16,.42);display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+#cont-next:active{background:#a82000;transform:scale(.985)}
+#cont-finish{flex-shrink:0;width:100%;height:52px;border-radius:12px;background:#232323;color:#e8eef7;border:1px solid #4b5563;font-size:.86rem;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
+#cont-finish:active{background:#333}
+#cont-note{flex-shrink:0;font-size:.64rem;color:#7f8a99;text-align:center;line-height:1.35}
+@media (max-height:640px){
+  #cont-panel{gap:6px}
+  .cont-st{height:38px;font-size:.74rem}
+  #cont-next{height:72px;min-height:72px;font-size:1rem}
+  #cont-finish{height:46px;font-size:.8rem}
+}
 </style>
 </head>
 <body>
@@ -732,6 +767,30 @@ body.savefail #toast{top:calc(84px + env(safe-area-inset-top,0px))}
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
+
+<div id="cont-dim" aria-hidden="true">
+  <div id="cont-panel" role="dialog" aria-modal="true" aria-label="연속 촬영">
+    <div id="cont-head">
+      <div id="cont-title">연속 촬영 중</div>
+      <div id="cont-count" aria-live="polite">이번 0장 · 전체 0장</div>
+    </div>
+    <div id="cont-preview">
+      <div id="cont-thumbbox">
+        <img id="cont-thumb" alt="방금 찍은 사진 미리보기">
+        <span id="cont-badge">품질 양호</span>
+      </div>
+    </div>
+    <div id="cont-statusrow" role="group" aria-label="촬영 상태 선택">
+      <button type="button" class="cont-st" data-st="품질 양호" aria-pressed="false">품질 양호</button>
+      <button type="button" class="cont-st" data-st="안전 양호" aria-pressed="false">안전 양호</button>
+      <button type="button" class="cont-st" data-st="품질 시정조치" aria-pressed="false">품질 시정조치</button>
+      <button type="button" class="cont-st" data-st="안전 시정조치" aria-pressed="false">안전 시정조치</button>
+    </div>
+    <button type="button" id="cont-next">📸 다음 사진 찍기</button>
+    <button type="button" id="cont-finish">✅ 촬영 종료 · 사진대지 보기</button>
+    <div id="cont-note">크롬 보안 정책상 버튼 한 번 눌러 다음 촬영을 이어갑니다</div>
+  </div>
+</div>
 
 <script>
 const ST=[{v:'품질 양호',c:'opt-g'},{v:'안전 양호',c:'opt-t'},{v:'품질 시정조치',c:'opt-o'},{v:'안전 시정조치',c:'opt-w'}];
@@ -1230,22 +1289,62 @@ function onCaptureFiles(inp){
     }
     hideProg();
     if(ok.length){
-      const num=slots.filter(s=>s&&s.src).length;
       if(saved){
-        let m=`사진대지에 저장됨 · ${status} (#${num})`;
         const nq=saveNow.nearJustWarned;
-        if(nq)m+='\n\n'+NEAR_QUOTA_NOTE;
-        toast(m,nq?4200:3100,{label:'연속으로 또 찍기',fn:directCapture});
+        if(nq)toast(NEAR_QUOTA_NOTE,4200);
       }else{
         setSaveFailBadge(true);
-        toast('임시저장 공간 부족! 방금 사진은 새로고침 시 사라집니다.\n출력(PDF)으로 먼저 저장하세요.',5200,{label:'연속으로 또 찍기',fn:directCapture});
+        toast('임시저장 공간 부족! 방금 사진은 새로고침 시 사라집니다.\n출력(PDF)으로 먼저 저장하세요.',5200);
       }
-      requestAnimationFrame(()=>{
-        const el=lastId?document.querySelector(`.page[data-sid="${lastId}"]`):null;
-        if(el) scrollCardAboveFab(el);
-      });
+      /* 촬영 직후 사진대지 목록 대신 전체화면 ‘연속 촬영’ 패널을 즉시 띄운다 (기존 작은 토스트 대체) */
+      if(!contOpen)contSession=0;
+      contSession+=ok.length;
+      contOpenPanel(lastId);
     }
   }
+}
+/* ── 연속 촬영 대기 패널: 기본 카메라로 1장 찍고 돌아오면 엄지 1탭으로 다음 촬영, ‘촬영 종료’ 때만 사진대지로 복귀 ── */
+let contOpen=false, contSession=0, contLastSid=null, contPrevOverflow='';
+function updContStatusUI(){
+  const b=$('cont-badge');
+  if(b){ b.textContent=camStatus; b.style.background=stColor(camStatus); }
+}
+function contOpenPanel(sid){
+  if(sid)contLastSid=sid;
+  if(!contOpen){
+    contPrevOverflow=document.body.style.overflow||'';
+    document.body.style.overflow='hidden';
+    contOpen=true;
+  }
+  const sl=contLastSid?get(contLastSid):null;
+  if(sl&&sl.src)$('cont-thumb').src=sl.src;
+  const total=slots.filter(s=>s&&s.src).length;
+  $('cont-count').textContent=`이번 ${contSession}장 · 전체 ${total}장`;
+  syncCamStatusUI();
+  $('cont-dim').classList.add('on');
+  $('cont-dim').setAttribute('aria-hidden','false');
+}
+function contClosePanel(){
+  if(!contOpen)return;
+  $('cont-dim').classList.remove('on');
+  $('cont-dim').setAttribute('aria-hidden','true');
+  contOpen=false;
+  document.body.style.overflow=contPrevOverflow;
+}
+function contNextShot(){
+  /* 클릭 이벤트 안에서 동기적으로 기본 카메라(input capture) 호출 — 크롬 사용자 제스처 정책 준수 */
+  const inp=$('file-cap');
+  if(!inp)return;
+  notifyAllowDialog(120000);
+  try{ inp.value=''; }catch(e){}
+  try{ inp.click(); }catch(e){}
+}
+function contFinishSession(){
+  const sid=contLastSid;
+  contClosePanel();
+  contSession=0;
+  const el=sid?document.querySelector(`.page[data-sid="${sid}"]`):null;
+  requestAnimationFrame(()=>{ if(el)scrollCardAboveFab(el); });
 }
 /* 방금 찍은 카드가 하단 FAB 바로 위까지 오도록 스크롤 — 상태·위치·내용 입력칸이 항상 보임 */
 function scrollCardAboveFab(el){
@@ -1740,12 +1839,13 @@ function setCamStatus(v){
   syncCamStatusUI();
 }
 function syncCamStatusUI(){
-  document.querySelectorAll('#cam-statusrow .cam-st, #cap-statusrow .cap-st').forEach(b=>{
+  document.querySelectorAll('#cam-statusrow .cam-st, #cap-statusrow .cap-st, #cont-statusrow .cont-st').forEach(b=>{
     const on=b.dataset.st===camStatus;
     b.classList.toggle('on',on);
     b.setAttribute('aria-pressed',on?'true':'false');
   });
   updCamSaveInfo();
+  if(typeof updContStatusUI==='function')updContStatusUI();
 }
 function statusCounts(){
   const c={good:0,warn:0};
@@ -3163,6 +3263,11 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 document.querySelectorAll('#cap-statusrow .cap-st').forEach(b=>{
   b.addEventListener('click',()=>setCamStatus(b.dataset.st));
 });
+document.querySelectorAll('#cont-statusrow .cont-st').forEach(b=>{
+  b.addEventListener('click',()=>setCamStatus(b.dataset.st));
+});
+$('cont-next').addEventListener('click',contNextShot);
+$('cont-finish').addEventListener('click',contFinishSession);
 
 initStore();
 </script>
