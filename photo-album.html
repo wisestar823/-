@@ -481,6 +481,27 @@ input{font-family:inherit;border:none;outline:none;background:transparent}
 #drv-status.ok{color:#7fd894}
 #drv-status.err{color:#f08374}
 #drv-cancel{background:transparent;color:#888;border-radius:10px;padding:11px 0;font-size:.8rem;text-align:center;font-family:inherit}
+/* PDF 공유 준비 완료 시트 */
+#pdf-dim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:310;display:none;align-items:flex-end}
+#pdf-dim.on{display:flex}
+#pdf-sheet{background:#1c1c1c;border-radius:18px 18px 0 0;width:100%;padding:20px 16px 30px;display:flex;flex-direction:column;gap:10px;color:#ddd;max-height:92vh;overflow-y:auto}
+#pdf-sheet h3{font-size:.92rem;font-weight:700;letter-spacing:.06em;color:#fff;text-align:center;margin-bottom:2px}
+#pdf-file-card{display:flex;align-items:center;gap:12px;background:#272727;border-radius:12px;padding:12px 14px}
+.pdf-ic{width:42px;height:42px;border-radius:10px;background:#c9302c;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pdf-meta{min-width:0;flex:1}
+#pdf-file-name{font-size:.86rem;font-weight:700;color:#fff;word-break:break-all;line-height:1.3}
+#pdf-file-info{font-size:.72rem;color:#9a9a9a;margin-top:3px;line-height:1.35}
+#pdf-note{font-size:.72rem;color:#9a9a9a;line-height:1.5;text-align:center;white-space:pre-line}
+#pdf-note:empty{display:none}
+#pdf-share-open{background:#1f7a3a;color:#fff;border-radius:12px;padding:15px 0;font-weight:800;font-size:.9rem;text-align:center;font-family:inherit;line-height:1.25}
+#pdf-share-open:active{background:#17602d}
+#pdf-share-open[hidden]{display:none}
+#pdf-download{background:#1e4d99;color:#fff;border-radius:12px;padding:13px 0;font-weight:700;font-size:.84rem;text-align:center;font-family:inherit}
+#pdf-download:active{background:#163a75}
+#pdf-status{font-size:.72rem;color:#f08374;line-height:1.5;text-align:center;white-space:pre-line}
+#pdf-status:empty{display:none}
+#pdf-status.ok{color:#7fd894}
+#pdf-cancel{background:transparent;color:#888;border-radius:10px;padding:11px 0;font-size:.8rem;text-align:center;font-family:inherit}
 
 /* 토스트 — 헤더 바로 아래 상단 중앙(입력칸을 가리지 않음). 본체는 터치 통과, 버튼만 터치 */
 #toast{position:fixed;left:50%;top:calc(60px + env(safe-area-inset-top,0px));bottom:auto;width:max-content;transform:translate(-50%,-8px);background:rgba(18,18,18,.94);color:#fff;font-size:.76rem;font-weight:600;padding:10px 15px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5);z-index:900;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:calc(100vw - 20px);text-align:center;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;border:1px solid rgba(255,255,255,.08)}
@@ -687,6 +708,26 @@ body.savefail #toast{top:calc(84px + env(safe-area-inset-top,0px))}
     </details>
     <div id="drv-status"></div>
     <button id="drv-cancel">닫기</button>
+  </div>
+</div>
+
+<div id="pdf-dim">
+  <div id="pdf-sheet" role="dialog" aria-modal="true" aria-label="PDF 공유 준비 완료">
+    <h3>PDF 공유 준비 완료</h3>
+    <div id="pdf-file-card">
+      <span class="pdf-ic" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><polyline points="14 2 14 7 19 7"/><path d="M8.5 13h7M8.5 16.5h5"/></svg>
+      </span>
+      <div class="pdf-meta">
+        <div id="pdf-file-name"></div>
+        <div id="pdf-file-info"></div>
+      </div>
+    </div>
+    <div id="pdf-note"></div>
+    <button id="pdf-share-open" type="button">순정 공유창 열기 (카톡·드라이브 등)</button>
+    <button id="pdf-download" type="button">PDF 기기에 저장</button>
+    <div id="pdf-status" role="status" aria-live="polite"></div>
+    <button id="pdf-cancel" type="button">닫기</button>
   </div>
 </div>
 
@@ -1026,7 +1067,6 @@ function ymd(d){
 function origFilename(seqNo,ext){
   return `${ymd()}_${String(seqNo).padStart(3,'0')}.${ext||'jpg'}`;
 }
-function autosaveOn(){ return true; }
 function triggerDownload(url,filename){
   try{
     const a=document.createElement('a');
@@ -1070,11 +1110,6 @@ function extFromFile(f){
   if(/heic|heif/.test(t))return 'heic';
   if(/gif/.test(t))return 'gif';
   return 'jpg';
-}
-function showLastSave(name){
-  const el=$('cam-last');
-  if(!el)return;
-  el.textContent=name?`방금 저장: ${name}`:'';
 }
 async function downloadAll(){
   collect();
@@ -1173,13 +1208,7 @@ function onCaptureFiles(inp){
   showProg('사진 불러오는 중...');
   updProg(0,files.length);
   let done=0;const res=new Array(files.length);
-  const savedNames=[];
   files.forEach((f,i)=>{
-    if(autosaveOn()){
-      seq++;
-      const nm=origFilename(seq, extFromFile(f));
-      if(downloadFileObj(f,nm)){ savedNames.push(nm); showLastSave(nm); }
-    }
     const r=new FileReader();
     r.onload=e=>{
       compressImg(e.target.result, compressed=>{
@@ -1204,7 +1233,6 @@ function onCaptureFiles(inp){
       const num=slots.filter(s=>s&&s.src).length;
       if(saved){
         let m=`사진대지에 저장됨 · ${status} (#${num})`;
-        if(savedNames.length)m+=`\n원본 저장: ${savedNames[0]}${savedNames.length>1?` 외 ${savedNames.length-1}장`:''}`;
         const nq=saveNow.nearJustWarned;
         if(nq)m+='\n\n'+NEAR_QUOTA_NOTE;
         toast(m,nq?4200:3100,{label:'연속으로 또 찍기',fn:directCapture});
@@ -1743,7 +1771,7 @@ function updCamCount(){
 function updCamSaveInfo(){
   const el=$('cam-saveinfo');
   if(!el)return;
-  el.innerHTML=`촬영 상태 <b>${escH(camStatus)}</b> · 원본 자동 저장 <code>${ymd()}_NNN.jpg</code><span class="sub">촬영하면 사진대지에 바로 추가하고 임시저장합니다</span><span class="last" id="cam-last"></span>`;
+  el.innerHTML=`촬영 상태 <b>${escH(camStatus)}</b> · 사진대지에 자동 저장<span class="sub">촬영하면 사진대지에 바로 추가하고 임시저장합니다</span>`;
 }
 function applyVideoTransform(){
   const v=$('cam-video');
@@ -2346,10 +2374,6 @@ function shoot(){
   ctx.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
   let full=null;
   try{ full=c.toDataURL('image/jpeg',0.92); }catch(e){ toast('사진을 저장하지 못했어요',1800); return; }
-  seq++;
-  const nm=origFilename(seq,'jpg');
-  downloadDataURL(full,nm);
-  showLastSave(nm);
   flyToTray(full);
   compressImg(full, comp=>{
     const sl=mkSlot(comp,camStatus);
@@ -2357,7 +2381,6 @@ function shoot(){
     const saved=saveNow();
     updCamCount();
     updCamStat(true);
-    if($('cam-last')) showLastSave(nm);
     if(sl){
       const num=slots.filter(s=>s&&s.src).length;
       if(saved){
@@ -2788,32 +2811,339 @@ async function driveGasUpload(){
     setDrvStatus(`업로드에 실패했어요. (${lastErr||'웹앱 응답 오류'})\n웹앱 배포 권한(‘모든 사용자’)과 URL을 확인해 주세요.`,'err');
   }
 }
-/* 헤더 ‘공유’ 버튼: 1~10장은 즉시 OS 공유창, 11장 이상은 10장 단위 묶음 시트 */
-async function onHeaderShare(){
-  const list=drivePhotos();
-  if(!list.length){ toast('공유할 사진이 없습니다',1800); return; }
-  if(!shareSupported()){
-    openShareSheet({chunkSize:5, retry:true, error:'이 브라우저는 파일 공유를 지원하지 않아요'});
-    return;
-  }
-  if(list.length>10){
-    openShareSheet({chunkSize:10});
-    return;
-  }
-  let files=null, can=false;
-  try{ files=buildDriveFiles(list); }catch(e){ files=null; }
-  if(files){ try{ can=navigator.canShare({files}); }catch(e){ can=false; } }
-  if(!can){
-    openShareSheet({chunkSize:5, retry:true, error:'공유할 수 없는 형식/용량이에요'});
-    return;
-  }
-  try{
-    await navigator.share({files, title:'사진대지'});
-  }catch(e){
-    if(e&&e.name==='AbortError') return;
-    openShareSheet({chunkSize:5, retry:true, error:(e&&e.message)||String(e)});
-  }
+/* ══════════════════
+   인앱 A4 사진대지 PDF 1개 생성 + 순정 공유창
+   (Canvas 1240×1754 = A4 150dpi에 한글을 직접 렌더 → JPEG 0.78 → jsPDF 페이지)
+══════════════════ */
+const PDF_W=1240, PDF_H=1754;
+const PDF_MM=PDF_W/210;
+const PDF_CARD_X=Math.round(10*PDF_MM);
+const PDF_CARD_W=Math.round(190*PDF_MM);
+const PDF_CARD_H=Math.round(131*PDF_MM);
+const PDF_GAP=Math.round(5*PDF_MM);
+const PDF_CARD_TOP=Math.round((PDF_H-(PDF_CARD_H*2+PDF_GAP))/2);
+const PDF_BW=2.4;
+const PDF_TITLE_H=Math.round(9*PDF_MM);
+const PDF_ROW_MIN=Math.round(9*PDF_MM);
+const PDF_LBL_W=Math.round(18*PDF_MM);
+const PDF_FS_TITLE=Math.round(11*150/72);
+const PDF_FS_BODY=Math.round(10*150/72);
+const PDF_LH=Math.round(PDF_FS_BODY*1.38);
+const PDF_PAD_X=Math.round(3*PDF_MM);
+const PDF_PAD_Y=Math.round(1.2*PDF_MM);
+const PDF_TRI_HALF_W=17*150/96, PDF_TRI_H=23*150/96; /* 34×23px(app 기본) → 150dpi */
+const PDF_FONT="'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic','Nanum Gothic',sans-serif";
+
+const JSPDF_LOCAL='./vendor/jspdf.umd.min.js';
+const JSPDF_CDN='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+let jsPdfLoading=null;
+function loadScriptTag(src, timeoutMs){
+  return new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    let done=false;
+    const to=setTimeout(()=>{ if(done)return; done=true; try{s.remove();}catch(e){} reject(new Error('시간 초과')); }, timeoutMs);
+    s.async=true;
+    s.onload=()=>{ if(done)return; done=true; clearTimeout(to); resolve(); };
+    s.onerror=()=>{ if(done)return; done=true; clearTimeout(to); try{s.remove();}catch(e){} reject(new Error('불러오기 실패')); };
+    s.src=src;
+    document.head.appendChild(s);
+  });
 }
+function ensureJsPDF(){
+  if(window.jspdf&&window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+  if(jsPdfLoading) return jsPdfLoading;
+  jsPdfLoading=(async()=>{
+    try{ await loadScriptTag(JSPDF_LOCAL, 8000); }catch(e){}
+    if(!(window.jspdf&&window.jspdf.jsPDF)){
+      try{ await loadScriptTag(JSPDF_CDN, 12000); }catch(e){}
+    }
+    if(window.jspdf&&window.jspdf.jsPDF) return window.jspdf.jsPDF;
+    throw new Error('PDF 라이브러리(jsPDF)를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+  })().catch(e=>{ jsPdfLoading=null; throw e; });
+  return jsPdfLoading;
+}
+
+/* 긴 위치·내용 자동 줄바꿈 (공백 우선, 한 단어가 넘치면 글자 단위) */
+function pdfWrapLines(ctx, text, maxWidth){
+  const out=[];
+  const raw=String(text==null?'':text).replace(/\r\n?/g,'\n').split('\n');
+  for(const seg of raw){
+    if(seg===''){ out.push(''); continue; }
+    let line='';
+    const tokens=seg.match(/\S+\s*|\s+/g)||[seg];
+    for(const tk of tokens){
+      const cand=line+tk;
+      if(ctx.measureText(cand).width<=maxWidth){ line=cand; continue; }
+      if(line.trim()!==''){ out.push(line.replace(/\s+$/,'')); line=''; }
+      let rest=tk.replace(/^\s+/,'');
+      while(rest.length){
+        let n=rest.length;
+        while(n>1 && ctx.measureText(rest.slice(0,n)).width>maxWidth) n--;
+        if(n<rest.length){ out.push(rest.slice(0,n)); rest=rest.slice(n); }
+        else { line=rest; rest=''; }
+      }
+    }
+    out.push(line.replace(/\s+$/,''));
+  }
+  if(!out.length) out.push('');
+  return out;
+}
+
+function pdfDrawLines(ctx, lines, cx, cy, cw, ch, padX, font, color, align){
+  ctx.save();
+  ctx.beginPath(); ctx.rect(cx, cy, cw, ch); ctx.clip();
+  ctx.font=font; ctx.fillStyle=color; ctx.textBaseline='middle'; ctx.textAlign=align||'left';
+  const total=lines.length*PDF_LH;
+  const top=cy+(ch-total)/2;
+  const tx=(align==='center')?(cx+cw/2):(cx+padX);
+  for(let i=0;i<lines.length;i++){
+    const ly=top+i*PDF_LH+PDF_LH/2;
+    if(ly-PDF_LH/2>cy+ch-1)break;
+    ctx.fillText(lines[i], tx, ly);
+  }
+  ctx.restore();
+}
+
+function pdfDrawCard(ctx, x, y, w, h, sl, img){
+  const bw=PDF_BW;
+  const x0=x+bw, y0=y+bw, iw=w-bw*2, ih=h-bw*2;
+  ctx.save();
+  ctx.fillStyle='#fff'; ctx.fillRect(x,y,w,h);
+  ctx.strokeStyle='#333'; ctx.lineWidth=bw; ctx.lineJoin='miter';
+  ctx.strokeRect(x+bw/2, y+bw/2, w-bw, h-bw);
+
+  /* 제목 */
+  const titleH=PDF_TITLE_H;
+  ctx.fillStyle='#111';
+  ctx.font=`700 ${PDF_FS_TITLE}px ${PDF_FONT}`;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  if('letterSpacing' in ctx){ ctx.save(); ctx.letterSpacing='2px'; ctx.fillText('사 진 대 지', x+w/2, y0+titleH/2); ctx.restore(); }
+  else ctx.fillText('사 진 대 지', x+w/2, y0+titleH/2);
+  ctx.beginPath(); ctx.moveTo(x+bw, y0+titleH); ctx.lineTo(x+w-bw, y0+titleH); ctx.stroke();
+
+  /* 표 행 */
+  const blankCard=!sl;
+  const lblW=PDF_LBL_W;
+  const valW=(iw-lblW*2)/2;
+  const stText=blankCard?'':((sl.f0!=null&&String(sl.f0)!=='')?String(sl.f0):'양호');
+  const locText=blankCard?'':(sl.f1!=null?String(sl.f1):'');
+  const memoText=blankCard?'':(sl.f2!=null?String(sl.f2):'');
+  const warn=!blankCard&&isWarnStatus(stText);
+  const stFont=`${warn?700:400} ${PDF_FS_BODY}px ${PDF_FONT}`;
+  const bodyFont=`400 ${PDF_FS_BODY}px ${PDF_FONT}`;
+
+  ctx.font=stFont;
+  const stLines=pdfWrapLines(ctx, stText, valW-PDF_PAD_X*2);
+  ctx.font=bodyFont;
+  const locLines=pdfWrapLines(ctx, locText, valW-PDF_PAD_X*2);
+  const memLines=pdfWrapLines(ctx, memoText, (iw-lblW)-PDF_PAD_X*2);
+
+  const need1=Math.max(stLines.length,locLines.length)*PDF_LH+PDF_PAD_Y*2;
+  const need2=memLines.length*PDF_LH+PDF_PAD_Y*2;
+  const rowH1=Math.min(Math.max(PDF_ROW_MIN, need1), Math.round(ih*0.30));
+  const rowH2=Math.min(Math.max(PDF_ROW_MIN, need2), Math.round(ih*0.34));
+  const photoY=y0+titleH;
+  const photoH=Math.max(80, ih-titleH-rowH1-rowH2);
+
+  /* 사진 (종횡비 유지, contain) */
+  const pPadY=Math.round(1.5*PDF_MM);
+  const maxW=iw*0.70, maxH=Math.max(40, photoH-pPadY*2);
+  let rect=null;
+  if(blankCard){ rect=null; }
+  else if(img && img.naturalWidth>0 && img.naturalHeight>0){
+    const iw0=img.naturalWidth, ih0=img.naturalHeight;
+    const s=Math.min(maxW/iw0, maxH/ih0);
+    const dw=iw0*s, dh=ih0*s;
+    const dx=x0+(iw-dw)/2, dy=photoY+(photoH-dh)/2;
+    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+    ctx.drawImage(img, dx, dy, dw, dh);
+    rect={dx,dy,dw,dh,iw0,ih0};
+  }else{
+    const bw2=Math.min(iw*0.6, maxH*4/3), bh2=bw2*3/4;
+    const dx=x0+(iw-bw2)/2, dy=photoY+(photoH-bh2)/2;
+    ctx.fillStyle='#eee'; ctx.fillRect(dx,dy,bw2,bh2);
+    ctx.fillStyle='#aaa'; ctx.font=bodyFont; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('사진 없음', dx+bw2/2, dy+bh2/2);
+    rect={dx,dy,dw:bw2,dh:bh2,iw0:4,ih0:3};
+  }
+
+  /* 시정조치 경고 삼각형 — 화면 photo-wrap(4:3, object-fit:cover) 좌표를 사진 내용 좌표로 변환 */
+  if(warn && rect && sl && Array.isArray(sl.badges) && sl.badges.length){
+    const sc=Math.max(4/rect.iw0, 3/rect.ih0);
+    const dispW=rect.iw0*sc, dispH=rect.ih0*sc;
+    const offX=(4-dispW)/2, offY=(3-dispH)/2;
+    for(const bd of sl.badges){
+      if(!bd)continue;
+      let ax=0.5, ay=0.5;
+      if(bd.apexXPct!==undefined && bd.apexYPct!==undefined){ ax=+bd.apexXPct; ay=+bd.apexYPct; }
+      else if(bd.leftPct!==undefined && bd.topPct!==undefined){ ax=+bd.leftPct; ay=+bd.topPct; }
+      const cl=clampApexPct(ax, ay, 0, 0);
+      let ix=(cl.x*4-offX)/dispW, iy=(cl.y*3-offY)/dispH;
+      ix=Math.min(1,Math.max(0,ix)); iy=Math.min(1,Math.max(0,iy));
+      let apexX=rect.dx+ix*rect.dw;
+      let apexY=rect.dy+iy*rect.dh;
+      apexX=Math.min(rect.dx+rect.dw-PDF_TRI_HALF_W, Math.max(rect.dx+PDF_TRI_HALF_W, apexX));
+      apexY=Math.min(rect.dy+rect.dh, Math.max(rect.dy+PDF_TRI_H, apexY));
+      ctx.save();
+      ctx.globalAlpha=0.72;
+      ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=8; ctx.shadowOffsetY=3;
+      ctx.fillStyle='#FF0000';
+      ctx.beginPath();
+      ctx.moveTo(apexX, apexY);
+      ctx.lineTo(apexX-PDF_TRI_HALF_W, apexY-PDF_TRI_H);
+      ctx.lineTo(apexX+PDF_TRI_HALF_W, apexY-PDF_TRI_H);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  /* 구분선 & 셀 */
+  const y1=photoY+photoH;
+  ctx.strokeStyle='#333'; ctx.lineWidth=bw;
+  ctx.beginPath();
+  ctx.moveTo(x+bw, y1); ctx.lineTo(x+w-bw, y1);
+  ctx.moveTo(x0+lblW, y1); ctx.lineTo(x0+lblW, y1+rowH1);
+  ctx.moveTo(x0+lblW+valW, y1); ctx.lineTo(x0+lblW+valW, y1+rowH1);
+  ctx.moveTo(x0+lblW*2+valW, y1); ctx.lineTo(x0+lblW*2+valW, y1+rowH1);
+  ctx.moveTo(x+bw, y1+rowH1); ctx.lineTo(x+w-bw, y1+rowH1);
+  ctx.moveTo(x0+lblW, y1+rowH1); ctx.lineTo(x0+lblW, y0+ih);
+  ctx.stroke();
+
+  const lblFont=`700 ${PDF_FS_BODY}px ${PDF_FONT}`;
+  const lbls=['상 태','위 치','내 용'];
+  pdfDrawLines(ctx, [lbls[0]], x0, y1, lblW, rowH1, 0, lblFont, '#111', 'center');
+  pdfDrawLines(ctx, [lbls[1]], x0+lblW+valW, y1, lblW, rowH1, 0, lblFont, '#111', 'center');
+  pdfDrawLines(ctx, [lbls[2]], x0, y1+rowH1, lblW, rowH2, 0, lblFont, '#111', 'center');
+  if(!blankCard){
+    pdfDrawLines(ctx, stLines, x0+lblW, y1, valW, rowH1, PDF_PAD_X, stFont, stColor(stText), 'left');
+    pdfDrawLines(ctx, locLines, x0+lblW*2+valW, y1, valW, rowH1, PDF_PAD_X, bodyFont, '#111', 'left');
+    pdfDrawLines(ctx, memLines, x0+lblW, y1+rowH1, iw-lblW, rowH2, PDF_PAD_X, bodyFont, '#111', 'left');
+  }
+  ctx.restore();
+}
+
+function pdfLoadImage(src){
+  return new Promise(resolve=>{
+    if(!src){ resolve(null); return; }
+    const im=new Image();
+    im.onload=()=>resolve(im);
+    im.onerror=()=>resolve(null);
+    im.src=src;
+  });
+}
+
+async function buildAlbumPdfFile(opt){
+  opt=opt||{};
+  collect();
+  const pageCount=Math.max(1, Math.ceil(slots.length/2));
+  const JsPDF=await ensureJsPDF();
+  if(opt.onProgress)opt.onProgress(0, pageCount);
+  const doc=new JsPDF({orientation:'portrait', unit:'mm', format:'a4', compress:true});
+  const canvas=document.createElement('canvas');
+  canvas.width=PDF_W; canvas.height=PDF_H;
+  const ctx=canvas.getContext('2d');
+  for(let p=0;p<pageCount;p++){
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,PDF_W,PDF_H);
+    const a=slots[p*2]||null, b=slots[p*2+1]||null;
+    const imgs=await Promise.all([pdfLoadImage(a&&a.src), pdfLoadImage(b&&b.src)]);
+    pdfDrawCard(ctx, PDF_CARD_X, PDF_CARD_TOP, PDF_CARD_W, PDF_CARD_H, a, imgs[0]);
+    pdfDrawCard(ctx, PDF_CARD_X, PDF_CARD_TOP+PDF_CARD_H+PDF_GAP, PDF_CARD_W, PDF_CARD_H, b, imgs[1]);
+    const jpeg=canvas.toDataURL('image/jpeg', 0.78);
+    if(!/^data:image\/jpeg/.test(jpeg))throw new Error('페이지 이미지를 만들지 못했어요');
+    if(p>0)doc.addPage('a4','portrait');
+    doc.addImage(jpeg, 'JPEG', 0, 0, 210, 297);
+    if(opt.onProgress)opt.onProgress(p+1, pageCount);
+    await new Promise(r=>setTimeout(r,0));
+  }
+  const fname=`사진대지_${ymd()}.pdf`;
+  doc.setProperties({title:fname.replace(/\.pdf$/i,''), creator:'사진대지'});
+  const blob=doc.output('blob');
+  const file=new File([blob], fname, {type:'application/pdf'});
+  try{ file.albumPages=pageCount; }catch(e){}
+  return file;
+}
+
+/* ── PDF 공유 준비 완료 시트 & 헤더 공유 ── */
+let lastPdfFile=null, pdfBuilding=false, pdfShareBusy=false;
+function pdfShareSupported(file){
+  try{ return !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){ return false; }
+}
+function setPdfStatus(msg,cls){ const el=$('pdf-status'); if(!el)return; el.textContent=msg||''; el.className=cls||''; }
+function openPdfReadySheet(file, meta){
+  lastPdfFile=file;
+  const pages=(meta&&meta.pages)||file.albumPages||1;
+  const mb=(file.size||0)/1048576;
+  $('pdf-file-name').textContent=file.name;
+  $('pdf-file-info').textContent=`${pages}페이지 · ${mb>=0.1?mb.toFixed(2):mb.toFixed(3)} MB`;
+  const sup=pdfShareSupported(file);
+  $('pdf-share-open').hidden=!sup;
+  $('pdf-note').textContent=sup
+    ?'아래 버튼을 누르면 카톡·드라이브·슬랙·Gmail 등 순정 공유창이 바로 열려요.'
+    :'이 브라우저는 파일 공유(Web Share)를 지원하지 않아요.\n‘PDF 기기에 저장’으로 내려받아 공유해 주세요.';
+  setPdfStatus('','');
+  $('pdf-dim').classList.add('on');
+}
+function closePdfReadySheet(){ $('pdf-dim').classList.remove('on'); }
+$('pdf-cancel').addEventListener('click',closePdfReadySheet);
+$('pdf-dim').addEventListener('click',e=>{ if(e.target===$('pdf-dim'))closePdfReadySheet(); });
+$('pdf-download').addEventListener('click',()=>{
+  const f=lastPdfFile; if(!f)return;
+  if(downloadFileObj(f, f.name)) setPdfStatus('PDF를 기기에 저장했어요 (다운로드 폴더).','ok');
+  else setPdfStatus('기기에 저장하지 못했어요.','err');
+});
+$('pdf-share-open').addEventListener('click',()=>{
+  const f=lastPdfFile;
+  if(!f || !pdfShareSupported(f) || pdfShareBusy)return;
+  /* 클릭 핸들러 안에서 대기 없이 곧바로 호출해야 안드로이드 크롬 사용자 제스처가 유지된다 */
+  let pr;
+  try{ pr=navigator.share({files:[f], title:f.name}); }
+  catch(e){ pr=Promise.reject(e); }
+  pdfShareBusy=true;
+  Promise.resolve(pr).then(()=>{
+    pdfShareBusy=false;
+    setPdfStatus('공유창으로 PDF를 넘겼어요.','ok');
+    setTimeout(()=>{ if($('pdf-dim').classList.contains('on') && lastPdfFile===f) closePdfReadySheet(); },700);
+  }).catch(e=>{
+    pdfShareBusy=false;
+    if(e&&e.name==='AbortError'){ setPdfStatus('공유를 취소했어요.',''); return; }
+    setPdfStatus('공유창을 열지 못했어요: '+((e&&e.message)||e)+'\n‘PDF 기기에 저장’을 이용해 주세요.','err');
+  });
+});
+
+/* 헤더 ‘공유’ 버튼: A4 사진대지 PDF 1개를 만들어 순정 공유창(카톡·드라이브 등)으로 넘김 */
+async function onHeaderShare(){
+  if(pdfBuilding)return;
+  collect();
+  if(!slots.some(s=>s&&s.src)){ toast('공유할 사진이 없습니다',1800); return; }
+  const pageCount=Math.max(1, Math.ceil(slots.length/2));
+  pdfBuilding=true;
+  showProg('PDF 생성 중…');
+  updProg(0,pageCount);
+  let file=null;
+  try{
+    file=await buildAlbumPdfFile({onProgress:(k,total)=>updProg(k,total)});
+  }catch(e){
+    pdfBuilding=false; hideProg();
+    toast('PDF를 만들지 못했어요\n'+((e&&e.message)||e), 4200);
+    return;
+  }
+  pdfBuilding=false;
+  hideProg();
+  const meta={pages:pageCount};
+  if(pdfShareSupported(file)){
+    try{
+      await navigator.share({files:[file], title:file.name});
+      return;
+    }catch(e){
+      if(e&&e.name==='AbortError') return;
+      /* NotAllowedError 등: 사용자 제스처가 만료됨 → 시트의 ‘순정 공유창 열기’ 버튼으로 즉시 재호출 */
+      openPdfReadySheet(file, meta);
+      return;
+    }
+  }
+  openPdfReadySheet(file, meta);
+}
+
 $('hdr-drive').addEventListener('click',onHeaderShare);
 $('drv-cancel').addEventListener('click',()=>$('drv-dim').classList.remove('on'));
 $('drv-dim').addEventListener('click',e=>{ if(e.target===$('drv-dim'))$('drv-dim').classList.remove('on'); });
