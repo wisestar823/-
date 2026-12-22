@@ -68,6 +68,8 @@ input:focus{border-color:var(--blue);}
 .mat-result:last-child{border-bottom:none;}
 .mat-result.ok{color:var(--green);}
 .mat-result.err{color:var(--red);}
+.mat-fok{color:var(--green);font-weight:700;}
+.mat-pdfopt{background:var(--s2);border:1px solid var(--b1);border-radius:8px;padding:10px 12px;margin-bottom:12px;}
 </style>
 </head>
 <body>
@@ -248,7 +250,19 @@ input:focus{border-color:var(--blue);}
       <input type="file" id="mat-files" multiple accept=".jpg,.jpeg,.png,.gif,.webp,.pdf" onchange="mat_onFileSelect(this)">
       <div style="font-size:28px;margin-bottom:6px;">📄</div>
       <div style="font-size:13px;font-weight:700;margin-bottom:3px;">파일 선택 또는 드래그</div>
-      <div style="font-size:10px;color:var(--soft);">사진은 자동 압축 (1600px JPEG 80%)<br>PDF는 25MB 이하 권장</div>
+      <div style="font-size:10px;color:var(--soft);">사진은 자동 압축 (1600px JPEG 80%)<br>PDF는 2MB 초과 시 자동 압축 · 25MB 이하 권장</div>
+    </div>
+
+    <!-- PDF 자동 압축 옵션 (브라우저 내 처리 · 서버 전송 0%) -->
+    <div class="mat-pdfopt">
+      <label style="display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12px;font-weight:700;color:var(--tx);letter-spacing:0;text-transform:none;cursor:pointer;">
+        <input type="checkbox" id="mat-pdf-auto" checked onchange="mat_onPdfAutoChange()" style="width:16px;height:16px;margin:0;padding:0;flex:none;accent-color:var(--green);">
+        <span>🗜️ PDF 자동 압축 (스캔·사진형 PDF 권장)</span>
+      </label>
+      <div style="font-size:10px;color:var(--soft);line-height:1.6;">
+        2MB 초과 PDF를 브라우저에서만(서버 전송 0%) 150dpi JPEG로 다시 만듭니다. 결과가 원본보다 작을 때만 압축본을 사용하고, 더 크거나 실패하면 원본을 그대로 올립니다.<br>
+        <span style="color:var(--orange);">텍스트 검색·선택이 필요한 원본 PDF는 체크 해제 후 업로드하세요.</span>
+      </div>
     </div>
 
     <div id="mat-file-list" style="margin-bottom:10px;"></div>
@@ -606,6 +620,9 @@ const MAT_CAT_LABELS = {
 // ── 상태 ──
 let mat_current = null;       // {id, title, folder} 현재 선택된 공정
 let mat_files   = [];         // 처리된 파일 목록
+let mat_pdfBusy = false;      // PDF 자동 압축 진행 중 여부
+let mat_pdfGen  = 0;          // 선택 변경 시 이전 압축 작업 무효화 토큰
+const MAT_PDF_MIN = 2 * 1024 * 1024; // 2MB 초과 PDF만 자동 압축
 
 // ── 드롭다운 초기화 ──
 function mat_initDropdown(){
@@ -719,11 +736,184 @@ function mat_resizeImage(file){
   });
 }
 
+// ── PDF 자동 압축 (pdf.js + jsPDF · 브라우저 내 처리, 서버 전송 0%) ──
+function mat_fmtMB(bytes){ return (bytes / 1024 / 1024).toFixed(1) + 'MB'; }
+
+function mat_loadScript(src){
+  return new Promise((resolve, reject)=>{
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = ()=>resolve();
+    s.onerror = ()=>reject(new Error('스크립트 로드 실패: ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+let mat_pdfLibPromise = null;
+function mat_loadPdfLibs(){
+  if(window.pdfjsLib && window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+  if(mat_pdfLibPromise) return mat_pdfLibPromise;
+  mat_pdfLibPromise = (async ()=>{
+    // jsPDF: 저장소 내 vendor 번들 우선, 실패 시 cdnjs
+    if(!(window.jspdf && window.jspdf.jsPDF)){
+      try{ await mat_loadScript('vendor/jspdf.umd.min.js'); }
+      catch(e){ await mat_loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); }
+    }
+    // pdf.js: cdnjs 고정 버전
+    if(!window.pdfjsLib){
+      await mat_loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+      if(window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions){
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+    }
+    if(!(window.pdfjsLib && window.jspdf && window.jspdf.jsPDF)) throw new Error('PDF 압축 라이브러리를 불러오지 못했습니다');
+  })();
+  mat_pdfLibPromise.catch(()=>{ mat_pdfLibPromise = null; });
+  return mat_pdfLibPromise;
+}
+
+// 페이지를 150dpi JPEG로 렌더링해 jsPDF로 재조합한다 (텍스트 레이어 없음)
+async function mat_compressPdf(file, onProgress){
+  await mat_loadPdfLibs();
+  const pdfjsLib = window.pdfjsLib;
+  const jsPDF = window.jspdf.jsPDF;
+  const data = new Uint8Array(await file.arrayBuffer());
+  const pdf = await pdfjsLib.getDocument({data, isEvalSupported:false}).promise;
+  const total = pdf.numPages;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  let doc = null;
+  try{
+    for(let p = 1; p <= total; p++){
+      if(onProgress) onProgress(p, total);
+      const page = await pdf.getPage(p);
+      const vp1 = page.getViewport({scale: 1});          // pt 단위 페이지 크기
+      let scale = 150 / 72;                             // 150dpi
+      const maxDim = Math.max(vp1.width, vp1.height);
+      if(maxDim * scale > 4000) scale = 4000 / maxDim;  // 비정상 대형 페이지 보호
+      const vp = page.getViewport({scale});
+      canvas.width  = Math.max(1, Math.round(vp.width));
+      canvas.height = Math.max(1, Math.round(vp.height));
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({canvasContext: ctx, viewport: vp}).promise;
+      const jpeg = canvas.toDataURL('image/jpeg', 0.80);
+      const w = vp1.width, h = vp1.height;
+      const orient = w > h ? 'landscape' : 'portrait';
+      if(!doc) doc = new jsPDF({unit:'pt', format:[w, h], orientation:orient, compress:true});
+      else doc.addPage([w, h], orient);
+      doc.addImage(jpeg, 'JPEG', 0, 0, w, h, undefined, 'FAST');
+      page.cleanup();
+    }
+    return doc.output('blob');
+  } finally {
+    try{ await pdf.destroy(); }catch(e){}
+    canvas.width = canvas.height = 0;
+  }
+}
+
+function mat_pdfAutoOn(){
+  const cb = document.getElementById('mat-pdf-auto');
+  return cb ? cb.checked : true;
+}
+
+async function mat_onPdfAutoChange(){
+  if(!mat_files.some(x=>x.type==='pdf' && x.origFile)) return;
+  await mat_processPdfs();
+}
+
+function mat_refreshUploadBtn(){
+  const btn = document.getElementById('btn-mat-upload');
+  if(!btn) return;
+  const okCount = mat_files.filter(x=>!x.err && x.blob).length;
+  btn.disabled = mat_pdfBusy || okCount === 0;
+}
+
+// 선택된 파일 목록에서 2MB 초과 PDF를 압축한다. 원본보다 작을 때만 압축본 사용.
+async function mat_processPdfs(){
+  const gen = ++mat_pdfGen;
+  mat_pdfBusy = false;
+  const pdfItems = mat_files.filter(x=>x.type==='pdf' && x.origFile);
+  if(!pdfItems.length){ mat_refreshUploadBtn(); return; }
+
+  // 1) 모두 원본 상태로 초기화 (체크 해제 시 원본 사용)
+  pdfItems.forEach(it=>{
+    it.blob = it.origFile;
+    it.sizeNew = it.origFile.size;
+    it.compressed = false;
+    it.pdfState = 'orig';
+    it.pdfWarn = '';
+    it.compressing = false;
+    it.progress = '';
+  });
+
+  const autoOn = mat_pdfAutoOn();
+  const targets = autoOn ? pdfItems.filter(it=>!it.err && it.origFile.size > MAT_PDF_MIN) : [];
+  if(!targets.length){ mat_renderFileList(); mat_refreshUploadBtn(); return; }
+
+  mat_pdfBusy = true;
+  mat_renderFileList(); mat_refreshUploadBtn();
+
+  let libErr = null;
+  try{ await mat_loadPdfLibs(); }catch(e){ libErr = e; }
+  if(gen !== mat_pdfGen) return;
+  if(libErr){
+    targets.forEach(it=>{ it.pdfWarn = '⚠️ PDF 자동 압축 도구를 불러오지 못해 원본을 유지합니다'; });
+    mat_pdfBusy = false;
+    mat_renderFileList(); mat_refreshUploadBtn();
+    return;
+  }
+
+  let lastRender = 0;
+  for(const it of targets){
+    if(gen !== mat_pdfGen) return;
+    if(!mat_files.includes(it)) continue; // 사용자가 목록에서 제거함
+    it.compressing = true;
+    it.progress = '준비 중';
+    mat_renderFileList();
+    try{
+      const blob = await mat_compressPdf(it.origFile, (p, total)=>{
+        if(gen !== mat_pdfGen) return;
+        it.progress = p + '/' + total;
+        const now = Date.now();
+        if(now - lastRender > 200){ lastRender = now; mat_renderFileList(); }
+      });
+      if(gen !== mat_pdfGen) return;
+      if(blob && blob.size > 0 && blob.size < it.origFile.size){
+        it.blob = blob;
+        it.sizeNew = blob.size;
+        it.compressed = true;
+        it.pdfState = 'ok';
+      } else {
+        it.blob = it.origFile;
+        it.sizeNew = it.origFile.size;
+        it.compressed = false;
+        it.pdfState = 'bigger';
+        it.pdfWarn = '⚠️ 압축본(' + mat_fmtMB(blob ? blob.size : 0) + ')이 원본보다 작지 않아 원본을 유지합니다';
+      }
+    }catch(e){
+      if(gen !== mat_pdfGen) return;
+      it.blob = it.origFile;
+      it.sizeNew = it.origFile.size;
+      it.compressed = false;
+      it.pdfState = 'fail';
+      it.pdfWarn = '⚠️ PDF 자동 압축 실패(' + (e && e.message ? e.message : e) + ') → 원본 유지';
+    }
+    it.compressing = false;
+    it.progress = '';
+    mat_renderFileList(); mat_refreshUploadBtn();
+  }
+  if(gen !== mat_pdfGen) return;
+  mat_pdfBusy = false;
+  mat_renderFileList(); mat_refreshUploadBtn();
+}
+
 // ── 파일 선택 ──
 async function mat_onFileSelect(input){
   const files = [...input.files];
   if(!files.length) return;
   mat_files = [];
+  mat_pdfGen++; mat_pdfBusy = false;
   const list = document.getElementById('mat-file-list');
   list.innerHTML = '<div style="text-align:center;font-size:11px;color:var(--soft);padding:10px;">⏳ 파일 처리 중...</div>';
 
@@ -733,7 +923,7 @@ async function mat_onFileSelect(input){
     const isImage = ['jpg','jpeg','png','gif','webp'].includes(ext);
     const isPdf   = ext === 'pdf';
 
-    const item = {origName:f.name, sizeOrig:f.size, ext:ext, type:null, blob:null, sizeNew:0, warn:'', err:''};
+    const item = {origName:f.name, sizeOrig:f.size, ext:ext, type:null, blob:null, sizeNew:0, warn:'', err:'', origFile:f, compressed:false, pdfState:'orig', pdfWarn:'', compressing:false, progress:''};
 
     if(!isImage && !isPdf){
       item.err = '지원하지 않는 형식';
@@ -759,10 +949,10 @@ async function mat_onFileSelect(input){
     }
     mat_files.push(item);
   }
-  mat_renderFileList();
-  const okCount = mat_files.filter(x=>!x.err).length;
-  document.getElementById('btn-mat-upload').disabled = okCount === 0;
   input.value = '';  // 같은 파일 재선택 가능
+  mat_renderFileList();
+  mat_refreshUploadBtn();
+  await mat_processPdfs();
 }
 
 // ── 파일 목록 렌더링 ──
@@ -772,16 +962,38 @@ function mat_renderFileList(){
   list.innerHTML = mat_files.map((it,idx)=>{
     const sizeOrigKB = (it.sizeOrig/1024).toFixed(0);
     const sizeNewKB  = (it.sizeNew/1024).toFixed(0);
-    const sizeNewMB  = (it.sizeNew/1024/1024).toFixed(1);
-    const sizeStr = it.err ? sizeOrigKB+'KB' :
-                    (it.type==='image' ? sizeOrigKB+'KB → '+sizeNewKB+'KB' : sizeNewMB+'MB');
+    let sizeStr, metaCls = 'mat-fmeta';
+    if(it.err){
+      sizeStr = sizeOrigKB+'KB';
+    } else if(it.type==='image'){
+      sizeStr = sizeOrigKB+'KB → '+sizeNewKB+'KB';
+    } else if(it.type==='pdf'){
+      if(it.compressing){
+        sizeStr = mat_fmtMB(it.sizeOrig)+' ⏳ 압축 중…'+(it.progress?' ('+it.progress+')':'');
+      } else if(it.compressed){
+        const pct = Math.round((1 - it.sizeNew/it.sizeOrig) * 100);
+        sizeStr = mat_fmtMB(it.sizeOrig)+' → '+mat_fmtMB(it.sizeNew)+' (-'+pct+'%)';
+        metaCls += ' mat-fok';
+      } else if(it.pdfState==='bigger' || it.pdfState==='fail'){
+        sizeStr = mat_fmtMB(it.sizeOrig)+' (원본 유지)';
+      } else if(it.pdfState==='orig' && it.sizeOrig > MAT_PDF_MIN && !mat_pdfAutoOn()){
+        sizeStr = mat_fmtMB(it.sizeOrig)+' (PDF 자동 압축 해제)';
+      } else {
+        sizeStr = mat_fmtMB(it.sizeOrig);
+      }
+    } else {
+      sizeStr = sizeOrigKB+'KB';
+    }
     const icon = it.type==='image' ? '🖼️' : (it.type==='pdf' ? '📄' : '❓');
+    const warnMsg = it.warn || '';
+    const pdfWarn = it.pdfWarn || '';
     return `<div class="mat-fitem">
       <div class="mat-fthumb">${icon}</div>
       <div class="mat-fbody">
         <div class="mat-fname">${it.finalName||it.origName}</div>
-        <div class="mat-fmeta">${sizeStr}</div>
-        ${it.warn?`<div class="mat-fwarn">${it.warn}</div>`:''}
+        <div class="${metaCls}">${sizeStr}</div>
+        ${warnMsg?`<div class="mat-fwarn">${warnMsg}</div>`:''}
+        ${pdfWarn?`<div class="mat-fwarn">${pdfWarn}</div>`:''}
         ${it.err?`<div class="mat-ferr">❌ ${it.err}</div>`:''}
       </div>
       <button class="mat-fdel" onclick="mat_removeFile(${idx})">×</button>
@@ -792,8 +1004,7 @@ function mat_renderFileList(){
 function mat_removeFile(idx){
   mat_files.splice(idx,1);
   mat_renderFileList();
-  const okCount = mat_files.filter(x=>!x.err).length;
-  document.getElementById('btn-mat-upload').disabled = okCount === 0;
+  mat_refreshUploadBtn();
 }
 
 // ── Blob → base64 ──
@@ -905,6 +1116,7 @@ async function mat_uploadAll(){
   const btn = document.getElementById('btn-mat-upload');
 
   if(!mat_current){ showStatus(st,'❌ 공정을 선택하세요','err'); return; }
+  if(mat_pdfBusy){ showStatus(st,'⏳ PDF 자동 압축이 끝난 뒤 업로드하세요','err'); return; }
   const okFiles = mat_files.filter(x=>!x.err && x.blob);
   if(!okFiles.length){ showStatus(st,'❌ 업로드할 파일이 없습니다','err'); return; }
 
