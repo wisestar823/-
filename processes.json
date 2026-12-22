@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-21",
+  "version": "2026-12-22",
   "processes": [
     {
       "id": "education",
@@ -378,6 +378,17 @@
       "items": []
     },
     {
+      "id": "certs",
+      "title": "자재 인증서·성적서",
+      "icon": "📜",
+      "category": "mgmt",
+      "cat": "phase_closeout",
+      "struct": "common",
+      "folder": "자재인증서",
+      "order": 35,
+      "items": []
+    },
+    {
       "id": "ending",
       "title": "엔딩",
       "icon": "🏁",
@@ -385,7 +396,7 @@
       "cat": "phase_closeout",
       "struct": "common",
       "folder": "엔딩",
-      "order": 35,
+      "order": 36,
       "items": []
     }
   ]
