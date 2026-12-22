@@ -996,17 +996,19 @@ function compressImg(src, cb){
 
 function onFiles(inp){
   const files=[...inp.files];if(!files.length)return;
+  /* 하단에서 선택해 둔 상태 태그를 확정해 슬롯·토스트에 그대로 적용 */
+  const status=(camStatus&&CAM_STATUSES.indexOf(camStatus)!==-1)?camStatus:'품질 양호';
   showProg('사진 불러오는 중...');
   updProg(0,files.length);
   let done=0;const res=new Array(files.length);
   const finish=()=>{
     const ok=res.filter(Boolean);
     let saved=true;
-    if(ok.length){ ok.forEach(s=>mkSlot(s)); rebuild(); saved=saveNow(); }
+    if(ok.length){ ok.forEach(s=>mkSlot(s,status)); rebuild(); saved=saveNow(); }
     hideProg();
     if(ok.length){
       if(saved){
-        let m=`${ok.length}장을 사진대지에 추가했어요`;
+        let m=`${ok.length}장을 ‘${status}’로 사진대지에 추가했어요`;
         const nq=saveNow.nearJustWarned;
         if(nq)m+='\n\n'+NEAR_QUOTA_NOTE;
         toast(m,nq?4200:2000);
