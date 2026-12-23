@@ -765,6 +765,47 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
 .sk-empty-txt{color:var(--text-muted);}
 .sk-draw-ov-btn{background:rgba(15,31,56,.8);color:#fff;}
 
+/* ── 현장 시공 사례 (공정별 우수·시정 사례 기본 틀) ── */
+.case-sec{margin-top:10px;padding-top:9px;border-top:1px dashed var(--border);}
+.case-sec.is-empty{margin-top:8px;padding-top:8px;}
+.case-empty{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#64748b;line-height:1.5;letter-spacing:-.01em;}
+.case-empty::before{content:'';width:5px;height:5px;border-radius:50%;background:#cbd5e1;margin-top:5px;flex-shrink:0;}
+.case-empty b{font-weight:700;color:#64748b;}
+.case-hd{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+.case-ttl{font-size:11px;font-weight:800;color:var(--navy);letter-spacing:-.01em;display:inline-flex;align-items:center;gap:5px;}
+.case-ttl::before{content:'';width:6px;height:6px;border-radius:2px;background:var(--accent);flex-shrink:0;}
+.case-hd-cnt{margin-left:auto;font-size:10px;font-weight:600;color:#64748b;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.case-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px;}
+.case-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);background:#fff;color:#475569;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;line-height:1.35;transition:all .14s;white-space:nowrap;touch-action:manipulation;}
+.case-chip:hover{border-color:var(--border2);background:var(--surface3);}
+.case-chip.good.active{background:var(--success);border-color:var(--success);color:#fff;box-shadow:0 1px 3px rgba(5,150,105,.25);}
+.case-chip.caution.active{background:#ea580c;border-color:#ea580c;color:#fff;box-shadow:0 1px 3px rgba(234,88,12,.25);}
+.case-list{display:flex;flex-direction:column;gap:5px;}
+.case-none{font-size:11px;color:#94a3b8;padding:6px 2px;}
+.case-card{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--success);border-radius:8px;padding:7px 8px;cursor:pointer;font-family:inherit;transition:border-color .14s,background .14s,box-shadow .14s;touch-action:manipulation;}
+.case-card.caution{border-left-color:#ea580c;background:#fffbf5;}
+.case-card:hover{border-color:var(--border2);background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.07);}
+.case-thumb{width:40px;height:40px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;border:1px solid var(--border);font-size:9px;font-weight:800;letter-spacing:.02em;color:#dc2626;}
+.case-thumb.pdf{background:#fef2f2;border-color:#fecaca;}
+.case-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;}
+.case-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.case-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.case-badge{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:4px;line-height:1.55;white-space:nowrap;flex-shrink:0;}
+.case-badge.good{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;}
+.case-badge.caution{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;}
+.case-title{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.4;letter-spacing:-.01em;overflow-wrap:anywhere;}
+.case-sum{font-size:11px;color:#475569;line-height:1.5;overflow-wrap:anywhere;}
+.case-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:10px;color:#94a3b8;line-height:1.4;margin-top:1px;font-variant-numeric:tabular-nums;}
+.case-meta .case-sep{opacity:.55;}
+.case-tag{font-size:9.5px;font-weight:700;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:0 4px;line-height:1.55;}
+.case-go{margin-left:auto;align-self:center;color:#94a3b8;font-size:17px;line-height:1;flex-shrink:0;padding-left:2px;}
+.case-chip:focus-visible,.case-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media(max-width:599px){
+  .case-card{padding:7px 7px;gap:6px;}
+  .case-thumb{width:36px;height:36px;}
+  .case-title{font-size:12px;}
+}
+
 /* ── Responsive ── */
 @media(max-width:960px){
   .brand-sys,.brand-sep{display:none;}
@@ -2005,6 +2046,11 @@ let addedItems=[];
 try{addedItems=JSON.parse(localStorage.getItem('sic_added2')||'[]');}catch(e){}
 let currentStep=1;
 
+// ═══ 현장 시공 사례 상태 (cases.json → 공정별 우수/시정 사례) ═══════
+window.__CASES__ = window.__CASES__ || {};         // { processId: [정규화된 사례…] }
+window.__CASES_BY_ID__ = window.__CASES_BY_ID__ || {}; // { case id: 사례 }
+var __caseFilter = {};                              // processId → 'all' | 'good' | 'caution'
+
 // ═══ 사이드바 ═══════════════════════════════════════════════════
 // 사이드바 제거됨
 
@@ -2242,7 +2288,7 @@ function render(query=''){
         ${rightBadge}
         <div class="cchev">▾</div>
       </div>
-      <div class="cbody">${rows||'<div class="item-empty">등록된 자료가 없습니다 · 자료 준비중</div>'}</div>
+      <div class="cbody">${rows||'<div class="item-empty">등록된 자료가 없습니다 · 자료 준비중</div>'}${caseSectionHtml(d)}</div>
     </div>`;
   }).join('');
 }
@@ -7035,6 +7081,158 @@ async function loadGhIndex(){
   }catch(e){console.warn('index.json 로드 실패:',e.message);}
 }
 
+// ══ 현장 시공 사례 (cases.json) 로드 · 렌더 ═════════════════════════
+// 2026-12-23: 공정별 우수 시공 / 시정·주의 사례 기본 틀.
+//   - cases.json 실패해도 try/catch로 조용히 무시 → 기존 화면 정상 동작
+//   - 각 공정 카드의 시방서 파일 목록 바로 아래에 '현장 시공 사례' 섹션 표시
+//   - 등록 규칙은 cases/README.md 참고
+var CASES_URL = 'https://wisestar823.github.io/-/cases.json';
+function _caseEsc(v){
+  return String(v==null?'':v).replace(/[&<>"']/g, function(ch){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch];
+  });
+}
+function _caseFileUrl(f){
+  var rel = String(f||'').replace(/^\.?\/+/, '');
+  try{ return new URL(rel, location.href).href; }catch(e){ return rel; }
+}
+function _caseNormalize(item, idx){
+  if(!item || typeof item !== 'object') return null;
+  var pid = String(item.processId||'').trim();
+  var type = item.type==='good' ? 'good' : (item.type==='caution' ? 'caution' : '');
+  if(!pid || !type) return null;
+  var file = String(item.file||'').trim();
+  var ext = extOf(file);
+  var kind = (item.kind==='image'||item.kind==='pdf') ? item.kind : (IMG_EXTS.has(ext) ? 'image' : 'pdf');
+  return {
+    id: String(item.id || ('case_' + pid + '_' + type + '_' + (idx+1))),
+    processId: pid,
+    type: type,
+    title: String(item.title||''),
+    summary: String(item.summary||''),
+    date: String(item.date||''),
+    structure: String(item.structure||''),
+    file: file,
+    kind: kind
+  };
+}
+function _caseSort(a, b){
+  if(a.date !== b.date) return a.date < b.date ? 1 : -1; // 최신 등록일 우선
+  if(a.type !== b.type) return a.type === 'good' ? -1 : 1; // 같은 날짜는 우수 → 시정 순
+  return 0;
+}
+async function loadCases(){
+  try{
+    var res = null;
+    try{ res = await fetch('cases.json?t='+Date.now(), {cache:'no-store'}); }catch(e1){ res = null; }
+    if(!res || !res.ok){
+      try{ res = await fetch(CASES_URL+'?t='+Date.now(), {cache:'no-store'}); }catch(e2){ res = null; }
+    }
+    if(!res || !res.ok) return; // 실패해도 기존 화면 유지
+    var json = await res.json();
+    var list = (json && Array.isArray(json.items)) ? json.items : [];
+    var byProc = {}; var byId = {};
+    list.forEach(function(raw, i){
+      var c = _caseNormalize(raw, i);
+      if(!c) return;
+      (byProc[c.processId] = byProc[c.processId] || []).push(c);
+      byId[c.id] = c;
+    });
+    Object.keys(byProc).forEach(function(k){ byProc[k].sort(_caseSort); });
+    window.__CASES__ = byProc;
+    window.__CASES_BY_ID__ = byId;
+    try{ render(document.getElementById('searchInput').value); }catch(e){}
+  }catch(e){ console.warn('cases.json 로드 실패:', e.message); }
+}
+function _caseThumbHtml(c){
+  if(c.kind==='image' && c.file){
+    return '<span class="case-thumb"><img src="'+_caseEsc(safeUrl(_caseFileUrl(c.file)))+'" alt="" loading="lazy" onerror="this.style.display=\'none\'"></span>';
+  }
+  return '<span class="case-thumb pdf">PDF</span>';
+}
+function _caseCardHtml(c){
+  var badge = c.type==='good'
+    ? '<span class="case-badge good">✅ 우수 시공</span>'
+    : '<span class="case-badge caution">⚠️ 시정·주의</span>';
+  var meta = [];
+  if(c.date) meta.push('<span>'+_caseEsc(c.date)+'</span>');
+  meta.push('<span>'+(c.kind==='image'?'사진':'PDF')+'</span>');
+  if(c.structure) meta.push('<span class="case-tag">'+_caseEsc(c.structure)+'</span>');
+  return '<button type="button" class="case-card '+c.type+'" data-case-id="'+_caseEsc(c.id)+'" title="눌러서 바로 열기">'
+    + _caseThumbHtml(c)
+    + '<span class="case-main">'
+    +   '<span class="case-top">'+badge+'<span class="case-title">'+_caseEsc(c.title||'현장 시공 사례')+'</span></span>'
+    +   (c.summary?'<span class="case-sum">'+_caseEsc(c.summary)+'</span>':'')
+    +   '<span class="case-meta">'+meta.join('<span class="case-sep">·</span>')+'</span>'
+    + '</span>'
+    + '<span class="case-go">›</span>'
+    + '</button>';
+}
+function caseSectionHtml(d){
+  var list = (window.__CASES__ && window.__CASES__[d.id]) || [];
+  var pidAttr = _caseEsc(d.id);
+  var goodN = 0; list.forEach(function(c){ if(c.type==='good') goodN++; });
+  var cautN = list.length - goodN;
+  if(!list.length){
+    // 사례 0건: 깔끔한 1줄 안내 (관리자 등록 안내는 툴팁)
+    return '<div class="case-sec is-empty" data-case-sec="'+pidAttr+'">'
+      + '<div class="case-empty" title="관리자 등록 안내: cases/'+pidAttr+'/ 폴더에 PDF·사진을 넣고 cases.json에 등록하면 이 공정 카드에 표시됩니다. (cases/README.md 참고)"><span><b>현장 시공 사례</b> · 아직 등록된 사례가 없습니다 (우수 0 / 시정·주의 0)</span></div>'
+      + '</div>';
+  }
+  var f = __caseFilter[d.id] || 'all';
+  var vis = list.filter(function(c){ return f==='all' || c.type===f; });
+  return '<div class="case-sec" data-case-sec="'+pidAttr+'">'
+    + '<div class="case-hd"><span class="case-ttl">현장 시공 사례</span><span class="case-hd-cnt">우수 '+goodN+' · 시정·주의 '+cautN+'</span></div>'
+    + '<div class="case-chips">'
+    +   '<button type="button" class="case-chip good'+(f==='good'?' active':'')+'" data-case-pid="'+pidAttr+'" data-case-type="good" aria-pressed="'+(f==='good')+'">✅ 우수 시공 ('+goodN+')</button>'
+    +   '<button type="button" class="case-chip caution'+(f==='caution'?' active':'')+'" data-case-pid="'+pidAttr+'" data-case-type="caution" aria-pressed="'+(f==='caution')+'">⚠️ 시정·주의 ('+cautN+')</button>'
+    + '</div>'
+    + '<div class="case-list">'+(vis.map(_caseCardHtml).join('') || '<div class="case-none">해당 유형의 사례가 없습니다</div>')+'</div>'
+    + '</div>';
+}
+function caseSetFilter(pid, type){
+  if(!pid) return;
+  var cur = __caseFilter[pid] || 'all';
+  __caseFilter[pid] = (cur === type) ? 'all' : type; // 같은 칩을 다시 누르면 전체로
+  var list = (window.__CASES__ && window.__CASES__[pid]) || [];
+  var f = __caseFilter[pid];
+  document.querySelectorAll('.case-sec[data-case-sec]').forEach(function(sec){
+    if(sec.getAttribute('data-case-sec') !== pid) return;
+    sec.querySelectorAll('.case-chip[data-case-type]').forEach(function(ch){
+      var on = ch.getAttribute('data-case-type') === f;
+      ch.classList.toggle('active', on);
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var box = sec.querySelector('.case-list');
+    if(box){
+      var vis = list.filter(function(c){ return f==='all' || c.type===f; });
+      box.innerHTML = vis.map(_caseCardHtml).join('') || '<div class="case-none">해당 유형의 사례가 없습니다</div>';
+    }
+  });
+}
+function caseOpen(id){
+  var c = window.__CASES_BY_ID__ && window.__CASES_BY_ID__[id];
+  if(!c) return;
+  if(!c.file){ try{ showToast('사례 파일 경로가 등록되지 않았습니다.'); }catch(e){} return; }
+  try{
+    var enc = safeUrl(_caseFileUrl(c.file));
+    var ext = extOf(c.file);
+    var nm = c.title || c.file;
+    if(c.kind === 'image' || IMG_EXTS.has(ext)){ ghImgViewer(enc, nm); }
+    else if(c.kind === 'pdf' || PDF_EXTS.has(ext)){ ghPdfViewer(enc, nm); }
+    else { window.open(enc, '_blank', 'noopener'); }
+  }catch(e){
+    try{ window.open(_caseFileUrl(c.file), '_blank', 'noopener'); }catch(e2){}
+  }
+}
+// 사례 카드·필터 칩 클릭 (이벤트 위임 — 카드 재렌더에도 그대로 동작)
+document.addEventListener('click', function(e){
+  var chip = e.target.closest && e.target.closest('.case-chip[data-case-pid]');
+  if(chip){ caseSetFilter(chip.getAttribute('data-case-pid'), chip.getAttribute('data-case-type')); return; }
+  var card = e.target.closest && e.target.closest('.case-card[data-case-id]');
+  if(card){ caseOpen(card.getAttribute('data-case-id')); }
+});
+
 // ══ 기기ID 인증 ═════════════════════════════════════════════════
 // 2026-05-15 추가: standalone 모드(홈 화면 아이콘으로 진입) 감지
 // 일반 브라우저 탭 → device ID 안 만들고 안내 화면만 표시
@@ -7147,12 +7345,14 @@ function showAddToHomeScreenGuide(){
 function grantAccess(){
   document.getElementById('auth-screen').classList.add('hidden');
   loadGhIndex();
+  loadCases();
 }
 
 // 로컬 또는 GitHub Pages
 if(location.protocol==='file:'){
   document.getElementById('auth-screen').classList.add('hidden');
   loadGhIndex();
+  loadCases();
 }else{
   checkDeviceAuth();
 }
