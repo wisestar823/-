@@ -765,8 +765,10 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
 .sk-empty-txt{color:var(--text-muted);}
 .sk-draw-ov-btn{background:rgba(15,31,56,.8);color:#fff;}
 
-/* ── 현장 시공 사례 (공정별 우수·시정 사례 기본 틀) ── */
+/* ── 현장 시공 사례 (공정 성격별 3분류: 제외 / 현장 관리 사례 / 현장 시공 사례) ── */
 .case-sec{margin-top:10px;padding-top:9px;border-top:1px dashed var(--border);}
+.case-sec[data-case-mode="manage"] .case-ttl::before{background:#2563eb;}
+.case-sec[data-case-mode="manage"] .case-empty b{color:#1d4ed8;}
 .case-sec.is-empty{margin-top:8px;padding-top:8px;}
 .case-empty{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#64748b;line-height:1.5;letter-spacing:-.01em;}
 .case-empty::before{content:'';width:5px;height:5px;border-radius:50%;background:#cbd5e1;margin-top:5px;flex-shrink:0;}
@@ -2049,6 +2051,62 @@ let currentStep=1;
 // ═══ 현장 시공 사례 상태 (cases.json → 공정별 우수/시정 사례) ═══════
 window.__CASES__ = window.__CASES__ || {};         // { processId: [정규화된 사례…] }
 window.__CASES_BY_ID__ = window.__CASES_BY_ID__ || {}; // { case id: 사례 }
+// ── 공정 성격별 3분류 (2026-12-23) ──────────────────────────────
+//   none   = 제외: 사례 섹션 자체를 렌더링하지 않음 (소장 교육자료·기준표·인증서 등 참고 전용)
+//   manage = 현장 관리 사례: 우수 관리 / 시정·주의   (안전·계절·보양·자재·품질·도면검토·준공검토 등)
+//   work   = 현장 시공 사례: 우수 시공 / 시정·주의   (토목·기초·골조·외장·단열·설비·내장·청소 등)
+//   processes.json 36개 공정을 빠짐없이 매핑. 이 맵에 없는 id는 기본 'work'.
+var CASE_MODE = {
+  education:    'none',   // 📚 소장 교육자료 — 소장 교육 전용, 현장 사례 대상 아님
+  site:         'manage', // 🏢 현장 관리
+  safetycard:   'manage', // 🦺 안전 관리
+  safe:         'manage', // 🌡️ 온열질환 예방 가이드
+  rain:         'manage', // 🌧️ 우천시 관리
+  winter:       'manage', // ❄️ 동절기 관리
+  protection:   'manage', // 🛡️ 보양 관리
+  material:     'manage', // 📦 자재·폐기물 관리
+  penalty:      'none',   // ⚠️ 패널티 기준 — 기준표 문서 전용
+  quality:      'manage', // ✅ 품질시험계획
+  railroad:     'none',   // 🚆 철도인접지역 검토 — 법규 검토 전용
+  disabled:     'none',   // ♿ 장애인 설치기준 매뉴얼 — 기준 매뉴얼 전용
+  design:       'manage', // 📐 도면 검토
+  civil:        'work',   // ⛏️ 토목 공사
+  foundation:   'work',   // 🧱 기초 공사
+  frame:        'work',   // 🪵 목조 공사 (경량목)
+  heavy_timber: 'work',   // 🏗️ 중목·공학목재 공사
+  Concrete:     'work',   // 🏢 RC(철근콘크리트) 공사
+  Steel:        'work',   // 🔩 철골 공사
+  Brick:        'work',   // 🏛️ 조적·석재 공사
+  roof:         'work',   // 🏡 지붕 공사
+  exterior:     'work',   // 🏠 외장 공사
+  metal:        'work',   // 🔧 금속 공사
+  window:       'work',   // 🪟 창호 공사
+  insulation:   'work',   // 🌡️ 단열 공사
+  thermal:      'none',   // 📊 열관류율 — 지역·위치별 기준표 참고자료 전용
+  waterproof:   'work',   // 💧 방수·타일
+  electric:     'work',   // ⚡ 전기·통신·소방
+  hvac:         'work',   // 🔥 난방 설비·방통
+  interior:     'work',   // 🛋️ 내장 공사
+  painting:     'work',   // 🎨 도장·도배·필름
+  furniture:    'work',   // 🪑 가구 공사
+  cleanup:      'work',   // 🧹 준공 청소
+  Inspection:   'manage', // 📋 준공관련검토사항
+  certs:        'none',   // 📜 자재 인증서·성적서 — 인증서 문서 전용
+  ending:       'none'    // 🏁 엔딩 — 공사완료보고서 서식 전용
+};
+var CASE_MODE_INFO = {
+  manage: { key:'manage', title:'현장 관리 사례', good:'우수 관리', chipGood:'✅ 우수 관리 사례', chipCaution:'⚠️ 시정·주의 사례',
+            hint:'현장 관리·안전·계절관리·보양·자재·품질·도면검토 등의 우수 관리 사례와 시정·주의 사례' },
+  work:   { key:'work',   title:'현장 시공 사례', good:'우수 시공', chipGood:'✅ 우수 시공 사례', chipCaution:'⚠️ 시정·주의 사례',
+            hint:'시공 결과가 우수한 사례와 시정·주의가 필요했던 시공 사례' }
+};
+function caseModeOf(pid){
+  return (CASE_MODE && Object.prototype.hasOwnProperty.call(CASE_MODE, pid)) ? CASE_MODE[pid] : 'work';
+}
+function caseInfoOf(pid){
+  var m = caseModeOf(pid);
+  return CASE_MODE_INFO[m] || CASE_MODE_INFO.work;
+}
 var __caseFilter = {};                              // processId → 'all' | 'good' | 'caution'
 
 // ═══ 사이드바 ═══════════════════════════════════════════════════
@@ -7082,9 +7140,10 @@ async function loadGhIndex(){
 }
 
 // ══ 현장 시공 사례 (cases.json) 로드 · 렌더 ═════════════════════════
-// 2026-12-23: 공정별 우수 시공 / 시정·주의 사례 기본 틀.
+// 2026-12-23: 공정 성격별 3분류 사례 기본 틀 (CASE_MODE: none / manage / work).
 //   - cases.json 실패해도 try/catch로 조용히 무시 → 기존 화면 정상 동작
-//   - 각 공정 카드의 시방서 파일 목록 바로 아래에 '현장 시공 사례' 섹션 표시
+//   - none(제외) 공정: 섹션 없음 · manage: '현장 관리 사례'(우수 관리) · work: '현장 시공 사례'(우수 시공)
+//   - 각 공정 카드의 시방서 파일 목록 바로 아래에 해당 섹션 표시
 //   - 등록 규칙은 cases/README.md 참고
 var CASES_URL = 'https://wisestar823.github.io/-/cases.json';
 function _caseEsc(v){
@@ -7151,8 +7210,9 @@ function _caseThumbHtml(c){
   return '<span class="case-thumb pdf">PDF</span>';
 }
 function _caseCardHtml(c){
+  var info = caseInfoOf(c.processId);
   var badge = c.type==='good'
-    ? '<span class="case-badge good">✅ 우수 시공</span>'
+    ? '<span class="case-badge good">✅ '+info.good+'</span>'
     : '<span class="case-badge caution">⚠️ 시정·주의</span>';
   var meta = [];
   if(c.date) meta.push('<span>'+_caseEsc(c.date)+'</span>');
@@ -7161,7 +7221,7 @@ function _caseCardHtml(c){
   return '<button type="button" class="case-card '+c.type+'" data-case-id="'+_caseEsc(c.id)+'" title="눌러서 바로 열기">'
     + _caseThumbHtml(c)
     + '<span class="case-main">'
-    +   '<span class="case-top">'+badge+'<span class="case-title">'+_caseEsc(c.title||'현장 시공 사례')+'</span></span>'
+    +   '<span class="case-top">'+badge+'<span class="case-title">'+_caseEsc(c.title||info.title)+'</span></span>'
     +   (c.summary?'<span class="case-sum">'+_caseEsc(c.summary)+'</span>':'')
     +   '<span class="case-meta">'+meta.join('<span class="case-sep">·</span>')+'</span>'
     + '</span>'
@@ -7169,23 +7229,26 @@ function _caseCardHtml(c){
     + '</button>';
 }
 function caseSectionHtml(d){
+  var mode = caseModeOf(d.id);
+  if(mode === 'none') return ''; // 제외 공정: 사례 섹션 자체를 렌더링하지 않음
+  var info = CASE_MODE_INFO[mode] || CASE_MODE_INFO.work;
   var list = (window.__CASES__ && window.__CASES__[d.id]) || [];
   var pidAttr = _caseEsc(d.id);
   var goodN = 0; list.forEach(function(c){ if(c.type==='good') goodN++; });
   var cautN = list.length - goodN;
   if(!list.length){
     // 사례 0건: 깔끔한 1줄 안내 (관리자 등록 안내는 툴팁)
-    return '<div class="case-sec is-empty" data-case-sec="'+pidAttr+'">'
-      + '<div class="case-empty" title="관리자 등록 안내: cases/'+pidAttr+'/ 폴더에 PDF·사진을 넣고 cases.json에 등록하면 이 공정 카드에 표시됩니다. (cases/README.md 참고)"><span><b>현장 시공 사례</b> · 아직 등록된 사례가 없습니다 (우수 0 / 시정·주의 0)</span></div>'
+    return '<div class="case-sec is-empty" data-case-sec="'+pidAttr+'" data-case-mode="'+mode+'">'
+      + '<div class="case-empty" title="관리자 등록 안내: cases/'+pidAttr+'/ 폴더에 PDF·사진을 넣고 cases.json에 등록하면 이 공정 카드에 표시됩니다. (cases/README.md 참고)"><span><b>'+info.title+'</b> · 아직 등록된 사례가 없습니다 ('+info.good+' 0 / 시정·주의 0)</span></div>'
       + '</div>';
   }
   var f = __caseFilter[d.id] || 'all';
   var vis = list.filter(function(c){ return f==='all' || c.type===f; });
-  return '<div class="case-sec" data-case-sec="'+pidAttr+'">'
-    + '<div class="case-hd"><span class="case-ttl">현장 시공 사례</span><span class="case-hd-cnt">우수 '+goodN+' · 시정·주의 '+cautN+'</span></div>'
+  return '<div class="case-sec" data-case-sec="'+pidAttr+'" data-case-mode="'+mode+'">'
+    + '<div class="case-hd"><span class="case-ttl" title="'+info.hint+'">'+info.title+'</span><span class="case-hd-cnt">'+info.good+' '+goodN+' · 시정·주의 '+cautN+'</span></div>'
     + '<div class="case-chips">'
-    +   '<button type="button" class="case-chip good'+(f==='good'?' active':'')+'" data-case-pid="'+pidAttr+'" data-case-type="good" aria-pressed="'+(f==='good')+'">✅ 우수 시공 ('+goodN+')</button>'
-    +   '<button type="button" class="case-chip caution'+(f==='caution'?' active':'')+'" data-case-pid="'+pidAttr+'" data-case-type="caution" aria-pressed="'+(f==='caution')+'">⚠️ 시정·주의 ('+cautN+')</button>'
+    +   '<button type="button" class="case-chip good'+(f==='good'?' active':'')+'" data-case-pid="'+pidAttr+'" data-case-type="good" aria-pressed="'+(f==='good')+'">'+info.chipGood+' ('+goodN+')</button>'
+    +   '<button type="button" class="case-chip caution'+(f==='caution'?' active':'')+'" data-case-pid="'+pidAttr+'" data-case-type="caution" aria-pressed="'+(f==='caution')+'">'+info.chipCaution+' ('+cautN+')</button>'
     + '</div>'
     + '<div class="case-list">'+(vis.map(_caseCardHtml).join('') || '<div class="case-none">해당 유형의 사례가 없습니다</div>')+'</div>'
     + '</div>';
