@@ -157,7 +157,7 @@
     },
     {
       "id": "foundation",
-      "title": "토목·기초 공사",
+      "title": "기초 공사",
       "icon": "🧱",
       "category": "structure",
       "cat": "phase_structure",
@@ -167,79 +167,159 @@
       "items": [],
       "subcats": [
         {
-          "id": "str_civil",
-          "icon": "⛏️",
-          "title": "토목 공사",
-          "desc": "토목 공사 자료 (등록 자료 준비중)"
+          "id": "struct_timber",
+          "icon": "🪵",
+          "title": "목조",
+          "desc": "목조 공법 전용 자료",
+          "struct": "timber"
         },
         {
-          "id": "str_foundation",
-          "icon": "🧱",
-          "title": "기초 공사",
-          "desc": "착공 전 경계측량·기초 공사 자료"
+          "id": "struct_rc",
+          "icon": "🏢",
+          "title": "RC",
+          "desc": "RC(철근콘크리트) 공법 전용 자료",
+          "struct": "rc"
+        },
+        {
+          "id": "struct_steel",
+          "icon": "🔩",
+          "title": "철골",
+          "desc": "철골 공법 전용 자료",
+          "struct": "steel"
+        },
+        {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
         }
       ]
     },
     {
       "id": "frame",
-      "title": "목구조 공사",
-      "icon": "🪵",
+      "title": "골조 공사",
+      "icon": "🏗️",
       "category": "structure",
       "cat": "phase_structure",
-      "struct": "timber",
-      "folder": "목골공사",
+      "struct": "common",
+      "folder": "골조공사",
       "order": 6,
       "items": [],
       "subcats": [
         {
-          "id": "str_light",
+          "id": "frame_light",
           "icon": "🪵",
-          "title": "경량목",
-          "desc": "경량목구조 공사 자료"
+          "title": "목조 · 경량목",
+          "desc": "경량목구조 골조 공사 자료",
+          "struct": "timber",
+          "substruct": "light"
         },
         {
-          "id": "str_heavy",
+          "id": "frame_heavy",
           "icon": "🏗️",
-          "title": "중목·공학목재",
-          "desc": "중목·공학목재(세르파 등) 공사 자료"
+          "title": "목조 · 중목·공학목재",
+          "desc": "중목·공학목재(세르파 등) 골조 공사 자료",
+          "struct": "timber",
+          "substruct": "heavy"
+        },
+        {
+          "id": "frame_rc",
+          "icon": "🏢",
+          "title": "RC",
+          "desc": "철근콘크리트 골조 공사 자료",
+          "struct": "rc"
+        },
+        {
+          "id": "frame_steel",
+          "icon": "🔩",
+          "title": "철골",
+          "desc": "철골 구조 골조 공사 자료",
+          "struct": "steel"
         }
       ]
     },
     {
-      "id": "Concrete",
-      "title": "RC·철골 공사",
-      "icon": "🏢",
-      "category": "structure",
-      "cat": "phase_structure",
-      "struct": "rc",
-      "folder": "콘크리트공사",
+      "id": "window",
+      "title": "창호 공사",
+      "icon": "🪟",
+      "category": "interior",
+      "cat": "phase_envelope",
+      "struct": "common",
+      "folder": "창호공사",
       "order": 7,
       "items": [],
       "subcats": [
         {
-          "id": "str_rc",
-          "icon": "🏢",
-          "title": "RC(철근콘크리트)",
-          "desc": "철근콘크리트 구조 공사 자료"
+          "id": "struct_timber",
+          "icon": "🪵",
+          "title": "목조",
+          "desc": "목조 공법 전용 자료",
+          "struct": "timber"
         },
         {
-          "id": "str_steel",
+          "id": "struct_rc",
+          "icon": "🏢",
+          "title": "RC",
+          "desc": "RC(철근콘크리트) 공법 전용 자료",
+          "struct": "rc"
+        },
+        {
+          "id": "struct_steel",
           "icon": "🔩",
-          "title": "철골 공사",
-          "desc": "철골 구조 공사 자료"
+          "title": "철골",
+          "desc": "철골 공법 전용 자료",
+          "struct": "steel"
+        },
+        {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
         }
       ]
     },
     {
-      "id": "Brick",
-      "title": "조적·석재 공사",
-      "icon": "🏛️",
-      "category": "structure",
-      "cat": "phase_structure",
-      "struct": "masonry",
-      "folder": "조적공사시방",
+      "id": "hvac",
+      "title": "방통·난방 설비",
+      "icon": "🔥",
+      "category": "mep",
+      "cat": "phase_interior",
+      "struct": "common",
+      "folder": "난방설비",
       "order": 8,
-      "items": []
+      "items": [],
+      "subcats": [
+        {
+          "id": "struct_timber",
+          "icon": "🪵",
+          "title": "목조",
+          "desc": "목조 공법 전용 자료",
+          "struct": "timber"
+        },
+        {
+          "id": "struct_rc",
+          "icon": "🏢",
+          "title": "RC",
+          "desc": "RC(철근콘크리트) 공법 전용 자료",
+          "struct": "rc"
+        },
+        {
+          "id": "struct_steel",
+          "icon": "🔩",
+          "title": "철골",
+          "desc": "철골 공법 전용 자료",
+          "struct": "steel"
+        },
+        {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        }
+      ]
     },
     {
       "id": "exterior",
@@ -251,24 +331,82 @@
       "folder": "외장공사",
       "order": 9,
       "items": [],
-      "subcats": [
+      "groupBy": "struct",
+      "parts": [
         {
-          "id": "ext_finish",
-          "icon": "🏠",
-          "title": "외장 마감",
-          "desc": "외장재·외벽 마감 공사 자료"
+          "id": "ext_wall",
+          "icon": "🧱",
+          "title": "외벽",
+          "desc": "외벽 마감재별 시공 자료",
+          "materials": true
         },
         {
           "id": "ext_roof",
           "icon": "🏡",
-          "title": "지붕 공사",
-          "desc": "기와·징크 등 지붕 공사 자료"
+          "title": "지붕",
+          "desc": "기와·징크·후레싱·물받이 등 지붕 공사 자료"
+        },
+        {
+          "id": "ext_eave",
+          "icon": "🏠",
+          "title": "처마",
+          "desc": "소핏·페이시아·처마 마감 (등록 자료 준비중)"
+        }
+      ],
+      "subcats": [
+        {
+          "id": "ext_stucco",
+          "icon": "🏠",
+          "title": "스터코",
+          "desc": "메시미장 등 스터코 외벽 마감"
+        },
+        {
+          "id": "ext_ceramic_siding",
+          "icon": "🧱",
+          "title": "세라믹사이딩",
+          "desc": "세라믹사이딩 외벽 마감 (등록 자료 준비중)"
+        },
+        {
+          "id": "ext_brick",
+          "icon": "🧱",
+          "title": "파벽돌",
+          "desc": "파벽돌 외벽 마감 (등록 자료 준비중)"
+        },
+        {
+          "id": "ext_stone",
+          "icon": "🪨",
+          "title": "석재",
+          "desc": "석재 외벽 마감 (등록 자료 준비중)"
+        },
+        {
+          "id": "ext_slab",
+          "icon": "⬜",
+          "title": "박판타일",
+          "desc": "빅슬랩 등 박판타일 외벽 마감"
+        },
+        {
+          "id": "ext_ceramic_tile",
+          "icon": "◼️",
+          "title": "세라믹타일",
+          "desc": "세라믹타일 외벽 마감 (등록 자료 준비중)"
+        },
+        {
+          "id": "ext_wood",
+          "icon": "🪵",
+          "title": "합성목재",
+          "desc": "합성목재 외벽 마감 (등록 자료 준비중)"
         },
         {
           "id": "ext_metal",
           "icon": "🔧",
-          "title": "금속·후레싱",
-          "desc": "금속 공사·후레싱 시공 자료"
+          "title": "금속",
+          "desc": "금속 외벽 마감 (등록 자료 준비중)"
+        },
+        {
+          "id": "ext_common",
+          "icon": "📎",
+          "title": "공통·하지",
+          "desc": "구조 공통 외벽·하지 작업"
         }
       ]
     },
@@ -282,42 +420,45 @@
       "folder": "단열공사",
       "order": 10,
       "items": [],
+      "groupBy": "struct",
       "subcats": [
         {
-          "id": "ins_body",
+          "id": "ins_insul",
           "icon": "🌡️",
-          "title": "단열 시공",
-          "desc": "단열재 시공 기준·시공 사례"
+          "title": "인슐레이션",
+          "desc": "R7 내단열 시방·시공사례"
         },
         {
-          "id": "ins_thermal",
+          "id": "ins_pf",
+          "icon": "🧊",
+          "title": "PF보드",
+          "desc": "PF보드 프라이머·화스너 시공 기준"
+        },
+        {
+          "id": "ins_pu",
+          "icon": "🧫",
+          "title": "우레탄보드",
+          "desc": "우레탄보드 단열 (등록 자료 준비중)"
+        },
+        {
+          "id": "ins_eps",
+          "icon": "⚪",
+          "title": "EPS",
+          "desc": "EPS 단열 (등록 자료 준비중)"
+        },
+        {
+          "id": "ins_xps",
+          "icon": "🔷",
+          "title": "XPS",
+          "desc": "XPS 단열 (등록 자료 준비중)"
+        },
+        {
+          "id": "ins_std",
           "icon": "📊",
-          "title": "열관류율 기준",
-          "desc": "지역·위치별 열관류율 기준표"
+          "title": "등급·열관류율 기준",
+          "desc": "단열재 등급 표기법 변경·위치별/지역별 열관류율표"
         }
       ]
-    },
-    {
-      "id": "window",
-      "title": "창호 공사",
-      "icon": "🪟",
-      "category": "interior",
-      "cat": "phase_envelope",
-      "struct": "common",
-      "folder": "창호공사",
-      "order": 11,
-      "items": []
-    },
-    {
-      "id": "waterproof",
-      "title": "방수·타일",
-      "icon": "💧",
-      "category": "interior",
-      "cat": "phase_envelope",
-      "struct": "common",
-      "folder": "방수타일",
-      "order": 12,
-      "items": []
     },
     {
       "id": "interior",
@@ -327,14 +468,15 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "내장공사",
-      "order": 13,
+      "order": 11,
       "items": [],
+      "groupBy": "struct",
       "subcats": [
         {
           "id": "int_finish",
           "icon": "🛋️",
-          "title": "내장 공사",
-          "desc": "내장 마감·목공사 자료"
+          "title": "내장·내화·차음",
+          "desc": "내장 마감·목공사·내화·차음구조 인정 자료"
         },
         {
           "id": "int_paint",
@@ -345,21 +487,92 @@
         {
           "id": "int_furn",
           "icon": "🪑",
-          "title": "가구 공사",
-          "desc": "주방·수납 가구 공사 자료"
+          "title": "가구",
+          "desc": "주방·수납 가구 공사·AS 자료"
         }
       ]
     },
     {
-      "id": "hvac",
-      "title": "난방 설비·방통",
-      "icon": "🔥",
-      "category": "mep",
-      "cat": "phase_interior",
+      "id": "waterproof",
+      "title": "방수·타일",
+      "icon": "💧",
+      "category": "interior",
+      "cat": "phase_envelope",
       "struct": "common",
-      "folder": "난방설비",
-      "order": 14,
-      "items": []
+      "folder": "방수타일",
+      "order": 12,
+      "items": [],
+      "subcats": [
+        {
+          "id": "struct_timber",
+          "icon": "🪵",
+          "title": "목조",
+          "desc": "목조 공법 전용 자료",
+          "struct": "timber"
+        },
+        {
+          "id": "struct_rc",
+          "icon": "🏢",
+          "title": "RC",
+          "desc": "RC(철근콘크리트) 공법 전용 자료",
+          "struct": "rc"
+        },
+        {
+          "id": "struct_steel",
+          "icon": "🔩",
+          "title": "철골",
+          "desc": "철골 공법 전용 자료",
+          "struct": "steel"
+        },
+        {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        }
+      ]
+    },
+    {
+      "id": "Brick",
+      "title": "조적·석재 공사",
+      "icon": "🏛️",
+      "category": "structure",
+      "cat": "phase_structure",
+      "struct": "common",
+      "folder": "조적공사시방",
+      "order": 13,
+      "items": [],
+      "subcats": [
+        {
+          "id": "struct_timber",
+          "icon": "🪵",
+          "title": "목조",
+          "desc": "목조 공법 전용 자료",
+          "struct": "timber"
+        },
+        {
+          "id": "struct_rc",
+          "icon": "🏢",
+          "title": "RC",
+          "desc": "RC(철근콘크리트) 공법 전용 자료",
+          "struct": "rc"
+        },
+        {
+          "id": "struct_steel",
+          "icon": "🔩",
+          "title": "철골",
+          "desc": "철골 공법 전용 자료",
+          "struct": "steel"
+        },
+        {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        }
+      ]
     },
     {
       "id": "electric",
@@ -369,8 +582,38 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "전기통신소방",
-      "order": 15,
-      "items": []
+      "order": 14,
+      "items": [],
+      "subcats": [
+        {
+          "id": "struct_timber",
+          "icon": "🪵",
+          "title": "목조",
+          "desc": "목조 공법 전용 자료",
+          "struct": "timber"
+        },
+        {
+          "id": "struct_rc",
+          "icon": "🏢",
+          "title": "RC",
+          "desc": "RC(철근콘크리트) 공법 전용 자료",
+          "struct": "rc"
+        },
+        {
+          "id": "struct_steel",
+          "icon": "🔩",
+          "title": "철골",
+          "desc": "철골 공법 전용 자료",
+          "struct": "steel"
+        },
+        {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        }
+      ]
     },
     {
       "id": "ending",
@@ -380,20 +623,36 @@
       "cat": "phase_closeout",
       "struct": "common",
       "folder": "엔딩",
-      "order": 16,
+      "order": 15,
       "items": [],
       "subcats": [
         {
-          "id": "cls_clean",
-          "icon": "🧹",
-          "title": "준공 청소",
-          "desc": "준공 청소 자료"
+          "id": "struct_timber",
+          "icon": "🪵",
+          "title": "목조",
+          "desc": "목조 공법 전용 자료",
+          "struct": "timber"
         },
         {
-          "id": "cls_end",
-          "icon": "🏁",
-          "title": "엔딩·완료보고서",
-          "desc": "엔딩·공사완료보고서 서식"
+          "id": "struct_rc",
+          "icon": "🏢",
+          "title": "RC",
+          "desc": "RC(철근콘크리트) 공법 전용 자료",
+          "struct": "rc"
+        },
+        {
+          "id": "struct_steel",
+          "icon": "🔩",
+          "title": "철골",
+          "desc": "철골 공법 전용 자료",
+          "struct": "steel"
+        },
+        {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
         }
       ]
     }
