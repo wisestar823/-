@@ -2520,9 +2520,10 @@ function render(query=''){
     };
     const partFirst = groupByStruct && !!d.partFirst && parts.length > 0;
     if(partFirst){
-      // 2026-12-25: 외장 공사 — 1단계 부위(외벽/지붕/처마) → 공통(구조 구분 없음) → 마감재(외벽만)
+      // 2026-12-25: 외장 공사 — 1단계 부위(외벽/지붕/처마) → 바로 마감재(외벽) / 자료(지붕) / 준비중(처마)
+      //   중간 '공통' 래퍼 없음(자료 struct는 common 유지, 상단 공법 필터·공통 자료 포함과 호환)
       const scIdSet={}; subcats.forEach(sc=>{ scIdSet[sc.id]=1; });
-      const buildMats=function(structId, partId, slist, firstPath){
+      const buildMats=function(partId, slist, firstPath){
         const mb={};
         slist.forEach(it=>{ const k=(it.subcat&&scIdSet[it.subcat])?it.subcat:''; (mb[k]=mb[k]||[]).push(it); });
         const secs=[];
@@ -2534,8 +2535,8 @@ function render(query=''){
         if(mb[''] && mb[''].length) secs.push({id:'_etc', icon:'📎', title:'기타', desc:'세부 구분 미지정', list:mb['']});
         const firstMat=(secs.find(s=>s.list.length>0)||secs[0]||{}).id;
         return '<div class="sub-list mat-list">'+secs.map(s=>{
-          const key=d.id+'|'+structId+'|'+(partId||'mat')+'|'+s.id;
-          return _mkSec({cls:'mat-sec', key:key, sub:s.id, grp:structId, part:partId||'', open:_isOpenKey(key, firstPath && s.id===firstMat),
+          const key=d.id+'|'+(partId||'mat')+'|'+s.id;
+          return _mkSec({cls:'mat-sec', key:key, sub:s.id, grp:'common', part:partId||'', open:_isOpenKey(key, firstPath && s.id===firstMat),
             icon:s.icon, title:s.title, desc:s.desc, cnt:s.list.length, hdCls:'mat-hd',
             body: s.list.length ? buildRows(s.list) : '<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>'});
         }).join('')+'</div>';
@@ -2546,21 +2547,9 @@ function render(query=''){
         if((q || activeStruct!=='all') && !plist.length) return '';
         const pKey=d.id+'|part|'+part.id;
         const pFirst=(part.id===nePart);
-        const byStructP={};
-        plist.forEach(it=>{ const s=itemStructOf(it,d); (byStructP[s]=byStructP[s]||[]).push(it); });
-        // 구조별(목조/RC/철골) 구분 없이 '공통' 하나로 묶는다 — 자료가 있는 공통 그룹만 표시
-        const sgroups=STRUCT_GROUP_DEF.filter(g=>structVisible(g.id) && (byStructP[g.id]||[]).length>0);
-        if(!sgroups.length) sgroups.push(STRUCT_GROUP_DEF[0]);
-        const pbody='<div class="sub-list struct-list">'+sgroups.map((g,gi)=>{
-          const slist=byStructP[g.id]||[];
-          const gKey=pKey+'|'+g.id;
-          const gFirst=pFirst && gi===0;
-          let gbody;
-          if(part.materials) gbody=buildMats(g.id, part.id, slist, gFirst);
-          else gbody = slist.length ? buildRows(slist) : '<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>';
-          return _mkSec({cls:'struct-grp '+g.cls, key:gKey, sub:'grp:'+g.id, grp:g.id, part:part.id, open:_isOpenKey(gKey, gFirst),
-            icon:g.icon, title:g.title, desc:STRUCT_INFO[g.id]?STRUCT_INFO[g.id].label:'', cnt:slist.length, hdCls:'grp-hd', body:gbody});
-        }).join('')+'</div>';
+        let pbody;
+        if(part.materials) pbody=buildMats(part.id, plist, pFirst);
+        else pbody = plist.length ? buildRows(plist) : '<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>';
         return _mkSec({cls:'part-sec', key:pKey, sub:'part:'+part.id, part:part.id, open:_isOpenKey(pKey, pFirst),
           icon:part.icon||'📂', title:part.title||part.id, desc:part.desc||'', cnt:plist.length, hdCls:'part-hd', body:pbody});
       }).join('')+'</div>';
@@ -2653,7 +2642,7 @@ function render(query=''){
         <div class="ci2">${d.icon||'📄'}</div>
         <div class="ct-wrap">
           <div class="ct">${hl(d.title,q)} ${structBadge}${subBadge}</div>
-          <div class="cs">${phaseInfo.label}${(groupByStruct && d.partFirst && parts.length) ? (' · 부위 '+parts.length+' × 공통 × 마감재 '+subcats.length+'구분') : (groupByStruct ? (' · 공법 4' + (parts.length?' × 부위 '+parts.length+' × 마감재 ':' × 세부 ') + subcats.length+'구분') : (subcats.length?' · 세부 '+subcats.length+'구분':''))}${hasAny?' · 자료 '+vis.length+'건':''}</div>
+          <div class="cs">${phaseInfo.label}${(groupByStruct && d.partFirst && parts.length) ? (' · 부위 '+parts.length+'('+parts.map(p=>p.title||p.id).join('·')+')'+(subcats.length?' · 마감재 '+subcats.length+'구분':'')) : (groupByStruct ? (' · 공법 4' + (parts.length?' × 부위 '+parts.length+' × 마감재 ':' × 세부 ') + subcats.length+'구분') : (subcats.length?' · 세부 '+subcats.length+'구분':''))}${hasAny?' · 자료 '+vis.length+'건':''}</div>
         </div>
         ${rightBadge}
         <div class="cchev">▾</div>
