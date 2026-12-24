@@ -647,16 +647,16 @@ main{padding:22px 24px 64px;max-width:1480px;margin:0 auto;}
 .card.is-empty{background:#fbfcfe;}
 .card.is-empty::before{background:#cbd5e1;}
 .card.is-empty .ct{color:var(--text-dim);}
-.ch{padding:13px 15px 12px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);}
-.cnum{font-size:11px;font-weight:800;color:var(--card-accent,#475569);background:var(--surface2);border:1px solid var(--border);border-radius:6px;min-width:28px;height:26px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;letter-spacing:.02em;flex-shrink:0;}
-.ci2{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--accent-tint)!important;color:var(--navy)!important;border:1px solid var(--border);}
+.ch{padding:14px 15px 13px 18px;min-height:58px;box-sizing:border-box;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);}
+.cnum{font-size:11.5px;font-weight:800;color:var(--card-accent,#475569);background:var(--surface2);border:1px solid var(--border);border-radius:6px;min-width:30px;height:28px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;letter-spacing:.02em;flex-shrink:0;}
+.ci2{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--accent-tint)!important;color:var(--navy)!important;border:1px solid var(--border);}
 .ct-wrap{min-width:0;flex:1;}
-.ct{font-size:13.5px;font-weight:700;color:var(--navy);letter-spacing:-.02em;display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.35;}
-.cs{font-size:11px;color:var(--text-muted);margin-top:2px;line-height:1.4;}
+.ct{font-size:14.5px;font-weight:700;color:var(--navy);letter-spacing:-.02em;display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.38;}
+.cs{font-size:11.5px;color:var(--text-muted);margin-top:2px;line-height:1.4;}
 .cfs{margin-left:auto;font-size:11px;color:var(--accent);background:var(--accent-tint);border:1px solid #dbeafe;border-radius:6px;padding:2px 7px;font-weight:700;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;}
 .cfs-empty{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--warn);background:var(--warn-tint);border:1px solid #fde68a;border-radius:6px;padding:2px 8px;white-space:nowrap;flex-shrink:0;}
 .cchev{margin-left:2px;font-size:12px;color:var(--text-muted);transition:transform .2s;padding-left:4px;flex-shrink:0;}
-.cbody{padding:4px 15px 10px 18px;}
+.cbody{padding:6px 15px 12px 18px;}
 .item-empty{font-size:12px;color:var(--text-muted);padding:12px 0 10px;text-align:center;background:var(--surface2);border-radius:8px;margin:6px 0 2px;border:1px dashed var(--border);}
 .struct-badge{display:inline-flex;align-items:center;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:4px;letter-spacing:.01em;line-height:1.45;border:1px solid transparent;white-space:nowrap;}
 .sb-common{background:#f1f5f9;color:#475569;border-color:#e2e8f0;}
@@ -666,33 +666,34 @@ main{padding:22px 24px 64px;max-width:1480px;margin:0 auto;}
 .sb-masonry{background:#f5f3ff;color:#7c3aed;border-color:#ddd6fe;}
 .sb-heavy{background:#fef3c7;color:#92400e;border-color:#fcd34d;}
 .sb-light{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
-.ir-gh{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);}
+.ir-gh{display:flex;align-items:center;gap:10px;padding:12px 6px;min-height:54px;box-sizing:border-box;border-bottom:1px solid var(--border);border-radius:8px;transition:background .12s;}
+.ir-gh:hover{background:#f8fafc;}
 .ir-gh:last-child{border-bottom:none;}
 .ir-gh .iname{flex:1;min-width:0;}
-.ir-gh .iname .n{font-size:12.5px;color:var(--text);line-height:1.5;white-space:normal;overflow:visible;text-overflow:clip;display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-weight:500;}
-.ir-gh .iname .d{font-size:11px;color:var(--text-muted);margin-top:2px;line-height:1.45;}
-.ir-gh .ibtns{display:flex;gap:5px;align-items:center;flex-shrink:0;}
-.ir-gh .iname .desc{font-size:10.5px;color:#64748b;margin-top:2px;line-height:1.5;}
+.ir-gh .iname .n{font-size:15px;color:var(--text);line-height:1.42;white-space:normal;overflow:visible;text-overflow:clip;display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-weight:500;overflow-wrap:anywhere;}
+.ir-gh .iname .d{font-size:12.5px;color:var(--text-muted);margin-top:3px;line-height:1.45;overflow-wrap:anywhere;}
+.ir-gh .ibtns{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+.ir-gh .iname .desc{font-size:12.5px;color:#64748b;margin-top:3px;line-height:1.5;overflow-wrap:anywhere;}
 /* ── 하위 카테고리(세부 구분) 아코디언 ── */
-.sub-list{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px;}
-.sub-sec{border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden;}
+.sub-list{display:flex;flex-direction:column;gap:10px;margin:10px 0 6px;}
+.sub-sec{border:1px solid var(--border);border-radius:10px;background:#fff;overflow:hidden;}
 .sub-sec.is-open{border-color:#bfdbfe;}
-.sub-hd{display:flex;align-items:center;gap:7px;width:100%;box-sizing:border-box;margin:0;padding:8px 10px;background:var(--surface2);border:none;border-radius:0;font-family:inherit;font-size:12px;cursor:pointer;text-align:left;color:inherit;transition:background .15s;}
+.sub-hd{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;margin:0;padding:12px 14px;min-height:50px;background:var(--surface2);border:none;border-radius:0;font-family:inherit;font-size:14.5px;cursor:pointer;text-align:left;color:inherit;transition:background .15s;touch-action:manipulation;}
 .sub-hd:hover{background:var(--accent-tint);}
 .sub-sec.is-open .sub-hd{background:var(--accent-tint);}
-.sub-hd .s-ic{font-size:13px;line-height:1;flex-shrink:0;}
-.sub-hd .s-tt{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--navy);letter-spacing:-.01em;line-height:1.35;}
-.sub-hd .s-cnt{font-size:10px;font-weight:700;color:var(--accent);background:#fff;border:1px solid #bfdbfe;border-radius:5px;padding:1px 6px;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;}
+.sub-hd .s-ic{font-size:17px;line-height:1;flex-shrink:0;}
+.sub-hd .s-tt{flex:1;min-width:0;font-size:14.5px;font-weight:700;color:var(--navy);letter-spacing:-.01em;line-height:1.35;}
+.sub-hd .s-cnt{font-size:11.5px;font-weight:700;color:var(--accent);background:#fff;border:1px solid #bfdbfe;border-radius:6px;padding:2px 8px;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;}
 .sub-hd .s-cnt.zero{color:#94a3b8;border-color:var(--border);background:#fff;}
-.sub-hd .s-chv{font-size:10px;color:#64748b;transition:transform .18s;flex-shrink:0;transform:rotate(-90deg);line-height:1;}
+.sub-hd .s-chv{font-size:12px;color:#64748b;transition:transform .18s;flex-shrink:0;transform:rotate(-90deg);line-height:1;}
 .sub-sec.is-open .sub-hd .s-chv{transform:rotate(0deg);}
-.sub-bd{display:none;padding:0 10px 4px;background:#fff;}
+.sub-bd{display:none;padding:4px 8px 6px;background:#fff;}
 .sub-sec.is-open .sub-bd{display:block;}
-.sub-empty{font-size:11px;color:#64748b;padding:10px 0 8px;text-align:center;background:var(--surface2);border-radius:6px;margin:6px 0;}
-.group-cnt{font-size:10px;color:var(--accent);font-weight:700;background:var(--accent-tint);border-radius:4px;padding:1px 5px;}
+.sub-empty{font-size:12.5px;color:#64748b;padding:14px 0 12px;text-align:center;background:var(--surface2);border-radius:8px;margin:6px 0;}
+.group-cnt{font-size:11px;color:var(--accent);font-weight:700;background:var(--accent-tint);border-radius:4px;padding:2px 6px;}
 .fdot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:middle;border:none;background:#cbd5e1;opacity:1;box-sizing:border-box;flex-shrink:0;}
 .fdot.on{background:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.16);}
-.fb{font-size:9px;font-weight:800;padding:2px 5px;border-radius:4px;letter-spacing:.03em;line-height:1.3;flex-shrink:0;text-transform:uppercase;}
+.fb{font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;letter-spacing:.03em;line-height:1.35;flex-shrink:0;text-transform:uppercase;}
 .fb-pdf{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;}
 .fb-img,.fb-jpg,.fb-jpeg,.fb-png,.fb-gif,.fb-webp{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}
 .fb-xlsx,.fb-xls,.fb-csv{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;}
@@ -700,7 +701,7 @@ main{padding:22px 24px 64px;max-width:1480px;margin:0 auto;}
 .fb-pptx,.fb-ppt{background:#fffbeb;color:#b45309;border:1px solid #fde68a;}
 .gh-badge{font-size:8.5px;background:var(--surface3);color:var(--text-muted);border:1px solid var(--border);border-radius:3px;padding:1px 4px;margin-left:0;vertical-align:middle;font-weight:700;}
 .new-badge{display:inline-flex;align-items:center;justify-content:center;width:17px;min-width:17px;height:17px;padding:0;font-size:10px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ef4444,#f97316);border-radius:50%;margin-left:0;vertical-align:middle;line-height:1;letter-spacing:0;animation:none;box-shadow:none;flex-shrink:0;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;}
-.gh-file-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid transparent;transition:all .14s;white-space:nowrap;min-width:46px;}
+.gh-file-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:9px 14px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid transparent;transition:all .14s;white-space:nowrap;min-width:58px;min-height:42px;box-sizing:border-box;touch-action:manipulation;}
 .gh-file-btn.view{background:var(--accent);color:#fff;border-color:var(--accent);}
 .gh-file-btn.view:hover{background:var(--accent-hover);border-color:var(--accent-hover);}
 .gh-file-btn.dl{background:#fff;color:var(--text-dim);border-color:var(--border2);}
@@ -851,19 +852,25 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
   .ri{font-size:11px;}
   .foldbtns{margin-left:0;}
   .grid{grid-template-columns:1fr;gap:10px;}
-  .ch{padding:11px 11px 10px 15px;gap:8px;}
-  .cnum{min-width:24px;height:22px;font-size:10px;}
-  .ci2{width:28px;height:28px;font-size:14px;}
-  .ct{font-size:13px;}
-  .cbody{padding:2px 11px 8px 15px;}
-  .ir-gh{padding:8px 0;gap:6px;}
-  .ir-gh .iname .n{font-size:12px;}
-  .struct-badge{font-size:8.5px;padding:1px 4px;}
-  .gh-file-btn{padding:5px 8px;font-size:10.5px;min-width:38px;}
-  .sub-hd{padding:7px 8px;gap:6px;}
-  .sub-hd .s-tt{font-size:11.5px;}
-  .sub-bd{padding:0 8px 3px;}
-  .ir-gh .iname .desc{font-size:10px;}
+  .ch{padding:12px 11px 11px 15px;gap:8px;min-height:58px;}
+  .cnum{min-width:26px;height:24px;font-size:10.5px;}
+  .ci2{width:32px;height:32px;font-size:16px;}
+  .ct{font-size:14px;}
+  .cs{font-size:11px;}
+  .cbody{padding:4px 11px 10px 15px;}
+  .ir-gh{padding:12px 4px;gap:8px;min-height:54px;}
+  .ir-gh .iname .n{font-size:14.5px;line-height:1.4;}
+  .ir-gh .iname .d{font-size:12.5px;margin-top:3px;}
+  .struct-badge{font-size:9.5px;padding:1px 5px;}
+  .fb{font-size:10px;padding:2px 6px;}
+  .gh-file-btn{padding:10px 12px;font-size:12.5px;min-width:54px;min-height:44px;}
+  .sub-list{gap:8px;}
+  .sub-hd{padding:12px 12px;gap:8px;min-height:50px;}
+  .sub-hd .s-ic{font-size:16px;}
+  .sub-hd .s-tt{font-size:14px;}
+  .sub-hd .s-cnt{font-size:11px;padding:2px 7px;}
+  .sub-bd{padding:4px 6px 6px;}
+  .ir-gh .iname .desc{font-size:12px;}
   #toast{font-size:12px;bottom:16px;max-width:90vw;white-space:normal;text-align:center;}
 }
 /* ── 모바일 필터: 한 줄 가로 스크롤 레일 (≤768px) ── */
@@ -1918,30 +1925,19 @@ let DATA=[
   {"id": "education", "cat": "phase_common", "title": "소장 교육자료", "icon": "📚", "category": "mgmt", "struct": "common", "order": 1, "folder": "소장교육", "subcats": [{"id": "edu_guide", "icon": "📘", "title": "시공지침·기준", "desc": "더존하우징 시공지침서와 시방기준 변경안"}, {"id": "edu_monthly_gamri", "icon": "🎓", "title": "월별 소장교육 · 감리", "desc": "2026년 5월~12월 현장소장교육 감리 자료"}, {"id": "edu_monthly_gongmu", "icon": "🗂️", "title": "월별 소장교육 · 공무", "desc": "2026년 6월·7월·11월 현장소장교육 공무 자료"}, {"id": "edu_field", "icon": "🤝", "title": "현장관리·CS·밴드", "desc": "현장관리교육·CS 갈등관리·현장소장 밴드사진"}], "items": []},
   {"id": "safetycard", "cat": "phase_common", "title": "안전 관리", "icon": "🦺", "category": "safety", "struct": "common", "order": 2, "folder": "안전관리", "subcats": [{"id": "safety_equip", "icon": "🛠️", "title": "현장 안전시설·장비", "desc": "테이블쏘 안전 가이드·윈치 설치기준·안전시설 설치방법 기준"}, {"id": "safety_edu", "icon": "🪖", "title": "교육·점검·사고사례", "desc": "안전사고사례·신입·고령자 안전관리 가이드·안전의식 개선교육·건축현장 안전관리 사항"}, {"id": "safety_health", "icon": "🩺", "title": "건강·계절 안전", "desc": "배치전건강검진·배치전검진 대상 병원·온열질환 예방 가이드"}], "items": []},
   {"id": "site", "cat": "phase_common", "title": "현장 관리", "icon": "🏢", "category": "mgmt", "struct": "common", "order": 3, "folder": "현장관리", "subcats": [{"id": "site_admin", "icon": "🗂️", "title": "기본 행정·공정", "desc": "협력업체 리스트·통장/사업자 사본·허용오차 기준·필수체크사항·공사일보 업로드"}, {"id": "site_season", "icon": "🌦️", "title": "계절·기상 관리", "desc": "우천시 매뉴얼·동절기 공사관리요령·동절기 온도관리 기록지"}, {"id": "site_protect", "icon": "🛡️", "title": "보양·자재 관리", "desc": "마감재 보양방법 사진·자재관리요령"}, {"id": "site_quality", "icon": "✅", "title": "품질 관리", "desc": "품질관리 계획서·품질시험계획서 표지"}, {"id": "site_penalty", "icon": "⚠️", "title": "패널티 기준", "desc": "직영·관리·책임소장·업체 패널티 기준표"}], "items": []},
-  {"id": "design", "cat": "phase_common", "title": "도면 검토 (착공 전)", "icon": "📐", "category": "design", "struct": "common", "order": 4, "folder": "도면검토", "subcats": [{"id": "design_draw", "icon": "📐", "title": "도면 검토", "desc": "현장도면·건축물의 에너지절약 설계기준·단독주택 건설 신규규정"}, {"id": "design_rail", "icon": "🚆", "title": "철도인접지역 검토", "desc": "철도 인접지역 검토 자료 (등록 자료 준비중)"}, {"id": "design_disabled", "icon": "♿", "title": "장애인 설치기준 매뉴얼", "desc": "서울시 장애인 설치시설 매뉴얼·편의시설 설치 매뉴얼"}], "items": []},
-  {"id": "civil", "cat": "phase_structure", "title": "토목 공사", "icon": "⛏️", "category": "structure", "struct": "common", "order": 5, "folder": "토목공사", "items": []},
-  {"id": "foundation", "cat": "phase_structure", "title": "기초 공사", "icon": "🧱", "category": "structure", "struct": "common", "order": 6, "folder": "기초공사", "items": []},
-  {"id": "frame", "cat": "phase_structure", "title": "목조 공사 (경량목)", "icon": "🪵", "category": "structure", "struct": "timber", "order": 7, "folder": "목골공사", "items": [], "substruct": "light"},
-  {"id": "heavy_timber", "cat": "phase_structure", "title": "중목·공학목재 공사", "icon": "🏗️", "category": "structure", "struct": "timber", "order": 8, "folder": "골조공사", "items": [], "substruct": "heavy"},
-  {"id": "Concrete", "cat": "phase_structure", "title": "RC(철근콘크리트) 공사", "icon": "🏢", "category": "structure", "struct": "rc", "order": 9, "folder": "콘크리트공사", "items": []},
-  {"id": "Steel", "cat": "phase_structure", "title": "철골 공사", "icon": "🔩", "category": "structure", "struct": "steel", "order": 10, "folder": "철골공사", "items": []},
-  {"id": "Brick", "cat": "phase_structure", "title": "조적·석재 공사", "icon": "🏛️", "category": "structure", "struct": "masonry", "order": 11, "folder": "조적공사시방", "items": []},
-  {"id": "roof", "cat": "phase_envelope", "title": "지붕 공사", "icon": "🏡", "category": "exterior", "struct": "common", "order": 12, "folder": "지붕공사", "items": []},
-  {"id": "exterior", "cat": "phase_envelope", "title": "외장 공사", "icon": "🏠", "category": "exterior", "struct": "common", "order": 13, "folder": "외장공사", "items": []},
-  {"id": "metal", "cat": "phase_envelope", "title": "금속 공사", "icon": "🔧", "category": "exterior", "struct": "common", "order": 14, "folder": "금속공사", "items": []},
-  {"id": "window", "cat": "phase_envelope", "title": "창호 공사", "icon": "🪟", "category": "interior", "struct": "common", "order": 15, "folder": "창호공사", "items": []},
-  {"id": "insulation", "cat": "phase_envelope", "title": "단열 공사", "icon": "🌡️", "category": "exterior", "struct": "common", "order": 16, "folder": "단열공사", "items": []},
-  {"id": "thermal", "cat": "phase_envelope", "title": "열관류율", "icon": "📊", "category": "safety", "struct": "common", "order": 17, "folder": "열관류율", "items": []},
-  {"id": "waterproof", "cat": "phase_envelope", "title": "방수·타일", "icon": "💧", "category": "interior", "struct": "common", "order": 18, "folder": "방수타일", "items": []},
-  {"id": "electric", "cat": "phase_interior", "title": "전기·통신·소방", "icon": "⚡", "category": "mep", "struct": "common", "order": 19, "folder": "전기통신소방", "items": []},
-  {"id": "hvac", "cat": "phase_interior", "title": "난방 설비·방통", "icon": "🔥", "category": "mep", "struct": "common", "order": 20, "folder": "난방설비", "items": []},
-  {"id": "interior", "cat": "phase_interior", "title": "내장 공사", "icon": "🛋️", "category": "interior", "struct": "common", "order": 21, "folder": "내장공사", "items": []},
-  {"id": "painting", "cat": "phase_interior", "title": "도장·도배·필름", "icon": "🎨", "category": "interior", "struct": "common", "order": 22, "folder": "도장도배필름", "items": []},
-  {"id": "furniture", "cat": "phase_interior", "title": "가구 공사", "icon": "🪑", "category": "interior", "struct": "common", "order": 23, "folder": "가구공사", "items": []},
-  {"id": "cleanup", "cat": "phase_closeout", "title": "준공 청소", "icon": "🧹", "category": "mgmt", "struct": "common", "order": 24, "folder": "준공청소", "items": []},
-  {"id": "Inspection", "cat": "phase_closeout", "title": "준공관련검토사항", "icon": "📋", "category": "design", "struct": "common", "order": 25, "folder": "준공관련", "items": []},
-  {"id": "certs", "cat": "phase_closeout", "title": "자재 인증서·성적서", "icon": "📜", "category": "mgmt", "struct": "common", "order": 26, "folder": "자재인증서", "items": []},
-  {"id": "ending", "cat": "phase_closeout", "title": "엔딩", "icon": "🏁", "category": "mgmt", "struct": "common", "order": 27, "folder": "엔딩", "items": []}
+  {"id": "design", "cat": "phase_common", "title": "도면 검토 (착공 전)", "icon": "📐", "category": "design", "struct": "common", "order": 4, "folder": "도면검토", "subcats": [{"id": "design_draw", "icon": "📐", "title": "도면 검토", "desc": "현장도면·건축물의 에너지절약 설계기준·단독주택 건설 신규규정"}, {"id": "design_rail", "icon": "🚆", "title": "철도인접지역 검토", "desc": "철도 인접지역 검토 자료 (등록 자료 준비중)"}, {"id": "design_disabled", "icon": "♿", "title": "장애인 설치기준 매뉴얼", "desc": "서울시 장애인 설치시설 매뉴얼·편의시설 설치 매뉴얼"}, {"id": "design_inspection", "icon": "📋", "title": "준공관련검토사항", "desc": "범죄예방설계·녹색인증자재리스트 등 준공 검토 서류"}, {"id": "design_certs", "icon": "📜", "title": "자재 인증서·성적서", "desc": "니치하 세라믹사이딩 불연재료 시험성적서 등 자재 인증·성적서"}], "items": []},
+  {"id": "foundation", "cat": "phase_structure", "title": "토목·기초 공사", "icon": "🧱", "category": "structure", "struct": "common", "order": 5, "folder": "기초공사", "subcats": [{"id": "str_civil", "icon": "⛏️", "title": "토목 공사", "desc": "토목 공사 자료 (등록 자료 준비중)"}, {"id": "str_foundation", "icon": "🧱", "title": "기초 공사", "desc": "착공 전 경계측량·기초 공사 자료"}], "items": []},
+  {"id": "frame", "cat": "phase_structure", "title": "목구조 공사", "icon": "🪵", "category": "structure", "struct": "timber", "order": 6, "folder": "목골공사", "subcats": [{"id": "str_light", "icon": "🪵", "title": "경량목", "desc": "경량목구조 공사 자료"}, {"id": "str_heavy", "icon": "🏗️", "title": "중목·공학목재", "desc": "중목·공학목재(세르파 등) 공사 자료"}], "items": []},
+  {"id": "Concrete", "cat": "phase_structure", "title": "RC·철골 공사", "icon": "🏢", "category": "structure", "struct": "rc", "order": 7, "folder": "콘크리트공사", "subcats": [{"id": "str_rc", "icon": "🏢", "title": "RC(철근콘크리트)", "desc": "철근콘크리트 구조 공사 자료"}, {"id": "str_steel", "icon": "🔩", "title": "철골 공사", "desc": "철골 구조 공사 자료"}], "items": []},
+  {"id": "Brick", "cat": "phase_structure", "title": "조적·석재 공사", "icon": "🏛️", "category": "structure", "struct": "masonry", "order": 8, "folder": "조적공사시방", "items": []},
+  {"id": "exterior", "cat": "phase_envelope", "title": "외장 공사", "icon": "🏠", "category": "exterior", "struct": "common", "order": 9, "folder": "외장공사", "subcats": [{"id": "ext_finish", "icon": "🏠", "title": "외장 마감", "desc": "외장재·외벽 마감 공사 자료"}, {"id": "ext_roof", "icon": "🏡", "title": "지붕 공사", "desc": "기와·징크 등 지붕 공사 자료"}, {"id": "ext_metal", "icon": "🔧", "title": "금속·후레싱", "desc": "금속 공사·후레싱 시공 자료"}], "items": []},
+  {"id": "insulation", "cat": "phase_envelope", "title": "단열 공사", "icon": "🌡️", "category": "exterior", "struct": "common", "order": 10, "folder": "단열공사", "subcats": [{"id": "ins_body", "icon": "🌡️", "title": "단열 시공", "desc": "단열재 시공 기준·시공 사례"}, {"id": "ins_thermal", "icon": "📊", "title": "열관류율 기준", "desc": "지역·위치별 열관류율 기준표"}], "items": []},
+  {"id": "window", "cat": "phase_envelope", "title": "창호 공사", "icon": "🪟", "category": "interior", "struct": "common", "order": 11, "folder": "창호공사", "items": []},
+  {"id": "waterproof", "cat": "phase_envelope", "title": "방수·타일", "icon": "💧", "category": "interior", "struct": "common", "order": 12, "folder": "방수타일", "items": []},
+  {"id": "interior", "cat": "phase_interior", "title": "내장·마감 공사", "icon": "🛋️", "category": "interior", "struct": "common", "order": 13, "folder": "내장공사", "subcats": [{"id": "int_finish", "icon": "🛋️", "title": "내장 공사", "desc": "내장 마감·목공사 자료"}, {"id": "int_paint", "icon": "🎨", "title": "도장·도배·필름", "desc": "도장·도배·필름 마감 시방"}, {"id": "int_furn", "icon": "🪑", "title": "가구 공사", "desc": "주방·수납 가구 공사 자료"}], "items": []},
+  {"id": "hvac", "cat": "phase_interior", "title": "난방 설비·방통", "icon": "🔥", "category": "mep", "struct": "common", "order": 14, "folder": "난방설비", "items": []},
+  {"id": "electric", "cat": "phase_interior", "title": "전기·통신·소방", "icon": "⚡", "category": "mep", "struct": "common", "order": 15, "folder": "전기통신소방", "items": []},
+  {"id": "ending", "cat": "phase_closeout", "title": "준공·엔딩", "icon": "🏁", "category": "mgmt", "struct": "common", "order": 16, "folder": "엔딩", "subcats": [{"id": "cls_clean", "icon": "🧹", "title": "준공 청소", "desc": "준공 청소 자료"}, {"id": "cls_end", "icon": "🏁", "title": "엔딩·완료보고서", "desc": "엔딩·공사완료보고서 서식"}], "items": []},
 ];
 
 // ════════════════════════════════════════════════════════════════
@@ -2070,44 +2066,25 @@ window.__CASES_BY_ID__ = window.__CASES_BY_ID__ || {}; // { case id: 사례 }
 //   none   = 제외: 사례 섹션 자체를 렌더링하지 않음 (소장 교육자료·기준표·인증서 등 참고 전용)
 //   manage = 현장 관리 사례: 우수 관리 / 시정·주의   (안전·계절·보양·자재·품질·도면검토·준공검토 등)
 //   work   = 현장 시공 사례: 우수 시공 / 시정·주의   (토목·기초·골조·외장·단열·설비·내장·청소 등)
-//   processes.json 36개 공정을 빠짐없이 매핑. 이 맵에 없는 id는 기본 'work'.
+//   processes.json 16개 카드를 빠짐없이 매핑. 이 맵에 없는 id는 기본 'work'.
+//   (2026-12-24 전체 16개 카드 통합 — 통합 전 공정 id는 CASE_PROC_ALIAS 로 통합 카드에 흡수)
 var CASE_MODE = {
   education:    'none',   // 📚 소장 교육자료 — 소장 교육 전용, 현장 사례 대상 아님
-  site:         'manage', // 🏢 현장 관리
   safetycard:   'manage', // 🦺 안전 관리
-  safe:         'manage', // 🌡️ 온열질환 예방 가이드
-  rain:         'manage', // 🌧️ 우천시 관리
-  winter:       'manage', // ❄️ 동절기 관리
-  protection:   'manage', // 🛡️ 보양 관리
-  material:     'manage', // 📦 자재·폐기물 관리
-  penalty:      'none',   // ⚠️ 패널티 기준 — 기준표 문서 전용
-  quality:      'manage', // ✅ 품질시험계획
-  railroad:     'none',   // 🚆 철도인접지역 검토 — 법규 검토 전용
-  disabled:     'none',   // ♿ 장애인 설치기준 매뉴얼 — 기준 매뉴얼 전용
-  design:       'manage', // 📐 도면 검토 (착공 전) — 도면 검토·철도인접지역·장애인 기준 매뉴얼 통합 카드
-  civil:        'work',   // ⛏️ 토목 공사
-  foundation:   'work',   // 🧱 기초 공사
-  frame:        'work',   // 🪵 목조 공사 (경량목)
-  heavy_timber: 'work',   // 🏗️ 중목·공학목재 공사
-  Concrete:     'work',   // 🏢 RC(철근콘크리트) 공사
-  Steel:        'work',   // 🔩 철골 공사
+  site:         'manage', // 🏢 현장 관리
+  design:       'manage', // 📐 도면 검토 (착공 전) — 도면·철도인접·장애인·준공관련검토·자재 인증서 통합 카드
+  foundation:   'work',   // 🧱 토목·기초 공사
+  frame:        'work',   // 🪵 목구조 공사
+  Concrete:     'work',   // 🏢 RC·철골 공사
   Brick:        'work',   // 🏛️ 조적·석재 공사
-  roof:         'work',   // 🏡 지붕 공사
-  exterior:     'work',   // 🏠 외장 공사
-  metal:        'work',   // 🔧 금속 공사
+  exterior:     'work',   // 🏠 외장 공사 (외장 마감·지붕·금속·후레싱)
+  insulation:   'work',   // 🌡️ 단열 공사 (단열 시공·열관류율 기준)
   window:       'work',   // 🪟 창호 공사
-  insulation:   'work',   // 🌡️ 단열 공사
-  thermal:      'none',   // 📊 열관류율 — 지역·위치별 기준표 참고자료 전용
   waterproof:   'work',   // 💧 방수·타일
-  electric:     'work',   // ⚡ 전기·통신·소방
+  interior:     'work',   // 🛋️ 내장·마감 공사 (내장·도장·도배·필름·가구)
   hvac:         'work',   // 🔥 난방 설비·방통
-  interior:     'work',   // 🛋️ 내장 공사
-  painting:     'work',   // 🎨 도장·도배·필름
-  furniture:    'work',   // 🪑 가구 공사
-  cleanup:      'work',   // 🧹 준공 청소
-  Inspection:   'manage', // 📋 준공관련검토사항
-  certs:        'none',   // 📜 자재 인증서·성적서 — 인증서 문서 전용
-  ending:       'none'    // 🏁 엔딩 — 공사완료보고서 서식 전용
+  electric:     'work',   // ⚡ 전기·통신·소방
+  ending:       'work'    // 🏁 준공·엔딩 — 준공 청소(시공)·엔딩·완료보고서
 };
 var CASE_MODE_INFO = {
   manage: { key:'manage', title:'현장 관리 사례', good:'우수 관리', chipGood:'✅ 우수 관리 사례', chipCaution:'⚠️ 시정·주의 사례',
@@ -2203,9 +2180,10 @@ function render(query=''){
   });
 
   // index.json 데이터 병합
-  // 2026-12-24: phase_common 하위 카테고리 개편 — 통합 카드(safetycard·site·design)가 흡수한
-  //   기존 개별 키(safe·rain·winter·protection·material·penalty·quality·railroad·disabled)의
-  //   항목도 아래 별칭으로 함께 읽어 하위 카테고리에 배치한다 (기존 업로드분·외부 키 호환).
+  // 2026-12-24: 전체 16개 카드 통합 개편 — 통합 카드가 흡수한 구 키 항목도 아래 별칭으로 함께 읽어
+  //   하위 카테고리에 배치한다 (기존 업로드분·외부 키 호환).
+  //   1단계 공통: safe·rain·winter·protection·material·penalty·quality·railroad·disabled
+  //   2~5단계:    Inspection·certs·civil·heavy_timber·Steel·roof·metal·thermal·painting·furniture·cleanup
   const ghIndex=window.__GH_INDEX__||{};
   const LEGACY_INDEX={
     safe:{to:'safetycard',subcat:'safety_health'},
@@ -2216,7 +2194,18 @@ function render(query=''){
     penalty:{to:'site',subcat:'site_penalty'},
     quality:{to:'site',subcat:'site_quality'},
     railroad:{to:'design',subcat:'design_rail'},
-    disabled:{to:'design',subcat:'design_disabled'}
+    disabled:{to:'design',subcat:'design_disabled'},
+    Inspection:{to:'design',subcat:'design_inspection'},
+    certs:{to:'design',subcat:'design_certs'},
+    civil:{to:'foundation',subcat:'str_civil'},
+    heavy_timber:{to:'frame',subcat:'str_heavy'},
+    Steel:{to:'Concrete',subcat:'str_steel'},
+    roof:{to:'exterior',subcat:'ext_roof'},
+    metal:{to:'exterior',subcat:'ext_metal'},
+    thermal:{to:'insulation',subcat:'ins_thermal'},
+    painting:{to:'interior',subcat:'int_paint'},
+    furniture:{to:'interior',subcat:'int_furn'},
+    cleanup:{to:'ending',subcat:'cls_clean'}
   };
   const finalData=merged.map(d=>{
     const ghFiles=[];
@@ -7238,10 +7227,16 @@ function _caseFileUrl(f){
   var rel = String(f||'').replace(/^\.?\/+/, '');
   try{ return new URL(rel, location.href).href; }catch(e){ return rel; }
 }
-// 2026-12-24: phase_common 통합 카드 별칭 — 통합 전 processId로 등록된 사례도 통합 카드 섹션에 표시
+// 2026-12-24: 통합 카드 별칭 — 통합 전 processId로 등록된 사례도 통합 카드 섹션에 표시
 var CASE_PROC_ALIAS = {
+  // 1단계 공통
   safe:'safetycard', rain:'site', winter:'site', protection:'site', material:'site',
-  penalty:'site', quality:'site', railroad:'design', disabled:'design'
+  penalty:'site', quality:'site', railroad:'design', disabled:'design',
+  // 2~5단계 (27→16 카드 통합)
+  Inspection:'design', certs:'design',
+  civil:'foundation', heavy_timber:'frame', Steel:'Concrete',
+  roof:'exterior', metal:'exterior', thermal:'insulation',
+  painting:'interior', furniture:'interior', cleanup:'ending'
 };
 function _caseNormalize(item, idx){
   if(!item || typeof item !== 'object') return null;

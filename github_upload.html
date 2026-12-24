@@ -580,13 +580,15 @@ loadSettings();
 // 다른 함수/변수와 충돌 없음. 다른 탭 영향 없음.
 // ════════════════════════════════════════════════════
 
-// sicgong.html DATA 배열에서 추출 (phase_common 하위 카테고리 개편 반영)
+// sicgong.html DATA 배열에서 추출 (2026-12-24 전체 16개 카드 통합 반영)
+// [카테고리ID, 공정ID(index.json 키), 옵션명, 폴더명(files/ 하위), 아이콘, 하위 카테고리(subcat)]
 const MAT_PROCESSES = [
-  // ── 1단계 공통·착공전 (2026-12-24 하위 카테고리 개편) ──
-  // [카테고리ID, 공정ID(index.json 키), 옵션명, 폴더명(files/ 하위), 아이콘, 하위 카테고리(subcat)]
+  // ── 1단계 공통·착공전 ──
   ['design',     'design',         '도면 검토 (착공 전) · 도면 검토',                '도면검토',           '📐', 'design_draw'],
   ['design',     'design',         '도면 검토 (착공 전) · 철도인접지역 검토',        '철도인접지역검토',   '🚆', 'design_rail'],
   ['design',     'design',         '도면 검토 (착공 전) · 장애인 설치기준 매뉴얼',   '장애인설치기준매뉴얼', '♿', 'design_disabled'],
+  ['design',     'design',         '도면 검토 (착공 전) · 준공관련검토사항',         '준공관련',           '📋', 'design_inspection'],
+  ['design',     'design',         '도면 검토 (착공 전) · 자재 인증서·성적서',       '자재인증서',         '📜', 'design_certs'],
   ['safety',     'safetycard',     '안전 관리 · 현장 안전시설·장비',                '안전관리',           '🦺', 'safety_equip'],
   ['safety',     'safetycard',     '안전 관리 · 교육·점검·사고사례',                 '안전관리',           '🦺', 'safety_edu'],
   ['safety',     'safetycard',     '안전 관리 · 건강·계절 안전',                     '안전관리',           '🦺', 'safety_health'],
@@ -602,24 +604,28 @@ const MAT_PROCESSES = [
   ['mgmt',       'site',           '현장 관리 · 보양·자재 관리 (자재)',              '자재폐기물',         '📦', 'site_protect'],
   ['mgmt',       'site',           '현장 관리 · 품질 관리',                         '품질시험계획',       '✅', 'site_quality'],
   ['mgmt',       'site',           '현장 관리 · 패널티 기준',                       '패널티',             '⚠️', 'site_penalty'],
-  // ── 2~5단계 (기존 유지) ──
-  ['structure',  'civil',      '토목 공사',         '토목공사',         '⛏️'],
-  ['structure',  'foundation', '기초 공사',         '기초공사',         '🧱'],
-  ['structure',  'frame',      '골조 공사',         '골조공사',         '🏗️'],
-  ['interior',   'interior',   '내장 공사',         '내장공사',         '🪟'],
-  ['exterior',   'exterior',   '외장 공사',         '외장공사',         '🏠'],
-  ['exterior',   'insulation', '단열 공사',         '단열공사',         '🌡️'],
-  ['exterior',   'metal',      '금속 공사',         '금속공사',         '🔧'],
-  ['exterior',   'roof',       '지붕 공사',         '지붕공사',         '🏡'],
-  ['interior',   'window',     '창호 공사',         '창호공사',         '🪟'],
-  ['mep',        'hvac',       '난방 설비',         '난방설비',         '🔥'],
-  ['mep',        'electric',   '전기·통신·소방',     '전기통신소방',     '⚡'],
-  ['interior',   'waterproof', '방수·타일',         '방수타일',         '💧'],
-  ['interior',   'painting',   '도장·도배·필름',     '도장도배필름',     '🎨'],
-  ['interior',   'furniture',  '가구 공사',         '가구공사',         '🪑'],
-  ['mgmt',       'cleanup',    '준공 청소',         '준공청소',         '🧹'],
-  ['safety',     'thermal',    '열관류율',         '열관류율',         '📊'],
-  ['mgmt',       'ending',     '엔딩',             '엔딩',             '🏁'],
+  // ── 2~5단계 (27→16 카드 통합) ──
+  ['structure',  'foundation',     '토목·기초 공사 · 토목 공사',                     '토목공사',           '⛏️', 'str_civil'],
+  ['structure',  'foundation',     '토목·기초 공사 · 기초 공사',                     '기초공사',           '🧱', 'str_foundation'],
+  ['structure',  'frame',          '목구조 공사 · 경량목',                           '목골공사',           '🪵', 'str_light'],
+  ['structure',  'frame',          '목구조 공사 · 중목·공학목재',                    '골조공사',           '🏗️', 'str_heavy'],
+  ['structure',  'Concrete',       'RC·철골 공사 · RC(철근콘크리트)',               '콘크리트공사',       '🏢', 'str_rc'],
+  ['structure',  'Concrete',       'RC·철골 공사 · 철골 공사',                       '철골공사',           '🔩', 'str_steel'],
+  ['structure',  'Brick',          '조적·석재 공사',                                 '조적공사시방',       '🏛️'],
+  ['exterior',   'exterior',       '외장 공사 · 외장 마감',                         '외장공사',           '🏠', 'ext_finish'],
+  ['exterior',   'exterior',       '외장 공사 · 지붕 공사',                         '지붕공사',           '🏡', 'ext_roof'],
+  ['exterior',   'exterior',       '외장 공사 · 금속·후레싱',                       '금속공사',           '🔧', 'ext_metal'],
+  ['exterior',   'insulation',     '단열 공사 · 단열 시공',                         '단열공사',           '🌡️', 'ins_body'],
+  ['exterior',   'insulation',     '단열 공사 · 열관류율 기준',                     '열관류율',           '📊', 'ins_thermal'],
+  ['interior',   'window',         '창호 공사',                                     '창호공사',           '🪟'],
+  ['interior',   'waterproof',     '방수·타일',                                     '방수타일',           '💧'],
+  ['interior',   'interior',       '내장·마감 공사 · 내장 공사',                    '내장공사',           '🛋️', 'int_finish'],
+  ['interior',   'interior',       '내장·마감 공사 · 도장·도배·필름',               '도장도배필름',       '🎨', 'int_paint'],
+  ['interior',   'interior',       '내장·마감 공사 · 가구 공사',                    '가구공사',           '🪑', 'int_furn'],
+  ['mep',        'hvac',           '난방 설비·방통',                               '난방설비',           '🔥'],
+  ['mep',        'electric',       '전기·통신·소방',                                '전기통신소방',       '⚡'],
+  ['mgmt',       'ending',         '준공·엔딩 · 준공 청소',                         '준공청소',           '🧹', 'cls_clean'],
+  ['mgmt',       'ending',         '준공·엔딩 · 엔딩·완료보고서',                   '엔딩',               '🏁', 'cls_end'],
 ];
 
 const MAT_CAT_LABELS = {
@@ -628,7 +634,7 @@ const MAT_CAT_LABELS = {
 };
 
 // ── 상태 ──
-let mat_current = null;       // {id, title, folder, subcat} 현재 선택된 공정 (subcat = phase_common 하위 카테고리)
+let mat_current = null;       // {id, title, folder, subcat} 현재 선택된 공정 (subcat = 카드 하위 카테고리(세부 구분))
 let mat_files   = [];         // 처리된 파일 목록
 let mat_pdfBusy = false;      // PDF 자동 압축 진행 중 여부
 let mat_pdfGen  = 0;          // 선택 변경 시 이전 압축 작업 무효화 토큰

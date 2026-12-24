@@ -140,76 +140,95 @@
           "icon": "♿",
           "title": "장애인 설치기준 매뉴얼",
           "desc": "서울시 장애인 설치시설 매뉴얼·편의시설 설치 매뉴얼"
+        },
+        {
+          "id": "design_inspection",
+          "icon": "📋",
+          "title": "준공관련검토사항",
+          "desc": "범죄예방설계·녹색인증자재리스트 등 준공 검토 서류"
+        },
+        {
+          "id": "design_certs",
+          "icon": "📜",
+          "title": "자재 인증서·성적서",
+          "desc": "니치하 세라믹사이딩 불연재료 시험성적서 등 자재 인증·성적서"
         }
       ]
     },
     {
-      "id": "civil",
-      "title": "토목 공사",
-      "icon": "⛏️",
-      "category": "structure",
-      "cat": "phase_structure",
-      "struct": "common",
-      "folder": "토목공사",
-      "order": 5,
-      "items": []
-    },
-    {
       "id": "foundation",
-      "title": "기초 공사",
+      "title": "토목·기초 공사",
       "icon": "🧱",
       "category": "structure",
       "cat": "phase_structure",
       "struct": "common",
       "folder": "기초공사",
-      "order": 6,
-      "items": []
+      "order": 5,
+      "items": [],
+      "subcats": [
+        {
+          "id": "str_civil",
+          "icon": "⛏️",
+          "title": "토목 공사",
+          "desc": "토목 공사 자료 (등록 자료 준비중)"
+        },
+        {
+          "id": "str_foundation",
+          "icon": "🧱",
+          "title": "기초 공사",
+          "desc": "착공 전 경계측량·기초 공사 자료"
+        }
+      ]
     },
     {
       "id": "frame",
-      "title": "목조 공사 (경량목)",
+      "title": "목구조 공사",
       "icon": "🪵",
       "category": "structure",
       "cat": "phase_structure",
       "struct": "timber",
-      "substruct": "light",
       "folder": "목골공사",
-      "order": 7,
-      "items": []
-    },
-    {
-      "id": "heavy_timber",
-      "title": "중목·공학목재 공사",
-      "icon": "🏗️",
-      "category": "structure",
-      "cat": "phase_structure",
-      "struct": "timber",
-      "substruct": "heavy",
-      "folder": "골조공사",
-      "order": 8,
-      "items": []
+      "order": 6,
+      "items": [],
+      "subcats": [
+        {
+          "id": "str_light",
+          "icon": "🪵",
+          "title": "경량목",
+          "desc": "경량목구조 공사 자료"
+        },
+        {
+          "id": "str_heavy",
+          "icon": "🏗️",
+          "title": "중목·공학목재",
+          "desc": "중목·공학목재(세르파 등) 공사 자료"
+        }
+      ]
     },
     {
       "id": "Concrete",
-      "title": "RC(철근콘크리트) 공사",
+      "title": "RC·철골 공사",
       "icon": "🏢",
       "category": "structure",
       "cat": "phase_structure",
       "struct": "rc",
       "folder": "콘크리트공사",
-      "order": 9,
-      "items": []
-    },
-    {
-      "id": "Steel",
-      "title": "철골 공사",
-      "icon": "🔩",
-      "category": "structure",
-      "cat": "phase_structure",
-      "struct": "steel",
-      "folder": "철골공사",
-      "order": 10,
-      "items": []
+      "order": 7,
+      "items": [],
+      "subcats": [
+        {
+          "id": "str_rc",
+          "icon": "🏢",
+          "title": "RC(철근콘크리트)",
+          "desc": "철근콘크리트 구조 공사 자료"
+        },
+        {
+          "id": "str_steel",
+          "icon": "🔩",
+          "title": "철골 공사",
+          "desc": "철골 구조 공사 자료"
+        }
+      ]
     },
     {
       "id": "Brick",
@@ -219,18 +238,7 @@
       "cat": "phase_structure",
       "struct": "masonry",
       "folder": "조적공사시방",
-      "order": 11,
-      "items": []
-    },
-    {
-      "id": "roof",
-      "title": "지붕 공사",
-      "icon": "🏡",
-      "category": "exterior",
-      "cat": "phase_envelope",
-      "struct": "common",
-      "folder": "지붕공사",
-      "order": 12,
+      "order": 8,
       "items": []
     },
     {
@@ -241,30 +249,28 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "외장공사",
-      "order": 13,
-      "items": []
-    },
-    {
-      "id": "metal",
-      "title": "금속 공사",
-      "icon": "🔧",
-      "category": "exterior",
-      "cat": "phase_envelope",
-      "struct": "common",
-      "folder": "금속공사",
-      "order": 14,
-      "items": []
-    },
-    {
-      "id": "window",
-      "title": "창호 공사",
-      "icon": "🪟",
-      "category": "interior",
-      "cat": "phase_envelope",
-      "struct": "common",
-      "folder": "창호공사",
-      "order": 15,
-      "items": []
+      "order": 9,
+      "items": [],
+      "subcats": [
+        {
+          "id": "ext_finish",
+          "icon": "🏠",
+          "title": "외장 마감",
+          "desc": "외장재·외벽 마감 공사 자료"
+        },
+        {
+          "id": "ext_roof",
+          "icon": "🏡",
+          "title": "지붕 공사",
+          "desc": "기와·징크 등 지붕 공사 자료"
+        },
+        {
+          "id": "ext_metal",
+          "icon": "🔧",
+          "title": "금속·후레싱",
+          "desc": "금속 공사·후레싱 시공 자료"
+        }
+      ]
     },
     {
       "id": "insulation",
@@ -274,18 +280,32 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "단열공사",
-      "order": 16,
-      "items": []
+      "order": 10,
+      "items": [],
+      "subcats": [
+        {
+          "id": "ins_body",
+          "icon": "🌡️",
+          "title": "단열 시공",
+          "desc": "단열재 시공 기준·시공 사례"
+        },
+        {
+          "id": "ins_thermal",
+          "icon": "📊",
+          "title": "열관류율 기준",
+          "desc": "지역·위치별 열관류율 기준표"
+        }
+      ]
     },
     {
-      "id": "thermal",
-      "title": "열관류율",
-      "icon": "📊",
-      "category": "safety",
+      "id": "window",
+      "title": "창호 공사",
+      "icon": "🪟",
+      "category": "interior",
       "cat": "phase_envelope",
       "struct": "common",
-      "folder": "열관류율",
-      "order": 17,
+      "folder": "창호공사",
+      "order": 11,
       "items": []
     },
     {
@@ -296,7 +316,49 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "방수타일",
-      "order": 18,
+      "order": 12,
+      "items": []
+    },
+    {
+      "id": "interior",
+      "title": "내장·마감 공사",
+      "icon": "🛋️",
+      "category": "interior",
+      "cat": "phase_interior",
+      "struct": "common",
+      "folder": "내장공사",
+      "order": 13,
+      "items": [],
+      "subcats": [
+        {
+          "id": "int_finish",
+          "icon": "🛋️",
+          "title": "내장 공사",
+          "desc": "내장 마감·목공사 자료"
+        },
+        {
+          "id": "int_paint",
+          "icon": "🎨",
+          "title": "도장·도배·필름",
+          "desc": "도장·도배·필름 마감 시방"
+        },
+        {
+          "id": "int_furn",
+          "icon": "🪑",
+          "title": "가구 공사",
+          "desc": "주방·수납 가구 공사 자료"
+        }
+      ]
+    },
+    {
+      "id": "hvac",
+      "title": "난방 설비·방통",
+      "icon": "🔥",
+      "category": "mep",
+      "cat": "phase_interior",
+      "struct": "common",
+      "folder": "난방설비",
+      "order": 14,
       "items": []
     },
     {
@@ -307,96 +369,33 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "전기통신소방",
-      "order": 19,
-      "items": []
-    },
-    {
-      "id": "hvac",
-      "title": "난방 설비·방통",
-      "icon": "🔥",
-      "category": "mep",
-      "cat": "phase_interior",
-      "struct": "common",
-      "folder": "난방설비",
-      "order": 20,
-      "items": []
-    },
-    {
-      "id": "interior",
-      "title": "내장 공사",
-      "icon": "🛋️",
-      "category": "interior",
-      "cat": "phase_interior",
-      "struct": "common",
-      "folder": "내장공사",
-      "order": 21,
-      "items": []
-    },
-    {
-      "id": "painting",
-      "title": "도장·도배·필름",
-      "icon": "🎨",
-      "category": "interior",
-      "cat": "phase_interior",
-      "struct": "common",
-      "folder": "도장도배필름",
-      "order": 22,
-      "items": []
-    },
-    {
-      "id": "furniture",
-      "title": "가구 공사",
-      "icon": "🪑",
-      "category": "interior",
-      "cat": "phase_interior",
-      "struct": "common",
-      "folder": "가구공사",
-      "order": 23,
-      "items": []
-    },
-    {
-      "id": "cleanup",
-      "title": "준공 청소",
-      "icon": "🧹",
-      "category": "mgmt",
-      "cat": "phase_closeout",
-      "struct": "common",
-      "folder": "준공청소",
-      "order": 24,
-      "items": []
-    },
-    {
-      "id": "Inspection",
-      "title": "준공관련검토사항",
-      "icon": "📋",
-      "category": "design",
-      "cat": "phase_closeout",
-      "struct": "common",
-      "folder": "준공관련",
-      "order": 25,
-      "items": []
-    },
-    {
-      "id": "certs",
-      "title": "자재 인증서·성적서",
-      "icon": "📜",
-      "category": "mgmt",
-      "cat": "phase_closeout",
-      "struct": "common",
-      "folder": "자재인증서",
-      "order": 26,
+      "order": 15,
       "items": []
     },
     {
       "id": "ending",
-      "title": "엔딩",
+      "title": "준공·엔딩",
       "icon": "🏁",
       "category": "mgmt",
       "cat": "phase_closeout",
       "struct": "common",
       "folder": "엔딩",
-      "order": 27,
-      "items": []
+      "order": 16,
+      "items": [],
+      "subcats": [
+        {
+          "id": "cls_clean",
+          "icon": "🧹",
+          "title": "준공 청소",
+          "desc": "준공 청소 자료"
+        },
+        {
+          "id": "cls_end",
+          "icon": "🏁",
+          "title": "엔딩·완료보고서",
+          "desc": "엔딩·공사완료보고서 서식"
+        }
+      ]
     }
   ]
 }

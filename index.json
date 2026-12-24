@@ -169,6 +169,166 @@
       "subcat": "edu_field"
     }
   ],
+  "safetycard": [
+    {
+      "name": "테이블쏘 안전 가이드",
+      "detail": "",
+      "file": "안전관리/1781846076298.jpg",
+      "addedAt": "2026-06-19",
+      "subcat": "safety_equip"
+    },
+    {
+      "name": "윈치설치기준 (1)",
+      "detail": "",
+      "file": "안전관리/1772172367346.jpg",
+      "subcat": "safety_equip"
+    },
+    {
+      "name": "윈치설치기준 (2)",
+      "detail": "",
+      "file": "안전관리/1772172367275.jpg",
+      "subcat": "safety_equip"
+    },
+    {
+      "name": "윈치설치기준 (3)",
+      "detail": "",
+      "file": "안전관리/1772172367154.jpg",
+      "subcat": "safety_equip"
+    },
+    {
+      "name": "안전시설 설치방법 기준 (방호선반·비계·난간·개구부·사다리·임시전기)",
+      "detail": "주출입구 상부 방호선반·외부비계 낙하물방지망·계단단부/E/V입구 안전난간·외부비계 작업발판·벽이음·이동식비계·개구부 덮개·사다리/말비계 작업 안전조치·임시전기 안전조치",
+      "file": "안전관리/안전시설_설치방법_기준.pdf",
+      "addedAt": "2026-12-24",
+      "subcat": "safety_equip"
+    },
+    {
+      "name": "안전사고사례 (1)",
+      "detail": "2025",
+      "file": "안전관리/안전사고사례_2.pdf",
+      "addedAt": "2026-05-18",
+      "subcat": "safety_edu"
+    },
+    {
+      "name": "안전사고사례 (2)",
+      "detail": "",
+      "file": "안전관리/안전사고사례.pdf",
+      "addedAt": "2026-12-21",
+      "subcat": "safety_edu"
+    },
+    {
+      "name": "신입·고령자 안전관리 가이드",
+      "detail": "",
+      "file": "안전관리/안전관리 지침 전사전파 교육자료.pdf",
+      "addedAt": "2026-05-29",
+      "subcat": "safety_edu"
+    },
+    {
+      "name": "안전의식 개선교육",
+      "detail": "26년 6월",
+      "file": "안전관리/안전사고_중대재해_ZERO_현장관리자_의식개선교육.pdf",
+      "addedAt": "2026-06-19",
+      "subcat": "safety_edu"
+    },
+    {
+      "name": "건축현장 안전관리 사항 (교육·점검·회의·MSDS·작업계획서)",
+      "detail": "천지종합안전㈜ 상무 이명현 · NO 1~13 표: 정기·특별·관리감독자·기초안전보건 교육, 협의체 회의, 합동안전보건점검, 작업장 순회점검, MSDS, 안전관리비 정산, 각종 작업계획서, 근로자 건강진단, 안전보건관리책임자 직무교육, 산업안전보건위원회·노사협의체 회의",
+      "file": "안전관리/건축현장_안전관리_사항.pdf",
+      "addedAt": "2026-12-24",
+      "subcat": "safety_edu"
+    },
+    {
+      "name": "배치전건강검진",
+      "detail": "화성종합병원 검진절차",
+      "file": "현장관리/Screenshot_20260923_103443_KakaoTalk.jpg",
+      "addedAt": "2026-09-23",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "배치전검진 대상 (1)",
+      "detail": "병원리스트",
+      "file": "현장관리/Screenshot_20260917_175112_KakaoTalk.jpg",
+      "addedAt": "2026-09-17",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "배치전검진 대상 (2)",
+      "detail": ",병원",
+      "file": "현장관리/Screenshot_20260917_175144_Document Viewer - Office Suite Document Reader.jpg",
+      "addedAt": "2026-09-17",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "배치전검진 대상 (3)",
+      "detail": "병원",
+      "file": "현장관리/Screenshot_20260917_175151_Document Viewer - Office Suite Document Reader.jpg",
+      "addedAt": "2026-09-17",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "배치전검진 대상 (4)",
+      "detail": "병원",
+      "file": "현장관리/Screenshot_20260917_175156_Document Viewer - Office Suite Document Reader.jpg",
+      "addedAt": "2026-09-17",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "배치전검진 대상 (5)",
+      "detail": "병원",
+      "file": "현장관리/Screenshot_20260917_175209_Document Viewer - Office Suite Document Reader.jpg",
+      "addedAt": "2026-09-17",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "배치전검진 대상 (6)",
+      "detail": "병원",
+      "file": "현장관리/Screenshot_20260917_175226_Document Viewer - Office Suite Document Reader.jpg",
+      "addedAt": "2026-09-17",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "배치전검진 대상 (7)",
+      "detail": "병원",
+      "file": "현장관리/Screenshot_20260917_175235_Document Viewer - Office Suite Document Reader.jpg",
+      "addedAt": "2026-09-17",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "배치전검진 대상 (8)",
+      "detail": "병원",
+      "file": "현장관리/Screenshot_20260917_175249_Document Viewer - Office Suite Document Reader.jpg",
+      "addedAt": "2026-09-17",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "배치전검진 대상 (9)",
+      "detail": "병원",
+      "file": "현장관리/Screenshot_20260917_175255_Document Viewer - Office Suite Document Reader.jpg",
+      "addedAt": "2026-09-17",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "온열질환 예방가이드",
+      "detail": "",
+      "file": "온열질환 예방관리 자료/온열질환 예방가이드.pdf",
+      "addedAt": "2026-05-28",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "온열질환 예방 사전점검표",
+      "detail": "",
+      "file": "온열질환 예방관리 자료/온열질환 예방 사전점검표.pdf",
+      "addedAt": "2026-05-28",
+      "subcat": "safety_health"
+    },
+    {
+      "name": "26년 폭염대비 온열질환 예방을 위한 지침",
+      "detail": "",
+      "file": "온열질환 예방관리 자료/'26년 폭염 대비 온열질환 예방을 위한 사업장 대응지침.pdf",
+      "addedAt": "2026-05-28",
+      "subcat": "safety_health"
+    }
+  ],
   "site": [
     {
       "name": "협력업체 리스트",
@@ -336,166 +496,6 @@
       "subcat": "site_penalty"
     }
   ],
-  "safetycard": [
-    {
-      "name": "테이블쏘 안전 가이드",
-      "detail": "",
-      "file": "안전관리/1781846076298.jpg",
-      "addedAt": "2026-06-19",
-      "subcat": "safety_equip"
-    },
-    {
-      "name": "윈치설치기준 (1)",
-      "detail": "",
-      "file": "안전관리/1772172367346.jpg",
-      "subcat": "safety_equip"
-    },
-    {
-      "name": "윈치설치기준 (2)",
-      "detail": "",
-      "file": "안전관리/1772172367275.jpg",
-      "subcat": "safety_equip"
-    },
-    {
-      "name": "윈치설치기준 (3)",
-      "detail": "",
-      "file": "안전관리/1772172367154.jpg",
-      "subcat": "safety_equip"
-    },
-    {
-      "name": "안전시설 설치방법 기준 (방호선반·비계·난간·개구부·사다리·임시전기)",
-      "detail": "주출입구 상부 방호선반·외부비계 낙하물방지망·계단단부/E/V입구 안전난간·외부비계 작업발판·벽이음·이동식비계·개구부 덮개·사다리/말비계 작업 안전조치·임시전기 안전조치",
-      "file": "안전관리/안전시설_설치방법_기준.pdf",
-      "addedAt": "2026-12-24",
-      "subcat": "safety_equip"
-    },
-    {
-      "name": "안전사고사례 (1)",
-      "detail": "2025",
-      "file": "안전관리/안전사고사례_2.pdf",
-      "addedAt": "2026-05-18",
-      "subcat": "safety_edu"
-    },
-    {
-      "name": "안전사고사례 (2)",
-      "detail": "",
-      "file": "안전관리/안전사고사례.pdf",
-      "addedAt": "2026-12-21",
-      "subcat": "safety_edu"
-    },
-    {
-      "name": "신입·고령자 안전관리 가이드",
-      "detail": "",
-      "file": "안전관리/안전관리 지침 전사전파 교육자료.pdf",
-      "addedAt": "2026-05-29",
-      "subcat": "safety_edu"
-    },
-    {
-      "name": "안전의식 개선교육",
-      "detail": "26년 6월",
-      "file": "안전관리/안전사고_중대재해_ZERO_현장관리자_의식개선교육.pdf",
-      "addedAt": "2026-06-19",
-      "subcat": "safety_edu"
-    },
-    {
-      "name": "건축현장 안전관리 사항 (교육·점검·회의·MSDS·작업계획서)",
-      "detail": "천지종합안전㈜ 상무 이명현 · NO 1~13 표: 정기·특별·관리감독자·기초안전보건 교육, 협의체 회의, 합동안전보건점검, 작업장 순회점검, MSDS, 안전관리비 정산, 각종 작업계획서, 근로자 건강진단, 안전보건관리책임자 직무교육, 산업안전보건위원회·노사협의체 회의",
-      "file": "안전관리/건축현장_안전관리_사항.pdf",
-      "addedAt": "2026-12-24",
-      "subcat": "safety_edu"
-    },
-    {
-      "name": "배치전건강검진",
-      "detail": "화성종합병원 검진절차",
-      "file": "현장관리/Screenshot_20260923_103443_KakaoTalk.jpg",
-      "addedAt": "2026-09-23",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "배치전검진 대상 (1)",
-      "detail": "병원리스트",
-      "file": "현장관리/Screenshot_20260917_175112_KakaoTalk.jpg",
-      "addedAt": "2026-09-17",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "배치전검진 대상 (2)",
-      "detail": ",병원",
-      "file": "현장관리/Screenshot_20260917_175144_Document Viewer - Office Suite Document Reader.jpg",
-      "addedAt": "2026-09-17",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "배치전검진 대상 (3)",
-      "detail": "병원",
-      "file": "현장관리/Screenshot_20260917_175151_Document Viewer - Office Suite Document Reader.jpg",
-      "addedAt": "2026-09-17",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "배치전검진 대상 (4)",
-      "detail": "병원",
-      "file": "현장관리/Screenshot_20260917_175156_Document Viewer - Office Suite Document Reader.jpg",
-      "addedAt": "2026-09-17",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "배치전검진 대상 (5)",
-      "detail": "병원",
-      "file": "현장관리/Screenshot_20260917_175209_Document Viewer - Office Suite Document Reader.jpg",
-      "addedAt": "2026-09-17",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "배치전검진 대상 (6)",
-      "detail": "병원",
-      "file": "현장관리/Screenshot_20260917_175226_Document Viewer - Office Suite Document Reader.jpg",
-      "addedAt": "2026-09-17",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "배치전검진 대상 (7)",
-      "detail": "병원",
-      "file": "현장관리/Screenshot_20260917_175235_Document Viewer - Office Suite Document Reader.jpg",
-      "addedAt": "2026-09-17",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "배치전검진 대상 (8)",
-      "detail": "병원",
-      "file": "현장관리/Screenshot_20260917_175249_Document Viewer - Office Suite Document Reader.jpg",
-      "addedAt": "2026-09-17",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "배치전검진 대상 (9)",
-      "detail": "병원",
-      "file": "현장관리/Screenshot_20260917_175255_Document Viewer - Office Suite Document Reader.jpg",
-      "addedAt": "2026-09-17",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "온열질환 예방가이드",
-      "detail": "",
-      "file": "온열질환 예방관리 자료/온열질환 예방가이드.pdf",
-      "addedAt": "2026-05-28",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "온열질환 예방 사전점검표",
-      "detail": "",
-      "file": "온열질환 예방관리 자료/온열질환 예방 사전점검표.pdf",
-      "addedAt": "2026-05-28",
-      "subcat": "safety_health"
-    },
-    {
-      "name": "26년 폭염대비 온열질환 예방을 위한 지침",
-      "detail": "",
-      "file": "온열질환 예방관리 자료/'26년 폭염 대비 온열질환 예방을 위한 사업장 대응지침.pdf",
-      "addedAt": "2026-05-28",
-      "subcat": "safety_health"
-    }
-  ],
   "design": [
     {
       "name": "현장도면",
@@ -530,13 +530,42 @@
       "file": "장애인설치기준매뉴얼/장애인.노인.임산부 등과 동행하는 모두를 위한 편의시설 설치 매뉴얼.pdf",
       "addedAt": "2026-09-16",
       "subcat": "design_disabled"
+    },
+    {
+      "name": "범죄예방설계 (1)",
+      "detail": "서울일부지역",
+      "file": "준공관련/1792116412389.jpg",
+      "addedAt": "2026-10-16",
+      "subcat": "design_inspection"
+    },
+    {
+      "name": "범죄예방설계 (2)",
+      "detail": "서울일부지역",
+      "file": "준공관련/1792116420430.jpg",
+      "addedAt": "2026-10-16",
+      "subcat": "design_inspection"
+    },
+    {
+      "name": "녹색인증자재리스트",
+      "detail": "준공필요서류",
+      "file": "엔딩/녹색인증 자재 체크리스트.pdf",
+      "addedAt": "2026-05-20",
+      "subcat": "design_inspection"
+    },
+    {
+      "name": "니치하 세라믹사이딩 16mm 불연재료 시험성적서 (AMI-K-2024-00211, 1~3쪽)",
+      "detail": "건축자재시험연구원(AMI·KOLAS) · 발급 2024-05-02(유효 2027-05-01까지) · 국토교통부 고시 제2023-24호 불연성·가스유해성 시험 적합 · 총 9쪽 중 1~3쪽 수록(4~9쪽 미첨부) · 진위확인 G4B 57JExjG3onE=",
+      "file": "자재인증서/니치하_세라믹사이딩_16mm_불연재료_시험성적서_AMI-K-2024-00211.pdf",
+      "addedAt": "2026-12-22",
+      "subcat": "design_certs"
     }
   ],
   "foundation": [
     {
       "name": "착공전준비(경계측량)",
       "detail": "측량 생략시 확약서양식",
-      "file": "기초공사/확약서.jpg"
+      "file": "기초공사/확약서.jpg",
+      "subcat": "str_foundation"
     }
   ],
   "frame": [
@@ -545,152 +574,175 @@
       "detail": "JAS 등급 분쟁 시 참고",
       "file": "목골공사/1761893310095.jpg",
       "addedAt": "2026-05-15",
-      "substruct": "light"
+      "substruct": "light",
+      "subcat": "str_light"
     },
     {
       "name": "자재등급표2",
       "detail": "목재 등급 선별 기준 자료",
       "file": "목골공사/wood_grade_book.pdf",
       "addedAt": "2026-07-02",
-      "substruct": "light"
+      "substruct": "light",
+      "subcat": "str_light"
     },
     {
       "name": "5스타 시공기준",
       "detail": "목조건축 5-Star 단체표준안",
       "file": "현장관리/03.목조건축5-Star단체표준안(한국목조건축협회).pdf",
-      "struct": "timber"
+      "struct": "timber",
+      "subcat": "str_light",
+      "substruct": "light"
     },
     {
       "name": "목재등급표",
       "detail": "목재 품질 클레임시 사용",
       "file": "자재폐기물/자재등급표.jpg",
       "addedAt": "2026-05-18",
-      "struct": "timber"
-    }
-  ],
-  "heavy_timber": [
+      "struct": "timber",
+      "subcat": "str_light",
+      "substruct": "light"
+    },
     {
       "name": "세르파커넥터 시공참고사항",
       "detail": "공학목재 접합 철물",
       "file": "골조공사/세르파커넥터 시공참고사항.pdf",
-      "substruct": "heavy"
+      "substruct": "heavy",
+      "subcat": "str_heavy"
     },
     {
       "name": "세르파 시공사례 (1)",
       "detail": "",
       "file": "골조공사/1777857762168.jpg",
-      "substruct": "heavy"
+      "substruct": "heavy",
+      "subcat": "str_heavy"
     },
     {
       "name": "세르파 시공사례 (2)",
       "detail": "",
       "file": "골조공사/1777857762403.jpg",
-      "substruct": "heavy"
+      "substruct": "heavy",
+      "subcat": "str_heavy"
     },
     {
       "name": "세르파 시공사례 (3)",
       "detail": "",
       "file": "골조공사/1777857761856.jpg",
-      "substruct": "heavy"
+      "substruct": "heavy",
+      "subcat": "str_heavy"
     },
     {
       "name": "세르파 시공사례 (4)",
       "detail": "",
       "file": "골조공사/1777857761663.jpg",
-      "substruct": "heavy"
+      "substruct": "heavy",
+      "subcat": "str_heavy"
     },
     {
       "name": "세르파 시공사례 (5)",
       "detail": "",
       "file": "골조공사/1777857761443.jpg",
-      "substruct": "heavy"
+      "substruct": "heavy",
+      "subcat": "str_heavy"
     },
     {
       "name": "세르파 시공사례 (6)",
       "detail": "",
       "file": "골조공사/1777857761290.jpg",
-      "substruct": "heavy"
+      "substruct": "heavy",
+      "subcat": "str_heavy"
     },
     {
       "name": "세르파 파이어스탑",
       "detail": "내화 충전 시스템",
       "file": "골조공사/세르파 FIRE STOP (1).pdf",
-      "substruct": "heavy"
+      "substruct": "heavy",
+      "subcat": "str_heavy"
     },
     {
       "name": "공학목재시공기준",
       "detail": "PSL 133×356 시공",
       "file": "골조공사/1778543384683.jpg",
-      "substruct": "heavy"
+      "substruct": "heavy",
+      "subcat": "str_heavy"
     }
   ],
   "Concrete": [
     {
       "name": "기초, RC폼 해체 기준",
       "detail": "콘크리트 거푸집·동바리 탈형 기준",
-      "file": "골조공사/1776677410800.jpg"
+      "file": "골조공사/1776677410800.jpg",
+      "subcat": "str_rc"
     },
     {
       "name": "거푸집·동바리 기준 (1)",
       "detail": "거푸집·동바리 설치 기준",
       "file": "콘크리트공사/Screenshot_20251229_132748_NAVER.jpg",
-      "addedAt": "2026-12-21"
+      "addedAt": "2026-12-21",
+      "subcat": "str_rc"
     },
     {
       "name": "거푸집·동바리 기준 (2)",
       "detail": "거푸집·동바리 설치 기준",
       "file": "콘크리트공사/Screenshot_20251229_132748_NAVER_2.jpg",
-      "addedAt": "2026-06-11"
+      "addedAt": "2026-06-11",
+      "subcat": "str_rc"
     },
     {
       "name": "거푸집·동바리 기준 (3)",
       "detail": "거푸집·동바리 설치 기준",
       "file": "콘크리트공사/Screenshot_20251229_132939_NAVER.jpg",
-      "addedAt": "2026-12-21"
+      "addedAt": "2026-12-21",
+      "subcat": "str_rc"
     },
     {
       "name": "거푸집·동바리 기준 (4)",
       "detail": "거푸집·동바리 설치 기준",
       "file": "콘크리트공사/Screenshot_20251229_132939_NAVER_2.jpg",
-      "addedAt": "2026-06-11"
+      "addedAt": "2026-06-11",
+      "subcat": "str_rc"
     },
     {
       "name": "거푸집·동바리 기준 (5)",
       "detail": "거푸집·동바리 설치 기준",
       "file": "콘크리트공사/Screenshot_20251229_133033_NAVER.jpg",
-      "addedAt": "2026-12-21"
+      "addedAt": "2026-12-21",
+      "subcat": "str_rc"
     },
     {
       "name": "거푸집·동바리 기준 (6)",
       "detail": "거푸집·동바리 설치 기준",
       "file": "콘크리트공사/Screenshot_20251229_133033_NAVER_2.jpg",
-      "addedAt": "2026-06-11"
+      "addedAt": "2026-06-11",
+      "subcat": "str_rc"
     },
     {
       "name": "거푸집·동바리 기준 (7)",
       "detail": "거푸집·동바리 설치 기준",
       "file": "콘크리트공사/Screenshot_20251229_133051_NAVER.jpg",
-      "addedAt": "2026-12-21"
+      "addedAt": "2026-12-21",
+      "subcat": "str_rc"
     },
     {
       "name": "거푸집·동바리 기준 (8)",
       "detail": "거푸집·동바리 설치 기준",
       "file": "콘크리트공사/Screenshot_20251229_133051_NAVER_2.jpg",
-      "addedAt": "2026-06-11"
+      "addedAt": "2026-06-11",
+      "subcat": "str_rc"
     },
     {
       "name": "거푸집·동바리 기준 (참고)",
       "detail": "현장 적용 예시",
       "file": "콘크리트공사/Screenshot_20251229_070738_Polaris Office.jpg",
-      "addedAt": "2026-12-21"
-    }
-  ],
-  "Steel": [
+      "addedAt": "2026-12-21",
+      "subcat": "str_rc"
+    },
     {
       "name": "철골 밀시트",
       "detail": "서울휘경동 예시서류",
       "file": "철골공사/서울 휘경동 근생 H형강 MILLSHEET.pdf",
-      "addedAt": "2026-05-15"
+      "addedAt": "2026-05-15",
+      "subcat": "str_steel",
+      "struct": "steel"
     }
   ],
   "Brick": [
@@ -711,6 +763,188 @@
       "detail": "앵글보강상세",
       "file": "외장공사/조적(앵글)시공상세도.pdf",
       "addedAt": "2026-05-18"
+    }
+  ],
+  "exterior": [
+    {
+      "name": "메시미장",
+      "detail": "탄탄보드 현장 관리자 교육자료",
+      "file": "외장공사/탄탄보드 현장 관리자 교육자료-복사.pdf",
+      "subcat": "ext_finish"
+    },
+    {
+      "name": "합판 레인스크린 모서리 테이핑 예시",
+      "detail": "사진자료",
+      "file": "외장공사/Screenshot_20260624_123153_BAND.jpg",
+      "addedAt": "2026-06-24",
+      "struct": "timber",
+      "subcat": "ext_finish"
+    },
+    {
+      "name": "빅슬랩 하지 작업 시방서",
+      "detail": "살라만더 박판타일 · RC 각관 하지",
+      "file": "외장공사/빅슬랩 RC 각관 하지 시방서(2024-07-01).pdf",
+      "addedAt": "2026-11-25",
+      "struct": "rc",
+      "subcat": "ext_finish"
+    },
+    {
+      "name": "빅슬랩(박판) 시공디테일",
+      "detail": "상세도 · RC 참고용",
+      "file": "외장공사/빅슬랩 타일 시공 디테일_참고용(RC).pdf",
+      "addedAt": "2026-11-25",
+      "struct": "rc",
+      "subcat": "ext_finish"
+    },
+    {
+      "name": "물받이 시공 방수시트 시방 조정 공문 (1)",
+      "detail": "유니크 물받이 · 지붕 물받이 마감 디테일",
+      "file": "외장공사/20260512_ 더존공문서 (물받이시공시 방수시트 시방 조정 건).pdf",
+      "addedAt": "2026-12-21",
+      "subcat": "ext_finish"
+    },
+    {
+      "name": "물받이 시공 방수시트 시방 조정 공문 (2)",
+      "detail": "유니크 물받이 · 지붕 물받이 마감 디테일",
+      "file": "외장공사/20260512_ 더존공문서 (물받이시공시 방수시트 시방 조정 건)_2.pdf",
+      "subcat": "ext_finish"
+    },
+    {
+      "name": "물받이 시공 방수시트 시방 조정 공문 (3)",
+      "detail": "유니크 물받이 · 지붕 물받이 마감 디테일",
+      "file": "외장업체/20260512_ 더존공문서 (물받이시공시 방수시트 시방 조정 건).pdf",
+      "subcat": "ext_finish"
+    },
+    {
+      "name": "물받이 시공 개선계획 공문 (1)",
+      "detail": "시공팀 개선계획",
+      "file": "외장공사/20260512_ 더존공문서 (시공팀 개선계획 건)-1.pdf",
+      "addedAt": "2026-12-21",
+      "subcat": "ext_finish"
+    },
+    {
+      "name": "물받이 시공 개선계획 공문 (2)",
+      "detail": "시공팀 개선계획",
+      "file": "외장업체/20260512_ 더존공문서 (시공팀 개선계획 건)-1.pdf",
+      "subcat": "ext_finish"
+    },
+    {
+      "name": "기와 시공지침서 (1)",
+      "detail": "기와 시공",
+      "file": "지붕공사/기와_시공_시공지침서.pdf",
+      "addedAt": "2026-12-21",
+      "subcat": "ext_roof"
+    },
+    {
+      "name": "기와 시공지침서 (2)",
+      "detail": "기와 시공",
+      "file": "지붕공사/기와_시공_시공지침서_2.pdf",
+      "addedAt": "2026-05-18",
+      "subcat": "ext_roof"
+    },
+    {
+      "name": "기와 시공사진 (1)",
+      "detail": "시공사진집",
+      "file": "지붕공사/기와시공사진.pdf",
+      "addedAt": "2026-12-21",
+      "subcat": "ext_roof"
+    },
+    {
+      "name": "기와 시공사진 (2)",
+      "detail": "시공사진집",
+      "file": "지붕공사/기와시공사진_2.pdf",
+      "addedAt": "2026-05-18",
+      "subcat": "ext_roof"
+    },
+    {
+      "name": "징크 밸리 시공기준",
+      "detail": "26년 5월 공사부장 지침",
+      "file": "지붕공사/Screenshot_20260624_154634_KakaoTalk.jpg",
+      "addedAt": "2026-06-24",
+      "subcat": "ext_roof"
+    },
+    {
+      "name": "후레싱 공사",
+      "detail": "시공상세",
+      "file": "금속공사/금속작업.pdf",
+      "subcat": "ext_metal"
+    }
+  ],
+  "insulation": [
+    {
+      "name": "PF보드 프라이머 시공",
+      "detail": "퍼백시공시",
+      "file": "단열공사/pf보드위 프라이머시공(파벽시공시).pdf",
+      "addedAt": "2026-05-18",
+      "subcat": "ins_body"
+    },
+    {
+      "name": "PF보드 화스너 시공기준",
+      "detail": "화스너시공",
+      "file": "단열공사/pf보스 화스너시공기준.jpg",
+      "addedAt": "2026-05-18",
+      "subcat": "ins_body"
+    },
+    {
+      "name": "R7내단열공사 시방",
+      "detail": "인슐레이션 R7내단열",
+      "file": "단열공사/단열공사.pdf",
+      "addedAt": "2026-05-18",
+      "subcat": "ins_body"
+    },
+    {
+      "name": "R7내단열 시공사례 (1)",
+      "detail": "",
+      "file": "단열공사/1776402014716.jpg",
+      "subcat": "ins_body"
+    },
+    {
+      "name": "R7내단열 시공사례 (2)",
+      "detail": "",
+      "file": "단열공사/1776402013230.jpg",
+      "subcat": "ins_body"
+    },
+    {
+      "name": "단열재 등급 표기법 변경 (1)",
+      "detail": "사진자료 26.5.26",
+      "file": "단열공사/KakaoTalk_20260526_102334214.jpg",
+      "addedAt": "2026-05-26",
+      "subcat": "ins_body"
+    },
+    {
+      "name": "단열재 등급 표기법 변경 (2)",
+      "detail": "사진자료 26.5.26",
+      "file": "단열공사/KakaoTalk_20260526_102334214_01.jpg",
+      "addedAt": "2026-05-26",
+      "subcat": "ins_body"
+    },
+    {
+      "name": "단열재 등급 표기법 변경 (3)",
+      "detail": "사진자료 26.5.26",
+      "file": "단열공사/KakaoTalk_20260526_102334214_02.jpg",
+      "addedAt": "2026-05-26",
+      "subcat": "ins_body"
+    },
+    {
+      "name": "위치별 열관류율표 (1)",
+      "detail": "사진",
+      "file": "열관류율/위치별 열관류율표_2.jpg",
+      "addedAt": "2026-05-18",
+      "subcat": "ins_thermal"
+    },
+    {
+      "name": "위치별 열관류율표 (2)",
+      "detail": "사진",
+      "file": "열관류율/위치별 열관류율표.jpg",
+      "addedAt": "2026-12-21",
+      "subcat": "ins_thermal"
+    },
+    {
+      "name": "지역별 열관류율표",
+      "detail": "사진",
+      "file": "열관류율/지역별 열관류율표.jpg",
+      "addedAt": "2026-05-18",
+      "subcat": "ins_thermal"
     }
   ],
   "window": [
@@ -741,54 +975,6 @@
       "name": "슬라이딩도어",
       "detail": "미라클도어 슬라브투슬라브",
       "file": "창호공사/1768359464321.jpg"
-    }
-  ],
-  "insulation": [
-    {
-      "name": "PF보드 프라이머 시공",
-      "detail": "퍼백시공시",
-      "file": "단열공사/pf보드위 프라이머시공(파벽시공시).pdf",
-      "addedAt": "2026-05-18"
-    },
-    {
-      "name": "PF보드 화스너 시공기준",
-      "detail": "화스너시공",
-      "file": "단열공사/pf보스 화스너시공기준.jpg",
-      "addedAt": "2026-05-18"
-    },
-    {
-      "name": "R7내단열공사 시방",
-      "detail": "인슐레이션 R7내단열",
-      "file": "단열공사/단열공사.pdf",
-      "addedAt": "2026-05-18"
-    },
-    {
-      "name": "R7내단열 시공사례 (1)",
-      "detail": "",
-      "file": "단열공사/1776402014716.jpg"
-    },
-    {
-      "name": "R7내단열 시공사례 (2)",
-      "detail": "",
-      "file": "단열공사/1776402013230.jpg"
-    },
-    {
-      "name": "단열재 등급 표기법 변경 (1)",
-      "detail": "사진자료 26.5.26",
-      "file": "단열공사/KakaoTalk_20260526_102334214.jpg",
-      "addedAt": "2026-05-26"
-    },
-    {
-      "name": "단열재 등급 표기법 변경 (2)",
-      "detail": "사진자료 26.5.26",
-      "file": "단열공사/KakaoTalk_20260526_102334214_01.jpg",
-      "addedAt": "2026-05-26"
-    },
-    {
-      "name": "단열재 등급 표기법 변경 (3)",
-      "detail": "사진자료 26.5.26",
-      "file": "단열공사/KakaoTalk_20260526_102334214_02.jpg",
-      "addedAt": "2026-05-26"
     }
   ],
   "waterproof": [
@@ -1008,98 +1194,109 @@
       "addedAt": "2026-08-30"
     }
   ],
-  "roof": [
+  "interior": [
     {
-      "name": "기와 시공지침서 (1)",
-      "detail": "기와 시공",
-      "file": "지붕공사/기와_시공_시공지침서.pdf",
-      "addedAt": "2026-12-21"
+      "name": "내화구조인정서",
+      "detail": "경량강재 건식벽체 · 1시간",
+      "file": "내장공사/내화구조인정서.pdf",
+      "subcat": "int_finish"
     },
     {
-      "name": "기와 시공지침서 (2)",
-      "detail": "기와 시공",
-      "file": "지붕공사/기와_시공_시공지침서_2.pdf",
-      "addedAt": "2026-05-18"
+      "name": "차음구조인정서",
+      "detail": "경량강재 건식벽체 · 2급",
+      "file": "내장공사/차음구조인정서.pdf",
+      "subcat": "int_finish"
     },
     {
-      "name": "기와 시공사진 (1)",
-      "detail": "시공사진집",
-      "file": "지붕공사/기와시공사진.pdf",
-      "addedAt": "2026-12-21"
+      "name": "차음구조",
+      "detail": "경골목구조 차음구조 인정서",
+      "file": "내장공사/13 경골목구조 차음구조 인정서.pdf",
+      "struct": "timber",
+      "subcat": "int_finish"
     },
     {
-      "name": "기와 시공사진 (2)",
-      "detail": "시공사진집",
-      "file": "지붕공사/기와시공사진_2.pdf",
-      "addedAt": "2026-05-18"
+      "name": "층간소음 완충재 소닉스",
+      "detail": "콘크리트 슬래브 층간소음 방음재",
+      "file": "내장공사/층간소음 완충제 소닉스.jpg",
+      "addedAt": "2026-05-18",
+      "struct": "rc",
+      "subcat": "int_finish"
     },
     {
-      "name": "징크 밸리 시공기준",
-      "detail": "26년 5월 공사부장 지침",
-      "file": "지붕공사/Screenshot_20260624_154634_KakaoTalk.jpg",
-      "addedAt": "2026-06-24"
-    }
-  ],
-  "exterior": [
-    {
-      "name": "메시미장",
-      "detail": "탄탄보드 현장 관리자 교육자료",
-      "file": "외장공사/탄탄보드 현장 관리자 교육자료-복사.pdf"
+      "name": "이중 스터드 내화 (BR-W12DDSI)",
+      "detail": "목재 스터드 38×89 · 1시간",
+      "file": "내장공사/2 이중 스터드 내화_br-w12ddsi.pdf",
+      "addedAt": "2026-12-21",
+      "struct": "timber",
+      "subcat": "int_finish"
     },
     {
-      "name": "합판 레인스크린 모서리 테이핑 예시",
-      "detail": "사진자료",
-      "file": "외장공사/Screenshot_20260624_123153_BAND.jpg",
-      "addedAt": "2026-06-24",
-      "struct": "timber"
+      "name": "목재 바닥 내화 (BR-F12DI) (1)",
+      "detail": "목재 바닥 내화구조",
+      "file": "내장공사/4 바닥 내화_br-f12di.pdf",
+      "addedAt": "2026-12-21",
+      "struct": "timber",
+      "subcat": "int_finish"
     },
     {
-      "name": "빅슬랩 하지 작업 시방서",
-      "detail": "살라만더 박판타일 · RC 각관 하지",
-      "file": "외장공사/빅슬랩 RC 각관 하지 시방서(2024-07-01).pdf",
-      "addedAt": "2026-11-25",
-      "struct": "rc"
+      "name": "목재 바닥 내화 (BR-F12DI) (2)",
+      "detail": "목재 바닥 내화구조",
+      "file": "내장공사/4 바닥 내화_br-f12di_2.pdf",
+      "addedAt": "2026-12-21",
+      "struct": "timber",
+      "subcat": "int_finish"
     },
     {
-      "name": "빅슬랩(박판) 시공디테일",
-      "detail": "상세도 · RC 참고용",
-      "file": "외장공사/빅슬랩 타일 시공 디테일_참고용(RC).pdf",
-      "addedAt": "2026-11-25",
-      "struct": "rc"
+      "name": "반자틀 전산볼트 시공",
+      "detail": "시공사례 · 경간 넓은 곳",
+      "file": "내장공사/경간넓은곳 전산볼트시공 예시.pdf",
+      "subcat": "int_finish"
     },
     {
-      "name": "물받이 시공 방수시트 시방 조정 공문 (1)",
-      "detail": "유니크 물받이 · 지붕 물받이 마감 디테일",
-      "file": "외장공사/20260512_ 더존공문서 (물받이시공시 방수시트 시방 조정 건).pdf",
-      "addedAt": "2026-12-21"
+      "name": "파워바 시방서-(원주산업)",
+      "detail": "천장 내진 경량 보강 시스템",
+      "file": "내장공사/파워바 시방서-(원주산업).pdf",
+      "addedAt": "2026-12-21",
+      "subcat": "int_finish"
     },
     {
-      "name": "물받이 시공 방수시트 시방 조정 공문 (2)",
-      "detail": "유니크 물받이 · 지붕 물받이 마감 디테일",
-      "file": "외장공사/20260512_ 더존공문서 (물받이시공시 방수시트 시방 조정 건)_2.pdf"
+      "name": "파워바 상세도면 (1)",
+      "detail": "상세도면",
+      "file": "내장공사/파워방상세도면.jpg",
+      "addedAt": "2026-12-21",
+      "subcat": "int_finish"
     },
     {
-      "name": "물받이 시공 방수시트 시방 조정 공문 (3)",
-      "detail": "유니크 물받이 · 지붕 물받이 마감 디테일",
-      "file": "외장업체/20260512_ 더존공문서 (물받이시공시 방수시트 시방 조정 건).pdf"
+      "name": "파워바 상세도면 (2)",
+      "detail": "상세도면",
+      "file": "내장공사/파워방상세도면_2.jpg",
+      "subcat": "int_finish"
     },
     {
-      "name": "물받이 시공 개선계획 공문 (1)",
-      "detail": "시공팀 개선계획",
-      "file": "외장공사/20260512_ 더존공문서 (시공팀 개선계획 건)-1.pdf",
-      "addedAt": "2026-12-21"
+      "name": "파워바 상세도면 (3)",
+      "detail": "상세도면",
+      "file": "내장공사/파워바도면.jpg",
+      "addedAt": "2026-12-21",
+      "subcat": "int_finish"
     },
     {
-      "name": "물받이 시공 개선계획 공문 (2)",
-      "detail": "시공팀 개선계획",
-      "file": "외장업체/20260512_ 더존공문서 (시공팀 개선계획 건)-1.pdf"
-    }
-  ],
-  "metal": [
+      "name": "파워바 상세도면 (4)",
+      "detail": "상세도면",
+      "file": "내장공사/파워바도면_2.jpg",
+      "subcat": "int_finish"
+    },
     {
-      "name": "후레싱 공사",
-      "detail": "시공상세",
-      "file": "금속공사/금속작업.pdf"
+      "name": "필름 도배 공사 시방",
+      "detail": "",
+      "file": "도장도배필름/도배 필름공사.pdf",
+      "addedAt": "2026-05-18",
+      "subcat": "int_paint"
+    },
+    {
+      "name": "에넥스 as처리기준",
+      "detail": "공문",
+      "file": "가구공사/에넥스AS관련공문04.27.pdf",
+      "subcat": "int_furn"
     }
   ],
   "hvac": [
@@ -1200,161 +1397,19 @@
       "addedAt": "2026-12-21"
     }
   ],
-  "interior": [
-    {
-      "name": "내화구조인정서",
-      "detail": "경량강재 건식벽체 · 1시간",
-      "file": "내장공사/내화구조인정서.pdf"
-    },
-    {
-      "name": "차음구조인정서",
-      "detail": "경량강재 건식벽체 · 2급",
-      "file": "내장공사/차음구조인정서.pdf"
-    },
-    {
-      "name": "차음구조",
-      "detail": "경골목구조 차음구조 인정서",
-      "file": "내장공사/13 경골목구조 차음구조 인정서.pdf",
-      "struct": "timber"
-    },
-    {
-      "name": "층간소음 완충재 소닉스",
-      "detail": "콘크리트 슬래브 층간소음 방음재",
-      "file": "내장공사/층간소음 완충제 소닉스.jpg",
-      "addedAt": "2026-05-18",
-      "struct": "rc"
-    },
-    {
-      "name": "이중 스터드 내화 (BR-W12DDSI)",
-      "detail": "목재 스터드 38×89 · 1시간",
-      "file": "내장공사/2 이중 스터드 내화_br-w12ddsi.pdf",
-      "addedAt": "2026-12-21",
-      "struct": "timber"
-    },
-    {
-      "name": "목재 바닥 내화 (BR-F12DI) (1)",
-      "detail": "목재 바닥 내화구조",
-      "file": "내장공사/4 바닥 내화_br-f12di.pdf",
-      "addedAt": "2026-12-21",
-      "struct": "timber"
-    },
-    {
-      "name": "목재 바닥 내화 (BR-F12DI) (2)",
-      "detail": "목재 바닥 내화구조",
-      "file": "내장공사/4 바닥 내화_br-f12di_2.pdf",
-      "addedAt": "2026-12-21",
-      "struct": "timber"
-    },
-    {
-      "name": "반자틀 전산볼트 시공",
-      "detail": "시공사례 · 경간 넓은 곳",
-      "file": "내장공사/경간넓은곳 전산볼트시공 예시.pdf"
-    },
-    {
-      "name": "파워바 시방서-(원주산업)",
-      "detail": "천장 내진 경량 보강 시스템",
-      "file": "내장공사/파워바 시방서-(원주산업).pdf",
-      "addedAt": "2026-12-21"
-    },
-    {
-      "name": "파워바 상세도면 (1)",
-      "detail": "상세도면",
-      "file": "내장공사/파워방상세도면.jpg",
-      "addedAt": "2026-12-21"
-    },
-    {
-      "name": "파워바 상세도면 (2)",
-      "detail": "상세도면",
-      "file": "내장공사/파워방상세도면_2.jpg"
-    },
-    {
-      "name": "파워바 상세도면 (3)",
-      "detail": "상세도면",
-      "file": "내장공사/파워바도면.jpg",
-      "addedAt": "2026-12-21"
-    },
-    {
-      "name": "파워바 상세도면 (4)",
-      "detail": "상세도면",
-      "file": "내장공사/파워바도면_2.jpg"
-    }
-  ],
-  "painting": [
-    {
-      "name": "필름 도배 공사 시방",
-      "detail": "",
-      "file": "도장도배필름/도배 필름공사.pdf",
-      "addedAt": "2026-05-18"
-    }
-  ],
-  "furniture": [
-    {
-      "name": "에넥스 as처리기준",
-      "detail": "공문",
-      "file": "가구공사/에넥스AS관련공문04.27.pdf"
-    }
-  ],
-  "thermal": [
-    {
-      "name": "위치별 열관류율표 (1)",
-      "detail": "사진",
-      "file": "열관류율/위치별 열관류율표_2.jpg",
-      "addedAt": "2026-05-18"
-    },
-    {
-      "name": "위치별 열관류율표 (2)",
-      "detail": "사진",
-      "file": "열관류율/위치별 열관류율표.jpg",
-      "addedAt": "2026-12-21"
-    },
-    {
-      "name": "지역별 열관류율표",
-      "detail": "사진",
-      "file": "열관류율/지역별 열관류율표.jpg",
-      "addedAt": "2026-05-18"
-    }
-  ],
-  "cleanup": [
+  "ending": [
     {
       "name": "청소후실리콘작업",
       "detail": "아덱스 색상 샘플",
       "file": "준공청소/20260330_164908.jpg",
-      "addedAt": "2026-05-15"
-    }
-  ],
-  "Inspection": [
-    {
-      "name": "범죄예방설계 (1)",
-      "detail": "서울일부지역",
-      "file": "준공관련/1792116412389.jpg",
-      "addedAt": "2026-10-16"
+      "addedAt": "2026-05-15",
+      "subcat": "cls_clean"
     },
-    {
-      "name": "범죄예방설계 (2)",
-      "detail": "서울일부지역",
-      "file": "준공관련/1792116420430.jpg",
-      "addedAt": "2026-10-16"
-    },
-    {
-      "name": "녹색인증자재리스트",
-      "detail": "준공필요서류",
-      "file": "엔딩/녹색인증 자재 체크리스트.pdf",
-      "addedAt": "2026-05-20"
-    }
-  ],
-  "certs": [
-    {
-      "name": "니치하 세라믹사이딩 16mm 불연재료 시험성적서 (AMI-K-2024-00211, 1~3쪽)",
-      "detail": "건축자재시험연구원(AMI·KOLAS) · 발급 2024-05-02(유효 2027-05-01까지) · 국토교통부 고시 제2023-24호 불연성·가스유해성 시험 적합 · 총 9쪽 중 1~3쪽 수록(4~9쪽 미첨부) · 진위확인 G4B 57JExjG3onE=",
-      "file": "자재인증서/니치하_세라믹사이딩_16mm_불연재료_시험성적서_AMI-K-2024-00211.pdf",
-      "addedAt": "2026-12-22"
-    }
-  ],
-  "ending": [
     {
       "name": "공사완료보고서",
       "detail": "",
-      "file": "엔딩/공사완료보고서.pdf"
+      "file": "엔딩/공사완료보고서.pdf",
+      "subcat": "cls_end"
     }
   ]
 }
