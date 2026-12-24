@@ -127,7 +127,7 @@
           "id": "design_draw",
           "icon": "📐",
           "title": "도면 검토",
-          "desc": "현장도면·건축물의 에너지절약 설계기준·단독주택 건설 신규규정"
+          "desc": "현장도면·건축물의 에너지절약 설계기준"
         },
         {
           "id": "design_rail",
@@ -285,7 +285,7 @@
       "title": "방통·난방 설비",
       "icon": "🔥",
       "category": "mep",
-      "cat": "phase_interior",
+      "cat": "phase_envelope",
       "struct": "common",
       "folder": "난방설비",
       "order": 8,
@@ -498,7 +498,7 @@
       "title": "방수·타일",
       "icon": "💧",
       "category": "interior",
-      "cat": "phase_envelope",
+      "cat": "phase_interior",
       "struct": "common",
       "folder": "방수타일",
       "order": 12,
@@ -539,7 +539,7 @@
       "title": "조적·석재 공사",
       "icon": "🏛️",
       "category": "structure",
-      "cat": "phase_structure",
+      "cat": "phase_interior",
       "struct": "common",
       "folder": "조적공사시방",
       "order": 13,

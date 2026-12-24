@@ -7,7 +7,7 @@
       "addedAt": "2026-12-21",
       "desc": "2022년 개정 3판(Rev.3, DJ 건축부-22-001) · 48쪽 · 기초·골조·단열부터 타일·도배·지붕까지 공통공사 시공 기준",
       "subcat": "edu_guide",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "시방기준 변경안 (26년 2월 최신)",
@@ -16,7 +16,7 @@
       "addedAt": "2026-05-18",
       "desc": "290쪽 · 2024~2025년 감리결산(안전·품질), 현장 이슈, 안전기준 매뉴얼, 시방 변경사항 모음",
       "subcat": "edu_guide",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 5월 소장교육 (감리)",
@@ -25,7 +25,7 @@
       "addedAt": "2026-05-15",
       "desc": "53쪽 · 공학용목재 시공·단부 철물, 레인스크린 이격·테이핑, 목골조 수축, PF보드 바탕, Hold Point 승인",
       "subcat": "edu_monthly_gamri",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 6월 소장교육 (감리)",
@@ -34,7 +34,7 @@
       "addedAt": "2026-06-19",
       "desc": "36쪽 · 현장소장 주간업무(밴드·워플), 근태·연차·특근, 공사일보 작성, 설비 비닐·연질/경질 폼 시공",
       "subcat": "edu_monthly_gamri",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 7월 소장교육 (감리)",
@@ -43,7 +43,7 @@
       "addedAt": "2026-07-24",
       "desc": "36쪽 · 영업마인드, 내장 말비계, 자재관리, 폴딩도어 하부 누수, 휴가기간 현장관리, 보일러 본사지급",
       "subcat": "edu_monthly_gamri",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 8월 소장교육 (감리)",
@@ -52,7 +52,7 @@
       "addedAt": "2026-08-20",
       "desc": "23쪽 · 사전 질의응답, 인덕션 전기용량, 도어락, 석재데크 후레싱, 건축주 입금 시기 고지, 지구단위계획 오류",
       "subcat": "edu_monthly_gamri",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 9월 소장교육 (감리)",
@@ -61,7 +61,7 @@
       "addedAt": "2026-09-18",
       "desc": "38쪽 · A/C박스 확대 시공, 후레싱 물끊기, 장애인 시설 법규, 목조주택 화재사례, 도면 차이, 우천 벤트 누수",
       "subcat": "edu_monthly_gamri",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 10월 소장교육 (감리)",
@@ -70,7 +70,7 @@
       "addedAt": "2026-10-16",
       "desc": "30쪽 · 동절기 굴착신고, 현장 임의변경(헤드월·젠다이), 허가·시공도면 단열재 차이, 도면검토(배치·마감·가구)",
       "subcat": "edu_monthly_gamri",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 11월 소장교육 (감리)",
@@ -79,7 +79,7 @@
       "addedAt": "2026-11-13",
       "desc": "39쪽 · 직장 내 호칭·존중, 싱크대 배수구망, 가구·부대토목, 탄탄보드·탄탄프레임 시공",
       "subcat": "edu_monthly_gamri",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 12월 소장교육 (감리)",
@@ -88,7 +88,7 @@
       "addedAt": "2026-12-18",
       "desc": "74쪽 · 종무식·연말근무, 현장 감리 관리시스템, 라인조명 타공, 타일·줄눈, 난방배관 소음 대비, 공사일보 작성",
       "subcat": "edu_monthly_gamri",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 6월 소장교육 (공무) (1)",
@@ -97,7 +97,7 @@
       "addedAt": "2026-12-21",
       "desc": "9쪽 · 협력업체 현장투입 인원점검(70세 이상 투입 불가 등), 차주 주간일정 작성, 전문건설업면허 결제 가이드라인",
       "subcat": "edu_monthly_gongmu",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 6월 소장교육 (공무) (2)",
@@ -106,7 +106,7 @@
       "addedAt": "2026-06-19",
       "desc": "9쪽 · (1)과 동일본",
       "subcat": "edu_monthly_gongmu",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 6월 소장교육 (공무) (3)",
@@ -115,7 +115,7 @@
       "addedAt": "2026-12-21",
       "desc": "9쪽 · (1)과 동일본",
       "subcat": "edu_monthly_gongmu",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 7월 소장교육 (공무)",
@@ -124,7 +124,7 @@
       "addedAt": "2026-07-24",
       "desc": "25쪽 · 인건비 신고 기준, 종건 현장 결제 가이드, 지연 기성·경위서 작성 기준, 업무분장, 안전관리 앱 가이드",
       "subcat": "edu_monthly_gongmu",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "2026년 11월 소장교육 (공무)",
@@ -133,7 +133,7 @@
       "addedAt": "2026-11-13",
       "desc": "28쪽 · 국토부 하우징점검 대비, 협력업체 배치전 건강검진, 원가계산서 작성기 배포, 기성 청구 개선",
       "subcat": "edu_monthly_gongmu",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "현장관리교육 (1)",
@@ -142,7 +142,7 @@
       "addedAt": "2026-12-21",
       "desc": "187쪽 · 현장 도면 비치, 자재 확인, 도면 변경 절차, A/S, 난방배관 가동기준, 목재 수축률 등 현장 관리 전반",
       "subcat": "edu_field",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "현장관리교육 (2)",
@@ -151,7 +151,7 @@
       "addedAt": "2026-05-18",
       "desc": "187쪽 · (1)과 동일본",
       "subcat": "edu_field",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "CS 갈등관리",
@@ -160,7 +160,7 @@
       "addedAt": "2026-05-18",
       "desc": "8쪽 · 현장소장 갈등관리·소통 스킬 — 근로자 대화법, 화난 민원인 대처법 (2025.12.12 교육)",
       "subcat": "edu_field",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "현장소장 밴드사진 (1)",
@@ -169,7 +169,7 @@
       "addedAt": "2026-12-21",
       "desc": "13쪽 · 현장 밴드 게시용 사진 예시 모음(목골조·스터드·외장·비계 등, 공사부 로고 헤더 포함)",
       "subcat": "edu_field",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "현장소장 밴드사진 (2)",
@@ -178,7 +178,7 @@
       "addedAt": "2026-06-19",
       "desc": "13쪽 · (1)과 동일본",
       "subcat": "edu_field",
-      "struct": ""
+      "struct": "common"
     }
   ],
   "safetycard": [
@@ -188,28 +188,28 @@
       "file": "안전관리/1781846076298.jpg",
       "addedAt": "2026-06-19",
       "subcat": "safety_equip",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "윈치설치기준 (1)",
       "detail": "",
       "file": "안전관리/1772172367346.jpg",
       "subcat": "safety_equip",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "윈치설치기준 (2)",
       "detail": "",
       "file": "안전관리/1772172367275.jpg",
       "subcat": "safety_equip",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "윈치설치기준 (3)",
       "detail": "",
       "file": "안전관리/1772172367154.jpg",
       "subcat": "safety_equip",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "안전시설 설치방법 기준 (방호선반·비계·난간·개구부·사다리·임시전기)",
@@ -217,7 +217,7 @@
       "file": "안전관리/안전시설_설치방법_기준.pdf",
       "addedAt": "2026-12-24",
       "subcat": "safety_equip",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "안전사고사례 (1)",
@@ -225,7 +225,7 @@
       "file": "안전관리/안전사고사례_2.pdf",
       "addedAt": "2026-05-18",
       "subcat": "safety_edu",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "안전사고사례 (2)",
@@ -233,7 +233,7 @@
       "file": "안전관리/안전사고사례.pdf",
       "addedAt": "2026-12-21",
       "subcat": "safety_edu",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "신입·고령자 안전관리 가이드",
@@ -241,7 +241,7 @@
       "file": "안전관리/안전관리 지침 전사전파 교육자료.pdf",
       "addedAt": "2026-05-29",
       "subcat": "safety_edu",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "안전의식 개선교육",
@@ -249,7 +249,7 @@
       "file": "안전관리/안전사고_중대재해_ZERO_현장관리자_의식개선교육.pdf",
       "addedAt": "2026-06-19",
       "subcat": "safety_edu",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "건축현장 안전관리 사항 (교육·점검·회의·MSDS·작업계획서)",
@@ -257,7 +257,7 @@
       "file": "안전관리/건축현장_안전관리_사항.pdf",
       "addedAt": "2026-12-24",
       "subcat": "safety_edu",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "배치전건강검진",
@@ -265,7 +265,7 @@
       "file": "현장관리/Screenshot_20260923_103443_KakaoTalk.jpg",
       "addedAt": "2026-09-23",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "배치전검진 대상 (1)",
@@ -273,7 +273,7 @@
       "file": "현장관리/Screenshot_20260917_175112_KakaoTalk.jpg",
       "addedAt": "2026-09-17",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "배치전검진 대상 (2)",
@@ -281,7 +281,7 @@
       "file": "현장관리/Screenshot_20260917_175144_Document Viewer - Office Suite Document Reader.jpg",
       "addedAt": "2026-09-17",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "배치전검진 대상 (3)",
@@ -289,7 +289,7 @@
       "file": "현장관리/Screenshot_20260917_175151_Document Viewer - Office Suite Document Reader.jpg",
       "addedAt": "2026-09-17",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "배치전검진 대상 (4)",
@@ -297,7 +297,7 @@
       "file": "현장관리/Screenshot_20260917_175156_Document Viewer - Office Suite Document Reader.jpg",
       "addedAt": "2026-09-17",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "배치전검진 대상 (5)",
@@ -305,7 +305,7 @@
       "file": "현장관리/Screenshot_20260917_175209_Document Viewer - Office Suite Document Reader.jpg",
       "addedAt": "2026-09-17",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "배치전검진 대상 (6)",
@@ -313,7 +313,7 @@
       "file": "현장관리/Screenshot_20260917_175226_Document Viewer - Office Suite Document Reader.jpg",
       "addedAt": "2026-09-17",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "배치전검진 대상 (7)",
@@ -321,7 +321,7 @@
       "file": "현장관리/Screenshot_20260917_175235_Document Viewer - Office Suite Document Reader.jpg",
       "addedAt": "2026-09-17",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "배치전검진 대상 (8)",
@@ -329,7 +329,7 @@
       "file": "현장관리/Screenshot_20260917_175249_Document Viewer - Office Suite Document Reader.jpg",
       "addedAt": "2026-09-17",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "배치전검진 대상 (9)",
@@ -337,7 +337,7 @@
       "file": "현장관리/Screenshot_20260917_175255_Document Viewer - Office Suite Document Reader.jpg",
       "addedAt": "2026-09-17",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "온열질환 예방가이드",
@@ -345,7 +345,7 @@
       "file": "온열질환 예방관리 자료/온열질환 예방가이드.pdf",
       "addedAt": "2026-05-28",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "온열질환 예방 사전점검표",
@@ -353,7 +353,7 @@
       "file": "온열질환 예방관리 자료/온열질환 예방 사전점검표.pdf",
       "addedAt": "2026-05-28",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "26년 폭염대비 온열질환 예방을 위한 지침",
@@ -361,7 +361,7 @@
       "file": "온열질환 예방관리 자료/'26년 폭염 대비 온열질환 예방을 위한 사업장 대응지침.pdf",
       "addedAt": "2026-05-28",
       "subcat": "safety_health",
-      "struct": ""
+      "struct": "common"
     }
   ],
   "site": [
@@ -371,7 +371,7 @@
       "file": "현장관리/더존협력업체리스트_2025.01.17.pdf",
       "addedAt": "2026-05-18",
       "subcat": "site_admin",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "더존종합건설 통장사본",
@@ -379,7 +379,7 @@
       "file": "현장관리/더존종합건설_통장사본.jpg",
       "addedAt": "2026-05-18",
       "subcat": "site_admin",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "더존종합건설 사업자사본",
@@ -387,7 +387,7 @@
       "file": "현장관리/20250604_172707.jpg",
       "addedAt": "2026-05-15",
       "subcat": "site_admin",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "더존하우징 통장사본",
@@ -395,7 +395,7 @@
       "file": "현장관리/더존하우징_통장사본.jpg",
       "addedAt": "2026-05-18",
       "subcat": "site_admin",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "더존하우징 사업자등록증",
@@ -403,14 +403,14 @@
       "file": "현장관리/Screenshot_20251016_120730_Document Viewer - Office Suite Document Reader.jpg",
       "addedAt": "2026-05-15",
       "subcat": "site_admin",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "건축공사 허용오차 기준",
       "detail": "",
       "file": "현장관리/건설공사(건축공사)_허용오차.pdf",
       "subcat": "site_admin",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "공정진행시 필수체크사항",
@@ -418,14 +418,14 @@
       "file": "현장관리/2026.06.07 필수체크리스트-1.pdf",
       "addedAt": "2026-06-07",
       "subcat": "site_admin",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "공사일보 업로드방법",
       "detail": "",
       "file": "현장관리/공사일보 업로드방법.pdf",
       "subcat": "site_admin",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "우천시 매뉴얼 (1)",
@@ -433,7 +433,7 @@
       "file": "우천시 관리/우천시메뉴얼_2.pdf",
       "addedAt": "2026-05-18",
       "subcat": "site_season",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "우천시 매뉴얼 (2)",
@@ -441,7 +441,7 @@
       "file": "우천시 관리/우천시메뉴얼.pdf",
       "addedAt": "2026-12-21",
       "subcat": "site_season",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "동절기 공사관리요령 (1)",
@@ -449,14 +449,14 @@
       "file": "동절기관리/동절기공사관리요령_2.pdf",
       "addedAt": "2026-05-18",
       "subcat": "site_season",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "동절기 공사관리요령 (2)",
       "detail": "",
       "file": "동절기관리/동절기공사관리요령.pdf",
       "subcat": "site_season",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "동절기 온도관리 기록지 (1)",
@@ -464,7 +464,7 @@
       "file": "동절기관리/동절기 온도관리 기록지_2.pdf",
       "addedAt": "2026-05-18",
       "subcat": "site_season",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "동절기 온도관리 기록지 (2)",
@@ -472,7 +472,7 @@
       "file": "동절기관리/동절기 온도관리 기록지.pdf",
       "addedAt": "2026-12-21",
       "subcat": "site_season",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "마감재 보양방법 사진 (1)",
@@ -480,7 +480,7 @@
       "file": "보양관리/2023.11.30 마감재 보양 방법 사진_2.pdf",
       "addedAt": "2026-05-18",
       "subcat": "site_protect",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "마감재 보양방법 사진 (2)",
@@ -488,7 +488,7 @@
       "file": "보양관리/2023.11.30 마감재 보양 방법 사진.pdf",
       "addedAt": "2026-12-21",
       "subcat": "site_protect",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "자재관리요령",
@@ -496,7 +496,7 @@
       "file": "자재폐기물/자재관리.pdf",
       "addedAt": "2026-05-18",
       "subcat": "site_protect",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "품질관리 계획서",
@@ -504,7 +504,7 @@
       "file": "품질시험계획/품질시험계획서 내용.pdf",
       "addedAt": "2026-05-21",
       "subcat": "site_quality",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "품질시험계획서 표지",
@@ -512,7 +512,7 @@
       "file": "품질시험계획/품질시험계획서 표지.pdf",
       "addedAt": "2026-12-21",
       "subcat": "site_quality",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "직영·관리 패널티 기준표 (1)",
@@ -520,7 +520,7 @@
       "file": "패널티/2025 패널티 기준표_직영,관리(2025.01.10).pdf",
       "addedAt": "2026-12-21",
       "subcat": "site_penalty",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "직영·관리 패널티 기준표 (2)",
@@ -528,7 +528,7 @@
       "file": "패널티/2025 패널티 기준표_직영,관리(2025.01.10)_2.pdf",
       "addedAt": "2026-05-18",
       "subcat": "site_penalty",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "책임소장 패널티 기준표",
@@ -536,7 +536,7 @@
       "file": "패널티/2025 패널티 기준표_책임(2025.01.10).pdf",
       "addedAt": "2026-05-18",
       "subcat": "site_penalty",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "업체 패널티 기준표 (1)",
@@ -544,7 +544,7 @@
       "file": "패널티/2025 패널티 기준표 업체 (2025.03.11).pdf",
       "addedAt": "2026-12-21",
       "subcat": "site_penalty",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "업체 패널티 기준표 (2)",
@@ -552,7 +552,7 @@
       "file": "패널티/2025 패널티 기준표 업체 (2025.03.11)_2.pdf",
       "addedAt": "2026-05-18",
       "subcat": "site_penalty",
-      "struct": ""
+      "struct": "common"
     }
   ],
   "design": [
@@ -561,7 +561,7 @@
       "detail": "",
       "file": "도면검토/현장도면.jpg",
       "subcat": "design_draw",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "건축물의 에너지절약 설계기준",
@@ -569,7 +569,7 @@
       "file": "도면검토/요약_건축물의 에너지절약설계기준 해설서(제2025-738호)_2026_09_18_16_49_08.pdf",
       "addedAt": "2026-09-18",
       "subcat": "design_draw",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "장애인 시설 설치기준 매뉴얼",
@@ -577,7 +577,7 @@
       "file": "장애인설치기준매뉴얼/서울시 장애인 설치시설메뉴얼-1.pdf",
       "addedAt": "2026-09-16",
       "subcat": "design_disabled",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "편의시설설치 매뉴얼",
@@ -585,7 +585,7 @@
       "file": "장애인설치기준매뉴얼/장애인.노인.임산부 등과 동행하는 모두를 위한 편의시설 설치 매뉴얼.pdf",
       "addedAt": "2026-09-16",
       "subcat": "design_disabled",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "범죄예방설계 (1)",
@@ -593,7 +593,7 @@
       "file": "준공관련/1792116412389.jpg",
       "addedAt": "2026-10-16",
       "subcat": "design_inspection",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "범죄예방설계 (2)",
@@ -601,7 +601,7 @@
       "file": "준공관련/1792116420430.jpg",
       "addedAt": "2026-10-16",
       "subcat": "design_inspection",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "녹색인증자재리스트",
@@ -609,7 +609,7 @@
       "file": "엔딩/녹색인증 자재 체크리스트.pdf",
       "addedAt": "2026-05-20",
       "subcat": "design_inspection",
-      "struct": ""
+      "struct": "common"
     },
     {
       "name": "니치하 세라믹사이딩 16mm 불연재료 시험성적서 (AMI-K-2024-00211, 1~3쪽)",
@@ -617,7 +617,7 @@
       "file": "자재인증서/니치하_세라믹사이딩_16mm_불연재료_시험성적서_AMI-K-2024-00211.pdf",
       "addedAt": "2026-12-22",
       "subcat": "design_certs",
-      "struct": ""
+      "struct": "common"
     }
   ],
   "foundation": [

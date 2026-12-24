@@ -254,6 +254,10 @@ input:focus{border-color:var(--blue);}
         <span id="mat-info-title" style="font-family:monospace;"></span>
       </div>
       <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px;">
+        <span style="color:var(--soft);">시공 단계</span>
+        <span id="mat-info-phase" style="font-family:monospace;">—</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px;">
         <span style="color:var(--soft);">구조 (공법)</span>
         <span id="mat-info-struct" style="font-family:monospace;">—</span>
       </div>
@@ -634,42 +638,50 @@ function matStructSubcats(){
     {id:'struct_steel',  title:'철골', struct:'steel'},
   ];
 }
+// 시공 단계(cat) — processes.json·sicgong.html PHASE_INFO 와 동일 (2026-12-25 M-1 확정 배정)
+const MAT_PHASE_LABELS = {
+  phase_common:'1단계 · 사전·공통관리',
+  phase_structure:'2단계 · 기초·골조',
+  phase_envelope:'3단계 · 창호·방통·외장·단열',
+  phase_interior:'4단계 · 내장·방수·조적·전기',
+  phase_closeout:'5단계 · 준공·엔딩',
+};
 const MAT_CARDS = [
-  {cat:'mgmt', id:'education', title:'소장 교육자료', folder:'소장교육', icon:'📚', subcats:[
+  {phase:'phase_common', cat:'mgmt', id:'education', title:'소장 교육자료', folder:'소장교육', icon:'📚', subcats:[
     {id:'edu_guide', title:'시공지침·기준'},
     {id:'edu_monthly_gamri', title:'월별 소장교육 · 감리'},
     {id:'edu_monthly_gongmu', title:'월별 소장교육 · 공무'},
     {id:'edu_field', title:'현장관리·CS·밴드'},
   ]},
-  {cat:'safety', id:'safetycard', title:'안전 관리', folder:'안전관리', icon:'🦺', subcats:[
+  {phase:'phase_common', cat:'safety', id:'safetycard', title:'안전 관리', folder:'안전관리', icon:'🦺', subcats:[
     {id:'safety_equip', title:'현장 안전시설·장비'},
     {id:'safety_edu', title:'교육·점검·사고사례'},
     {id:'safety_health', title:'건강·계절 안전', folder:'온열질환 예방관리 자료'},
   ]},
-  {cat:'mgmt', id:'site', title:'현장 관리', folder:'현장관리', icon:'🏢', subcats:[
+  {phase:'phase_common', cat:'mgmt', id:'site', title:'현장 관리', folder:'현장관리', icon:'🏢', subcats:[
     {id:'site_admin', title:'기본 행정·공정'},
     {id:'site_season', title:'계절·기상 관리', folder:'우천시 관리'},
     {id:'site_protect', title:'보양·자재 관리', folder:'보양관리'},
     {id:'site_quality', title:'품질 관리', folder:'품질시험계획'},
     {id:'site_penalty', title:'패널티 기준', folder:'패널티'},
   ]},
-  {cat:'design', id:'design', title:'도면 검토 (착공 전)', folder:'도면검토', icon:'📐', subcats:[
+  {phase:'phase_common', cat:'design', id:'design', title:'도면 검토 (착공 전)', folder:'도면검토', icon:'📐', subcats:[
     {id:'design_draw', title:'도면 검토'},
     {id:'design_rail', title:'철도인접지역 검토', folder:'철도인접지역검토'},
     {id:'design_disabled', title:'장애인 설치기준 매뉴얼', folder:'장애인설치기준매뉴얼'},
     {id:'design_inspection', title:'준공관련검토사항', folder:'준공관련'},
     {id:'design_certs', title:'자재 인증서·성적서', folder:'자재인증서'},
   ]},
-  {cat:'structure', id:'foundation', title:'기초 공사', folder:'기초공사', icon:'🧱', subcats: matStructSubcats()},
-  {cat:'structure', id:'frame', title:'골조 공사', folder:'골조공사', icon:'🏗️', subcats:[
+  {phase:'phase_structure', cat:'structure', id:'foundation', title:'기초 공사', folder:'기초공사', icon:'🧱', subcats: matStructSubcats()},
+  {phase:'phase_structure', cat:'structure', id:'frame', title:'골조 공사', folder:'골조공사', icon:'🏗️', subcats:[
     {id:'frame_light', title:'목조 · 경량목', folder:'목골공사', struct:'timber', substruct:'light'},
     {id:'frame_heavy', title:'목조 · 중목·공학목재', folder:'골조공사', struct:'timber', substruct:'heavy'},
     {id:'frame_rc', title:'RC', folder:'콘크리트공사', struct:'rc'},
     {id:'frame_steel', title:'철골', folder:'철골공사', struct:'steel'},
   ]},
-  {cat:'interior', id:'window', title:'창호 공사', folder:'창호공사', icon:'🪟', subcats: matStructSubcats()},
-  {cat:'mep', id:'hvac', title:'방통·난방 설비', folder:'난방설비', icon:'🔥', subcats: matStructSubcats()},
-  {cat:'exterior', id:'exterior', title:'외장 공사', folder:'외장공사', icon:'🏠', groupBy:'struct', structLocked:'common', subcatLabel:'마감재 (외벽)',
+  {phase:'phase_envelope', cat:'interior', id:'window', title:'창호 공사', folder:'창호공사', icon:'🪟', subcats: matStructSubcats()},
+  {phase:'phase_envelope', cat:'mep', id:'hvac', title:'방통·난방 설비', folder:'난방설비', icon:'🔥', subcats: matStructSubcats()},
+  {phase:'phase_envelope', cat:'exterior', id:'exterior', title:'외장 공사', folder:'외장공사', icon:'🏠', groupBy:'struct', structLocked:'common', subcatLabel:'마감재 (외벽)',
     parts:[
       {id:'ext_wall', title:'🧱 외벽', materials:true, folder:'외장공사'},
       {id:'ext_roof', title:'🏡 지붕', folder:'지붕공사'},
@@ -686,7 +698,7 @@ const MAT_CARDS = [
       {id:'ext_metal', title:'금속', folder:'외장공사'},
       {id:'ext_common', title:'공통·하지', folder:'외장공사'},
     ]},
-  {cat:'exterior', id:'insulation', title:'단열 공사', folder:'단열공사', icon:'🌡️', groupBy:'struct', subcatLabel:'자재 구분',
+  {phase:'phase_envelope', cat:'exterior', id:'insulation', title:'단열 공사', folder:'단열공사', icon:'🌡️', groupBy:'struct', subcatLabel:'자재 구분',
     subcats:[
       {id:'ins_insul', title:'인슐레이션', folder:'단열공사'},
       {id:'ins_pf', title:'PF보드', folder:'단열공사'},
@@ -695,16 +707,16 @@ const MAT_CARDS = [
       {id:'ins_xps', title:'XPS', folder:'단열공사'},
       {id:'ins_std', title:'등급·열관류율 기준', folder:'열관류율'},
     ]},
-  {cat:'interior', id:'interior', title:'내장·마감 공사', folder:'내장공사', icon:'🛋️', groupBy:'struct', subcatLabel:'세부 구분',
+  {phase:'phase_interior', cat:'interior', id:'interior', title:'내장·마감 공사', folder:'내장공사', icon:'🛋️', groupBy:'struct', subcatLabel:'세부 구분',
     subcats:[
       {id:'int_finish', title:'내장·내화·차음', folder:'내장공사'},
       {id:'int_paint', title:'도장·도배·필름', folder:'도장도배필름'},
       {id:'int_furn', title:'가구', folder:'가구공사'},
     ]},
-  {cat:'interior', id:'waterproof', title:'방수·타일', folder:'방수타일', icon:'💧', subcats: matStructSubcats()},
-  {cat:'structure', id:'Brick', title:'조적·석재 공사', folder:'조적공사시방', icon:'🏛️', subcats: matStructSubcats()},
-  {cat:'mep', id:'electric', title:'전기·통신·소방', folder:'전기통신소방', icon:'⚡', subcats: matStructSubcats()},
-  {cat:'mgmt', id:'ending', title:'준공·엔딩', folder:'엔딩', icon:'🏁', subcats:[
+  {phase:'phase_interior', cat:'interior', id:'waterproof', title:'방수·타일', folder:'방수타일', icon:'💧', subcats: matStructSubcats()},
+  {phase:'phase_interior', cat:'structure', id:'Brick', title:'조적·석재 공사', folder:'조적공사시방', icon:'🏛️', subcats: matStructSubcats()},
+  {phase:'phase_interior', cat:'mep', id:'electric', title:'전기·통신·소방', folder:'전기통신소방', icon:'⚡', subcats: matStructSubcats()},
+  {phase:'phase_closeout', cat:'mgmt', id:'ending', title:'준공·엔딩', folder:'엔딩', icon:'🏁', subcats:[
     {id:'struct_common', title:'공통', struct:'common', folder:'준공청소'},
     {id:'struct_timber', title:'목조', struct:'timber'},
     {id:'struct_rc',     title:'RC',   struct:'rc'},
@@ -833,7 +845,7 @@ function mat_refreshSubcat(){
 function mat_syncCurrent(){
   if(!mat_card) return;
   const card = mat_card;
-  const cur = {id:card.id, title:card.title, folder:card.folder, icon:card.icon, subcat:'', struct:'', substruct:'', part:'', groupBy:card.groupBy||'', needsSubcat:false};
+  const cur = {id:card.id, title:card.title, folder:card.folder, icon:card.icon, phase:card.phase||'', subcat:'', struct:'', substruct:'', part:'', groupBy:card.groupBy||'', needsSubcat:false};
   if(card.parts && card.parts.length){
     const partId = document.getElementById('mat-part').value;
     const part = card.parts.find(p=>p.id===partId) || card.parts[0];
@@ -859,7 +871,8 @@ function mat_syncCurrent(){
         cur.struct = document.getElementById('mat-struct').value || 'common';
         cur.needsSubcat = true;
       } else {
-        cur.struct = (o && o.dataset.struct) ? o.dataset.struct : '';
+        // L-1: 구조 구분이 없는 1단계 카드(교육·안전·현장관리·도면검토)도 신규 업로드 기본 struct는 'common'
+        cur.struct = (o && o.dataset.struct) ? o.dataset.struct : 'common';
         cur.substruct = (o && o.dataset.substruct) ? o.dataset.substruct : '';
         if(card.id === 'frame') cur.needsSubcat = true;
       }
@@ -897,6 +910,8 @@ function mat_showInfo(){
   if(!mat_current) return;
   document.getElementById('mat-info-id').textContent    = mat_current.id + (mat_current.isNew?' (신규)':'');
   document.getElementById('mat-info-title').textContent = mat_current.title;
+  const phEl = document.getElementById('mat-info-phase');
+  if(phEl) phEl.textContent = mat_current.phase ? (MAT_PHASE_LABELS[mat_current.phase] || mat_current.phase) : '—';
   const stEl = document.getElementById('mat-info-struct');
   if(stEl) stEl.textContent = mat_current.struct ? (matStructLabel(mat_current.struct) + (mat_current.substruct ? ' · ' + (mat_current.substruct==='light'?'경량목':'중목·공학목재') : '')) : '—';
   const ptEl = document.getElementById('mat-info-part');
