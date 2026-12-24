@@ -672,6 +672,23 @@ main{padding:22px 24px 64px;max-width:1480px;margin:0 auto;}
 .ir-gh .iname .n{font-size:12.5px;color:var(--text);line-height:1.5;white-space:normal;overflow:visible;text-overflow:clip;display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-weight:500;}
 .ir-gh .iname .d{font-size:11px;color:var(--text-muted);margin-top:2px;line-height:1.45;}
 .ir-gh .ibtns{display:flex;gap:5px;align-items:center;flex-shrink:0;}
+.ir-gh .iname .desc{font-size:10.5px;color:#64748b;margin-top:2px;line-height:1.5;}
+/* ── 하위 카테고리(세부 구분) 아코디언 ── */
+.sub-list{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px;}
+.sub-sec{border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden;}
+.sub-sec.is-open{border-color:#bfdbfe;}
+.sub-hd{display:flex;align-items:center;gap:7px;width:100%;box-sizing:border-box;margin:0;padding:8px 10px;background:var(--surface2);border:none;border-radius:0;font-family:inherit;font-size:12px;cursor:pointer;text-align:left;color:inherit;transition:background .15s;}
+.sub-hd:hover{background:var(--accent-tint);}
+.sub-sec.is-open .sub-hd{background:var(--accent-tint);}
+.sub-hd .s-ic{font-size:13px;line-height:1;flex-shrink:0;}
+.sub-hd .s-tt{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--navy);letter-spacing:-.01em;line-height:1.35;}
+.sub-hd .s-cnt{font-size:10px;font-weight:700;color:var(--accent);background:#fff;border:1px solid #bfdbfe;border-radius:5px;padding:1px 6px;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;}
+.sub-hd .s-cnt.zero{color:#94a3b8;border-color:var(--border);background:#fff;}
+.sub-hd .s-chv{font-size:10px;color:#64748b;transition:transform .18s;flex-shrink:0;transform:rotate(-90deg);line-height:1;}
+.sub-sec.is-open .sub-hd .s-chv{transform:rotate(0deg);}
+.sub-bd{display:none;padding:0 10px 4px;background:#fff;}
+.sub-sec.is-open .sub-bd{display:block;}
+.sub-empty{font-size:11px;color:#64748b;padding:10px 0 8px;text-align:center;background:var(--surface2);border-radius:6px;margin:6px 0;}
 .group-cnt{font-size:10px;color:var(--accent);font-weight:700;background:var(--accent-tint);border-radius:4px;padding:1px 5px;}
 .fdot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:middle;border:none;background:#cbd5e1;opacity:1;box-sizing:border-box;flex-shrink:0;}
 .fdot.on{background:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.16);}
@@ -843,6 +860,10 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
   .ir-gh .iname .n{font-size:12px;}
   .struct-badge{font-size:8.5px;padding:1px 4px;}
   .gh-file-btn{padding:5px 8px;font-size:10.5px;min-width:38px;}
+  .sub-hd{padding:7px 8px;gap:6px;}
+  .sub-hd .s-tt{font-size:11.5px;}
+  .sub-bd{padding:0 8px 3px;}
+  .ir-gh .iname .desc{font-size:10px;}
   #toast{font-size:12px;bottom:16px;max-width:90vw;white-space:normal;text-align:center;}
 }
 /* ── 모바일 필터: 한 줄 가로 스크롤 레일 (≤768px) ── */
@@ -1894,42 +1915,33 @@ const SHEET_META={
 const BASE_COUNTS={'도면검토':2,'토목공사':2,'기초공사':1,'골조공사':2,'내장공사':10,'외장공사':6,'단열공사':8,'금속공사':6,'지붕공사':5,'창호공사':6,'난방설비':4,'전기통신소방':7,'방수타일':5,'도장도배필름':2,'가구공사':1,'준공청소':1,'우천시 관리':1,'동절기관리':3,'보양관리':1,'열관류율':2,'현장관리':7,'안전관리':1,'자재폐기물':3,'패널티':3,'품질시험계획':2,'철도인접지역검토':1};
 
 let DATA=[
-  {"id": "education", "cat": "phase_common", "title": "소장 교육자료", "icon": "📚", "category": "mgmt", "struct": "common", "order": 1, "folder": "소장교육", "items": []},
-  {"id": "site", "cat": "phase_common", "title": "현장 관리", "icon": "🏢", "category": "mgmt", "struct": "common", "order": 2, "folder": "현장관리", "items": []},
-  {"id": "safetycard", "cat": "phase_common", "title": "안전 관리", "icon": "🦺", "category": "safety", "struct": "common", "order": 3, "folder": "안전관리", "items": []},
-  {"id": "safe", "cat": "phase_common", "title": "온열질환 예방 가이드", "icon": "🌡️", "category": "safety", "struct": "common", "order": 4, "folder": "온열질환 예방관리 자료", "items": []},
-  {"id": "rain", "cat": "phase_common", "title": "우천시 관리", "icon": "🌧️", "category": "mgmt", "struct": "common", "order": 5, "folder": "우천시 관리", "items": []},
-  {"id": "winter", "cat": "phase_common", "title": "동절기 관리", "icon": "❄️", "category": "mgmt", "struct": "common", "order": 6, "folder": "동절기관리", "items": []},
-  {"id": "protection", "cat": "phase_common", "title": "보양 관리", "icon": "🛡️", "category": "mgmt", "struct": "common", "order": 7, "folder": "보양관리", "items": []},
-  {"id": "material", "cat": "phase_common", "title": "자재·폐기물 관리", "icon": "📦", "category": "mgmt", "struct": "common", "order": 8, "folder": "자재폐기물", "items": []},
-  {"id": "penalty", "cat": "phase_common", "title": "패널티 기준", "icon": "⚠️", "category": "mgmt", "struct": "common", "order": 9, "folder": "패널티", "items": []},
-  {"id": "quality", "cat": "phase_common", "title": "품질시험계획", "icon": "✅", "category": "safety", "struct": "common", "order": 10, "folder": "품질시험계획", "items": []},
-  {"id": "railroad", "cat": "phase_common", "title": "철도인접지역 검토", "icon": "🚆", "category": "safety", "struct": "common", "order": 11, "folder": "철도인접지역검토", "items": []},
-  {"id": "disabled", "cat": "phase_common", "title": "장애인 설치기준 매뉴얼", "icon": "♿", "category": "mgmt", "struct": "common", "order": 12, "folder": "장애인설치기준매뉴얼", "items": []},
-  {"id": "design", "cat": "phase_common", "title": "도면 검토", "icon": "📐", "category": "design", "struct": "common", "order": 13, "folder": "도면검토", "items": []},
-  {"id": "civil", "cat": "phase_structure", "title": "토목 공사", "icon": "⛏️", "category": "structure", "struct": "common", "order": 14, "folder": "토목공사", "items": []},
-  {"id": "foundation", "cat": "phase_structure", "title": "기초 공사", "icon": "🧱", "category": "structure", "struct": "common", "order": 15, "folder": "기초공사", "items": []},
-  {"id": "frame", "cat": "phase_structure", "title": "목조 공사 (경량목)", "icon": "🪵", "category": "structure", "struct": "timber", "order": 16, "folder": "목골공사", "items": [], "substruct": "light"},
-  {"id": "heavy_timber", "cat": "phase_structure", "title": "중목·공학목재 공사", "icon": "🏗️", "category": "structure", "struct": "timber", "order": 17, "folder": "골조공사", "items": [], "substruct": "heavy"},
-  {"id": "Concrete", "cat": "phase_structure", "title": "RC(철근콘크리트) 공사", "icon": "🏢", "category": "structure", "struct": "rc", "order": 18, "folder": "콘크리트공사", "items": []},
-  {"id": "Steel", "cat": "phase_structure", "title": "철골 공사", "icon": "🔩", "category": "structure", "struct": "steel", "order": 19, "folder": "철골공사", "items": []},
-  {"id": "Brick", "cat": "phase_structure", "title": "조적·석재 공사", "icon": "🏛️", "category": "structure", "struct": "masonry", "order": 20, "folder": "조적공사시방", "items": []},
-  {"id": "roof", "cat": "phase_envelope", "title": "지붕 공사", "icon": "🏡", "category": "exterior", "struct": "common", "order": 21, "folder": "지붕공사", "items": []},
-  {"id": "exterior", "cat": "phase_envelope", "title": "외장 공사", "icon": "🏠", "category": "exterior", "struct": "common", "order": 22, "folder": "외장공사", "items": []},
-  {"id": "metal", "cat": "phase_envelope", "title": "금속 공사", "icon": "🔧", "category": "exterior", "struct": "common", "order": 23, "folder": "금속공사", "items": []},
-  {"id": "window", "cat": "phase_envelope", "title": "창호 공사", "icon": "🪟", "category": "interior", "struct": "common", "order": 24, "folder": "창호공사", "items": []},
-  {"id": "insulation", "cat": "phase_envelope", "title": "단열 공사", "icon": "🌡️", "category": "exterior", "struct": "common", "order": 25, "folder": "단열공사", "items": []},
-  {"id": "thermal", "cat": "phase_envelope", "title": "열관류율", "icon": "📊", "category": "safety", "struct": "common", "order": 26, "folder": "열관류율", "items": []},
-  {"id": "waterproof", "cat": "phase_envelope", "title": "방수·타일", "icon": "💧", "category": "interior", "struct": "common", "order": 27, "folder": "방수타일", "items": []},
-  {"id": "electric", "cat": "phase_interior", "title": "전기·통신·소방", "icon": "⚡", "category": "mep", "struct": "common", "order": 28, "folder": "전기통신소방", "items": []},
-  {"id": "hvac", "cat": "phase_interior", "title": "난방 설비·방통", "icon": "🔥", "category": "mep", "struct": "common", "order": 29, "folder": "난방설비", "items": []},
-  {"id": "interior", "cat": "phase_interior", "title": "내장 공사", "icon": "🛋️", "category": "interior", "struct": "common", "order": 30, "folder": "내장공사", "items": []},
-  {"id": "painting", "cat": "phase_interior", "title": "도장·도배·필름", "icon": "🎨", "category": "interior", "struct": "common", "order": 31, "folder": "도장도배필름", "items": []},
-  {"id": "furniture", "cat": "phase_interior", "title": "가구 공사", "icon": "🪑", "category": "interior", "struct": "common", "order": 32, "folder": "가구공사", "items": []},
-  {"id": "cleanup", "cat": "phase_closeout", "title": "준공 청소", "icon": "🧹", "category": "mgmt", "struct": "common", "order": 33, "folder": "준공청소", "items": []},
-  {"id": "Inspection", "cat": "phase_closeout", "title": "준공관련검토사항", "icon": "📋", "category": "design", "struct": "common", "order": 34, "folder": "준공관련", "items": []},
-  {"id": "certs", "cat": "phase_closeout", "title": "자재 인증서·성적서", "icon": "📜", "category": "mgmt", "struct": "common", "order": 35, "folder": "자재인증서", "items": []},
-  {"id": "ending", "cat": "phase_closeout", "title": "엔딩", "icon": "🏁", "category": "mgmt", "struct": "common", "order": 36, "folder": "엔딩", "items": []}
+  {"id": "education", "cat": "phase_common", "title": "소장 교육자료", "icon": "📚", "category": "mgmt", "struct": "common", "order": 1, "folder": "소장교육", "subcats": [{"id": "edu_guide", "icon": "📘", "title": "시공지침·기준", "desc": "더존하우징 시공지침서와 시방기준 변경안"}, {"id": "edu_monthly_gamri", "icon": "🎓", "title": "월별 소장교육 · 감리", "desc": "2026년 5월~12월 현장소장교육 감리 자료"}, {"id": "edu_monthly_gongmu", "icon": "🗂️", "title": "월별 소장교육 · 공무", "desc": "2026년 6월·7월·11월 현장소장교육 공무 자료"}, {"id": "edu_field", "icon": "🤝", "title": "현장관리·CS·밴드", "desc": "현장관리교육·CS 갈등관리·현장소장 밴드사진"}], "items": []},
+  {"id": "safetycard", "cat": "phase_common", "title": "안전 관리", "icon": "🦺", "category": "safety", "struct": "common", "order": 2, "folder": "안전관리", "subcats": [{"id": "safety_equip", "icon": "🛠️", "title": "현장 안전시설·장비", "desc": "테이블쏘 안전 가이드·윈치 설치기준·안전시설 설치방법 기준"}, {"id": "safety_edu", "icon": "🪖", "title": "교육·점검·사고사례", "desc": "안전사고사례·신입·고령자 안전관리 가이드·안전의식 개선교육·건축현장 안전관리 사항"}, {"id": "safety_health", "icon": "🩺", "title": "건강·계절 안전", "desc": "배치전건강검진·배치전검진 대상 병원·온열질환 예방 가이드"}], "items": []},
+  {"id": "site", "cat": "phase_common", "title": "현장 관리", "icon": "🏢", "category": "mgmt", "struct": "common", "order": 3, "folder": "현장관리", "subcats": [{"id": "site_admin", "icon": "🗂️", "title": "기본 행정·공정", "desc": "협력업체 리스트·통장/사업자 사본·허용오차 기준·필수체크사항·공사일보 업로드"}, {"id": "site_season", "icon": "🌦️", "title": "계절·기상 관리", "desc": "우천시 매뉴얼·동절기 공사관리요령·동절기 온도관리 기록지"}, {"id": "site_protect", "icon": "🛡️", "title": "보양·자재 관리", "desc": "마감재 보양방법 사진·자재관리요령"}, {"id": "site_quality", "icon": "✅", "title": "품질 관리", "desc": "품질관리 계획서·품질시험계획서 표지"}, {"id": "site_penalty", "icon": "⚠️", "title": "패널티 기준", "desc": "직영·관리·책임소장·업체 패널티 기준표"}], "items": []},
+  {"id": "design", "cat": "phase_common", "title": "도면 검토 (착공 전)", "icon": "📐", "category": "design", "struct": "common", "order": 4, "folder": "도면검토", "subcats": [{"id": "design_draw", "icon": "📐", "title": "도면 검토", "desc": "현장도면·건축물의 에너지절약 설계기준·단독주택 건설 신규규정"}, {"id": "design_rail", "icon": "🚆", "title": "철도인접지역 검토", "desc": "철도 인접지역 검토 자료 (등록 자료 준비중)"}, {"id": "design_disabled", "icon": "♿", "title": "장애인 설치기준 매뉴얼", "desc": "서울시 장애인 설치시설 매뉴얼·편의시설 설치 매뉴얼"}], "items": []},
+  {"id": "civil", "cat": "phase_structure", "title": "토목 공사", "icon": "⛏️", "category": "structure", "struct": "common", "order": 5, "folder": "토목공사", "items": []},
+  {"id": "foundation", "cat": "phase_structure", "title": "기초 공사", "icon": "🧱", "category": "structure", "struct": "common", "order": 6, "folder": "기초공사", "items": []},
+  {"id": "frame", "cat": "phase_structure", "title": "목조 공사 (경량목)", "icon": "🪵", "category": "structure", "struct": "timber", "order": 7, "folder": "목골공사", "items": [], "substruct": "light"},
+  {"id": "heavy_timber", "cat": "phase_structure", "title": "중목·공학목재 공사", "icon": "🏗️", "category": "structure", "struct": "timber", "order": 8, "folder": "골조공사", "items": [], "substruct": "heavy"},
+  {"id": "Concrete", "cat": "phase_structure", "title": "RC(철근콘크리트) 공사", "icon": "🏢", "category": "structure", "struct": "rc", "order": 9, "folder": "콘크리트공사", "items": []},
+  {"id": "Steel", "cat": "phase_structure", "title": "철골 공사", "icon": "🔩", "category": "structure", "struct": "steel", "order": 10, "folder": "철골공사", "items": []},
+  {"id": "Brick", "cat": "phase_structure", "title": "조적·석재 공사", "icon": "🏛️", "category": "structure", "struct": "masonry", "order": 11, "folder": "조적공사시방", "items": []},
+  {"id": "roof", "cat": "phase_envelope", "title": "지붕 공사", "icon": "🏡", "category": "exterior", "struct": "common", "order": 12, "folder": "지붕공사", "items": []},
+  {"id": "exterior", "cat": "phase_envelope", "title": "외장 공사", "icon": "🏠", "category": "exterior", "struct": "common", "order": 13, "folder": "외장공사", "items": []},
+  {"id": "metal", "cat": "phase_envelope", "title": "금속 공사", "icon": "🔧", "category": "exterior", "struct": "common", "order": 14, "folder": "금속공사", "items": []},
+  {"id": "window", "cat": "phase_envelope", "title": "창호 공사", "icon": "🪟", "category": "interior", "struct": "common", "order": 15, "folder": "창호공사", "items": []},
+  {"id": "insulation", "cat": "phase_envelope", "title": "단열 공사", "icon": "🌡️", "category": "exterior", "struct": "common", "order": 16, "folder": "단열공사", "items": []},
+  {"id": "thermal", "cat": "phase_envelope", "title": "열관류율", "icon": "📊", "category": "safety", "struct": "common", "order": 17, "folder": "열관류율", "items": []},
+  {"id": "waterproof", "cat": "phase_envelope", "title": "방수·타일", "icon": "💧", "category": "interior", "struct": "common", "order": 18, "folder": "방수타일", "items": []},
+  {"id": "electric", "cat": "phase_interior", "title": "전기·통신·소방", "icon": "⚡", "category": "mep", "struct": "common", "order": 19, "folder": "전기통신소방", "items": []},
+  {"id": "hvac", "cat": "phase_interior", "title": "난방 설비·방통", "icon": "🔥", "category": "mep", "struct": "common", "order": 20, "folder": "난방설비", "items": []},
+  {"id": "interior", "cat": "phase_interior", "title": "내장 공사", "icon": "🛋️", "category": "interior", "struct": "common", "order": 21, "folder": "내장공사", "items": []},
+  {"id": "painting", "cat": "phase_interior", "title": "도장·도배·필름", "icon": "🎨", "category": "interior", "struct": "common", "order": 22, "folder": "도장도배필름", "items": []},
+  {"id": "furniture", "cat": "phase_interior", "title": "가구 공사", "icon": "🪑", "category": "interior", "struct": "common", "order": 23, "folder": "가구공사", "items": []},
+  {"id": "cleanup", "cat": "phase_closeout", "title": "준공 청소", "icon": "🧹", "category": "mgmt", "struct": "common", "order": 24, "folder": "준공청소", "items": []},
+  {"id": "Inspection", "cat": "phase_closeout", "title": "준공관련검토사항", "icon": "📋", "category": "design", "struct": "common", "order": 25, "folder": "준공관련", "items": []},
+  {"id": "certs", "cat": "phase_closeout", "title": "자재 인증서·성적서", "icon": "📜", "category": "mgmt", "struct": "common", "order": 26, "folder": "자재인증서", "items": []},
+  {"id": "ending", "cat": "phase_closeout", "title": "엔딩", "icon": "🏁", "category": "mgmt", "struct": "common", "order": 27, "folder": "엔딩", "items": []}
 ];
 
 // ════════════════════════════════════════════════════════════════
@@ -1987,8 +1999,11 @@ let DATA=[
         substruct: p.substruct || '',
         order: p.order || 0,
         folder: p.folder || '',
+        subcats: (p.subcats || []).map(function(sc){
+          return { id: sc.id, icon: sc.icon || '', title: sc.title || '', desc: sc.desc || '' };
+        }),
         items: (p.items || []).map(function(it){
-          var r = { name: it.name, detail: it.detail || '' };
+          var r = { name: it.name, detail: it.detail || '', desc: it.desc || '', subcat: it.subcat || '' };
           if(it.isGh) r.isGh = true;
           return r;
         })
@@ -2069,7 +2084,7 @@ var CASE_MODE = {
   quality:      'manage', // ✅ 품질시험계획
   railroad:     'none',   // 🚆 철도인접지역 검토 — 법규 검토 전용
   disabled:     'none',   // ♿ 장애인 설치기준 매뉴얼 — 기준 매뉴얼 전용
-  design:       'manage', // 📐 도면 검토
+  design:       'manage', // 📐 도면 검토 (착공 전) — 도면 검토·철도인접지역·장애인 기준 매뉴얼 통합 카드
   civil:        'work',   // ⛏️ 토목 공사
   foundation:   'work',   // 🧱 기초 공사
   frame:        'work',   // 🪵 목조 공사 (경량목)
@@ -2127,10 +2142,22 @@ function hl(t,q){
   if(!q)return t;
   return t.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'),'<mark>$1</mark>');
 }
+function _escAttr(s){return String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 
 // ═══ RENDER ══════════════════════════════════════════════════════
 // ▼ 카드 접기 블록
 var __col=(function(){try{return new Set(JSON.parse(localStorage.getItem('sic_collapsed')||'[]'));}catch(e){return new Set();}})();
+// 하위 카테고리(세부 구분) 펼침 상태 — '카드ID:하위ID' → true/false (지정 전에는 첫 구분만 열림, 저장 안 함)
+var __subOpen={};
+document.addEventListener('click',function(e){
+  var hd=e.target.closest&&e.target.closest('.sub-hd[data-sub-toggle]');
+  if(!hd)return;
+  var sec=hd.closest('.sub-sec'); if(!sec)return;
+  var on=!sec.classList.contains('is-open');
+  sec.classList.toggle('is-open',on);
+  hd.setAttribute('aria-expanded',on?'true':'false');
+  __subOpen[sec.getAttribute('data-pid')+':'+sec.getAttribute('data-sub')]=on;
+});
 function __saveCol(){try{localStorage.setItem('sic_collapsed',JSON.stringify(Array.from(__col)));}catch(e){}}
 function foldAll(on){
   document.querySelectorAll('#grid .card').forEach(function(c){
@@ -2176,18 +2203,38 @@ function render(query=''){
   });
 
   // index.json 데이터 병합
+  // 2026-12-24: phase_common 하위 카테고리 개편 — 통합 카드(safetycard·site·design)가 흡수한
+  //   기존 개별 키(safe·rain·winter·protection·material·penalty·quality·railroad·disabled)의
+  //   항목도 아래 별칭으로 함께 읽어 하위 카테고리에 배치한다 (기존 업로드분·외부 키 호환).
   const ghIndex=window.__GH_INDEX__||{};
+  const LEGACY_INDEX={
+    safe:{to:'safetycard',subcat:'safety_health'},
+    rain:{to:'site',subcat:'site_season'},
+    winter:{to:'site',subcat:'site_season'},
+    protection:{to:'site',subcat:'site_protect'},
+    material:{to:'site',subcat:'site_protect'},
+    penalty:{to:'site',subcat:'site_penalty'},
+    quality:{to:'site',subcat:'site_quality'},
+    railroad:{to:'design',subcat:'design_rail'},
+    disabled:{to:'design',subcat:'design_disabled'}
+  };
   const finalData=merged.map(d=>{
-    const ghFiles=ghIndex[d.id]||[];
+    const ghFiles=[];
+    (ghIndex[d.id]||[]).forEach(f=>ghFiles.push({f:f,sub:f.subcat||''}));
+    Object.keys(LEGACY_INDEX).forEach(lk=>{
+      if(LEGACY_INDEX[lk].to!==d.id) return;
+      (ghIndex[lk]||[]).forEach(f=>ghFiles.push({f:f,sub:f.subcat||LEGACY_INDEX[lk].subcat}));
+    });
     if(!ghFiles.length) return d;
     const existNames=new Set(d.items.map(i=>i.name));
-    // addedAt·struct·substruct 필드 전달 (NEW 배지 / 구조 태그용)
+    // addedAt·struct·substruct·subcat·desc 필드 전달 (NEW 배지 / 구조 태그 / 하위 카테고리 / 상세 설명)
     const newItems=ghFiles
-      .filter(f=>!existNames.has(f.name))
-      .map((f,i)=>({name:f.name,detail:f.detail||'',ghUrl:GHBASE+f.file,isGh:true,addedAt:f.addedAt||'',struct:f.struct||'',substruct:f.substruct||'',_origIdx:d.items.length+i}));
+      .filter(x=>!existNames.has(x.f.name))
+      .map((x,i)=>{const f=x.f;return {name:f.name,detail:f.detail||'',desc:f.desc||'',ghUrl:GHBASE+f.file,isGh:true,addedAt:f.addedAt||'',struct:f.struct||'',substruct:f.substruct||'',subcat:f.subcat||x.sub||'',_origIdx:d.items.length+i};});
     const updatedItems=d.items.map(it=>{
-      const match=ghFiles.find(f=>f.name===it.name);
-      return match?{...it,ghUrl:GHBASE+match.file,addedAt:match.addedAt||'',struct:match.struct||it.struct||'',substruct:match.substruct||it.substruct||''}:it;
+      const match=ghFiles.find(x=>x.f.name===it.name);
+      const f=match&&match.f;
+      return f?{...it,ghUrl:GHBASE+f.file,addedAt:f.addedAt||'',struct:f.struct||it.struct||'',substruct:f.substruct||it.substruct||'',detail:f.detail||it.detail||'',desc:f.desc||it.desc||'',subcat:f.subcat||match.sub||it.subcat||''}:it;
     });
     return{...d,items:[...updatedItems,...newItems]};
   });
@@ -2210,7 +2257,9 @@ function render(query=''){
     }
     if(q){
       const titleHit=(d.title||'').toLowerCase().includes(q);
-      const vis=titleHit?base:base.filter(it=>it.name.toLowerCase().includes(q)||(it.detail&&it.detail.toLowerCase().includes(q)));
+      const scTitle={};
+      (d.subcats||[]).forEach(sc=>{ scTitle[sc.id]=String(sc.title||'').toLowerCase(); });
+      const vis=titleHit?base:base.filter(it=>it.name.toLowerCase().includes(q)||(it.detail&&it.detail.toLowerCase().includes(q))||(it.desc&&it.desc.toLowerCase().includes(q))||(it.subcat&&scTitle[it.subcat]&&scTitle[it.subcat].includes(q)));
       if(!vis.length) return;
       rendered.push({d:d,vis:vis});
       return;
@@ -2239,11 +2288,12 @@ function render(query=''){
 
     let connCount=0;
 
-    // "이름 (N)" 패턴 자동 그룹핑 (기존 로직 보존)
+    // "이름 (N)" 패턴 자동 그룹핑 (기존 로직 보존) — 하위 카테고리별 목록에도 같은 규칙 적용
     const _groupRe = /^(.+?)\s*\((\d+)\)\s*$/;
+    const buildRows=(list)=>{
     const _groups = {};
     const _ungrouped = [];
-    vis.forEach((item)=>{
+    list.forEach((item)=>{
       const m = item.name.match(_groupRe);
       if(m && item.ghUrl){
         const prefix = m[1].trim();
@@ -2264,7 +2314,7 @@ function render(query=''){
       }
     });
 
-    const rows=_ungrouped.map((slot)=>{
+    return _ungrouped.map((slot)=>{
       if(slot._groupKey){
         const g = _groups[slot._groupKey];
         const ext = extOf(g[0].ghUrl||g[0].name||'');
@@ -2324,10 +2374,43 @@ function render(query=''){
         <div class="iname">
           <div class="n"><span class="fdot${hasLink?' on':''}" title="${hasLink?'첨부파일 있음':'첨부파일 없음'}"></span>${hl(item.name,q)}${itemTagHtml(item,d)}${newBadge}</div>
           ${item.detail?`<div class="d">${hl(item.detail,q)}</div>`:''}
+          ${item.desc?`<div class="desc">${hl(item.desc,q)}</div>`:''}
         </div>
         <div class="ibtns">${hasLink?`<span class="fb ${fbClass}">${fbLabel}</span>`:''}${btns}</div>
       </div>`;
     }).join('');
+    };
+
+    // 하위 카테고리(세부 구분) 아코디언 — subcats 가 정의된 카드만
+    const subcats = Array.isArray(d.subcats) ? d.subcats : [];
+    let rows='';
+    if(subcats.length){
+      const bucket={};
+      const scIdSet={}; subcats.forEach(sc=>{ scIdSet[sc.id]=1; });
+      vis.forEach(it=>{ const k=(it.subcat&&scIdSet[it.subcat])?it.subcat:''; (bucket[k]=bucket[k]||[]).push(it); });
+      const secs=[];
+      subcats.forEach(sc=>{
+        const list=bucket[sc.id]||[];
+        if(q && !list.length) return; // 검색 중에는 일치 항목이 있는 구분만 표시
+        secs.push({id:sc.id,icon:sc.icon||'📂',title:sc.title||sc.id,desc:sc.desc||'',list:list});
+      });
+      if(bucket[''] && bucket[''].length) secs.push({id:'_etc',icon:'📎',title:'기타',desc:'세부 구분 미지정',list:bucket['']});
+      const firstOpen=(secs.find(s=>s.list.length>0)||secs[0]||{}).id;
+      rows='<div class="sub-list">'+secs.map(s=>{
+        const stKey=d.id+':'+s.id;
+        const isOpen=q?true:(Object.prototype.hasOwnProperty.call(__subOpen,stKey)?!!__subOpen[stKey]:s.id===firstOpen);
+        const cnt=s.list.length;
+        return `<section class="sub-sec${isOpen?' is-open':''}${cnt?'':' is-zero'}" data-pid="${d.id}" data-sub="${s.id}">`
+          +`<button type="button" class="sub-hd" data-sub-toggle="1" aria-expanded="${isOpen?'true':'false'}"${s.desc?` title="${_escAttr(s.desc)}"`:''}>`
+          +`<span class="s-ic">${s.icon}</span><span class="s-tt">${hl(s.title,q)}</span>`
+          +(cnt?`<span class="s-cnt">${cnt}건</span>`:`<span class="s-cnt zero">준비중</span>`)
+          +`<span class="s-chv">▾</span></button>`
+          +`<div class="sub-bd">${cnt?buildRows(s.list):'<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>'}</div>`
+          +`</section>`;
+      }).join('')+'</div>';
+    } else {
+      rows = buildRows(vis);
+    }
 
     const subBadge = d.substruct ? '<span class="struct-badge sb-'+d.substruct+'">'+((SUBSTRUCT_INFO[d.substruct]&&SUBSTRUCT_INFO[d.substruct].badge)||d.substruct)+'</span>' : '';
     const structBadge = '<span class="struct-badge sb-'+dStruct+'">'+((STRUCT_INFO[dStruct]&&STRUCT_INFO[dStruct].badge)||dStruct)+'</span>';
@@ -2341,7 +2424,7 @@ function render(query=''){
         <div class="ci2">${d.icon||'📄'}</div>
         <div class="ct-wrap">
           <div class="ct">${hl(d.title,q)} ${structBadge}${subBadge}</div>
-          <div class="cs">${phaseInfo.label}${hasAny?' · 자료 '+vis.length+'건':''}</div>
+          <div class="cs">${phaseInfo.label}${subcats.length?' · 세부 '+subcats.length+'구분':''}${hasAny?' · 자료 '+vis.length+'건':''}</div>
         </div>
         ${rightBadge}
         <div class="cchev">▾</div>
@@ -7155,9 +7238,15 @@ function _caseFileUrl(f){
   var rel = String(f||'').replace(/^\.?\/+/, '');
   try{ return new URL(rel, location.href).href; }catch(e){ return rel; }
 }
+// 2026-12-24: phase_common 통합 카드 별칭 — 통합 전 processId로 등록된 사례도 통합 카드 섹션에 표시
+var CASE_PROC_ALIAS = {
+  safe:'safetycard', rain:'site', winter:'site', protection:'site', material:'site',
+  penalty:'site', quality:'site', railroad:'design', disabled:'design'
+};
 function _caseNormalize(item, idx){
   if(!item || typeof item !== 'object') return null;
   var pid = String(item.processId||'').trim();
+  if(CASE_PROC_ALIAS[pid]) pid = CASE_PROC_ALIAS[pid];
   var type = item.type==='good' ? 'good' : (item.type==='caution' ? 'caution' : '');
   if(!pid || !type) return null;
   var file = String(item.file||'').trim();

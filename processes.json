@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22",
+  "version": "2026-12-24",
   "processes": [
     {
       "id": "education",
@@ -10,18 +10,33 @@
       "struct": "common",
       "folder": "소장교육",
       "order": 1,
-      "items": []
-    },
-    {
-      "id": "site",
-      "title": "현장 관리",
-      "icon": "🏢",
-      "category": "mgmt",
-      "cat": "phase_common",
-      "struct": "common",
-      "folder": "현장관리",
-      "order": 2,
-      "items": []
+      "items": [],
+      "subcats": [
+        {
+          "id": "edu_guide",
+          "icon": "📘",
+          "title": "시공지침·기준",
+          "desc": "더존하우징 시공지침서와 시방기준 변경안"
+        },
+        {
+          "id": "edu_monthly_gamri",
+          "icon": "🎓",
+          "title": "월별 소장교육 · 감리",
+          "desc": "2026년 5월~12월 현장소장교육 감리 자료"
+        },
+        {
+          "id": "edu_monthly_gongmu",
+          "icon": "🗂️",
+          "title": "월별 소장교육 · 공무",
+          "desc": "2026년 6월·7월·11월 현장소장교육 공무 자료"
+        },
+        {
+          "id": "edu_field",
+          "icon": "🤝",
+          "title": "현장관리·CS·밴드",
+          "desc": "현장관리교육·CS 갈등관리·현장소장 밴드사진"
+        }
+      ]
     },
     {
       "id": "safetycard",
@@ -31,118 +46,102 @@
       "cat": "phase_common",
       "struct": "common",
       "folder": "안전관리",
+      "order": 2,
+      "items": [],
+      "subcats": [
+        {
+          "id": "safety_equip",
+          "icon": "🛠️",
+          "title": "현장 안전시설·장비",
+          "desc": "테이블쏘 안전 가이드·윈치 설치기준·안전시설 설치방법 기준"
+        },
+        {
+          "id": "safety_edu",
+          "icon": "🪖",
+          "title": "교육·점검·사고사례",
+          "desc": "안전사고사례·신입·고령자 안전관리 가이드·안전의식 개선교육·건축현장 안전관리 사항"
+        },
+        {
+          "id": "safety_health",
+          "icon": "🩺",
+          "title": "건강·계절 안전",
+          "desc": "배치전건강검진·배치전검진 대상 병원·온열질환 예방 가이드"
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "title": "현장 관리",
+      "icon": "🏢",
+      "category": "mgmt",
+      "cat": "phase_common",
+      "struct": "common",
+      "folder": "현장관리",
       "order": 3,
-      "items": []
-    },
-    {
-      "id": "safe",
-      "title": "온열질환 예방 가이드",
-      "icon": "🌡️",
-      "category": "safety",
-      "cat": "phase_common",
-      "struct": "common",
-      "folder": "온열질환 예방관리 자료",
-      "order": 4,
-      "items": []
-    },
-    {
-      "id": "rain",
-      "title": "우천시 관리",
-      "icon": "🌧️",
-      "category": "mgmt",
-      "cat": "phase_common",
-      "struct": "common",
-      "folder": "우천시 관리",
-      "order": 5,
-      "items": []
-    },
-    {
-      "id": "winter",
-      "title": "동절기 관리",
-      "icon": "❄️",
-      "category": "mgmt",
-      "cat": "phase_common",
-      "struct": "common",
-      "folder": "동절기관리",
-      "order": 6,
-      "items": []
-    },
-    {
-      "id": "protection",
-      "title": "보양 관리",
-      "icon": "🛡️",
-      "category": "mgmt",
-      "cat": "phase_common",
-      "struct": "common",
-      "folder": "보양관리",
-      "order": 7,
-      "items": []
-    },
-    {
-      "id": "material",
-      "title": "자재·폐기물 관리",
-      "icon": "📦",
-      "category": "mgmt",
-      "cat": "phase_common",
-      "struct": "common",
-      "folder": "자재폐기물",
-      "order": 8,
-      "items": []
-    },
-    {
-      "id": "penalty",
-      "title": "패널티 기준",
-      "icon": "⚠️",
-      "category": "mgmt",
-      "cat": "phase_common",
-      "struct": "common",
-      "folder": "패널티",
-      "order": 9,
-      "items": []
-    },
-    {
-      "id": "quality",
-      "title": "품질시험계획",
-      "icon": "✅",
-      "category": "safety",
-      "cat": "phase_common",
-      "struct": "common",
-      "folder": "품질시험계획",
-      "order": 10,
-      "items": []
-    },
-    {
-      "id": "railroad",
-      "title": "철도인접지역 검토",
-      "icon": "🚆",
-      "category": "safety",
-      "cat": "phase_common",
-      "struct": "common",
-      "folder": "철도인접지역검토",
-      "order": 11,
-      "items": []
-    },
-    {
-      "id": "disabled",
-      "title": "장애인 설치기준 매뉴얼",
-      "icon": "♿",
-      "category": "mgmt",
-      "cat": "phase_common",
-      "struct": "common",
-      "folder": "장애인설치기준매뉴얼",
-      "order": 12,
-      "items": []
+      "items": [],
+      "subcats": [
+        {
+          "id": "site_admin",
+          "icon": "🗂️",
+          "title": "기본 행정·공정",
+          "desc": "협력업체 리스트·통장/사업자 사본·허용오차 기준·필수체크사항·공사일보 업로드"
+        },
+        {
+          "id": "site_season",
+          "icon": "🌦️",
+          "title": "계절·기상 관리",
+          "desc": "우천시 매뉴얼·동절기 공사관리요령·동절기 온도관리 기록지"
+        },
+        {
+          "id": "site_protect",
+          "icon": "🛡️",
+          "title": "보양·자재 관리",
+          "desc": "마감재 보양방법 사진·자재관리요령"
+        },
+        {
+          "id": "site_quality",
+          "icon": "✅",
+          "title": "품질 관리",
+          "desc": "품질관리 계획서·품질시험계획서 표지"
+        },
+        {
+          "id": "site_penalty",
+          "icon": "⚠️",
+          "title": "패널티 기준",
+          "desc": "직영·관리·책임소장·업체 패널티 기준표"
+        }
+      ]
     },
     {
       "id": "design",
-      "title": "도면 검토",
+      "title": "도면 검토 (착공 전)",
       "icon": "📐",
       "category": "design",
       "cat": "phase_common",
       "struct": "common",
       "folder": "도면검토",
-      "order": 13,
-      "items": []
+      "order": 4,
+      "items": [],
+      "subcats": [
+        {
+          "id": "design_draw",
+          "icon": "📐",
+          "title": "도면 검토",
+          "desc": "현장도면·건축물의 에너지절약 설계기준·단독주택 건설 신규규정"
+        },
+        {
+          "id": "design_rail",
+          "icon": "🚆",
+          "title": "철도인접지역 검토",
+          "desc": "철도 인접지역 검토 자료 (등록 자료 준비중)"
+        },
+        {
+          "id": "design_disabled",
+          "icon": "♿",
+          "title": "장애인 설치기준 매뉴얼",
+          "desc": "서울시 장애인 설치시설 매뉴얼·편의시설 설치 매뉴얼"
+        }
+      ]
     },
     {
       "id": "civil",
@@ -152,7 +151,7 @@
       "cat": "phase_structure",
       "struct": "common",
       "folder": "토목공사",
-      "order": 14,
+      "order": 5,
       "items": []
     },
     {
@@ -163,7 +162,7 @@
       "cat": "phase_structure",
       "struct": "common",
       "folder": "기초공사",
-      "order": 15,
+      "order": 6,
       "items": []
     },
     {
@@ -175,7 +174,7 @@
       "struct": "timber",
       "substruct": "light",
       "folder": "목골공사",
-      "order": 16,
+      "order": 7,
       "items": []
     },
     {
@@ -187,7 +186,7 @@
       "struct": "timber",
       "substruct": "heavy",
       "folder": "골조공사",
-      "order": 17,
+      "order": 8,
       "items": []
     },
     {
@@ -198,7 +197,7 @@
       "cat": "phase_structure",
       "struct": "rc",
       "folder": "콘크리트공사",
-      "order": 18,
+      "order": 9,
       "items": []
     },
     {
@@ -209,7 +208,7 @@
       "cat": "phase_structure",
       "struct": "steel",
       "folder": "철골공사",
-      "order": 19,
+      "order": 10,
       "items": []
     },
     {
@@ -220,7 +219,7 @@
       "cat": "phase_structure",
       "struct": "masonry",
       "folder": "조적공사시방",
-      "order": 20,
+      "order": 11,
       "items": []
     },
     {
@@ -231,7 +230,7 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "지붕공사",
-      "order": 21,
+      "order": 12,
       "items": []
     },
     {
@@ -242,7 +241,7 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "외장공사",
-      "order": 22,
+      "order": 13,
       "items": []
     },
     {
@@ -253,7 +252,7 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "금속공사",
-      "order": 23,
+      "order": 14,
       "items": []
     },
     {
@@ -264,7 +263,7 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "창호공사",
-      "order": 24,
+      "order": 15,
       "items": []
     },
     {
@@ -275,7 +274,7 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "단열공사",
-      "order": 25,
+      "order": 16,
       "items": []
     },
     {
@@ -286,7 +285,7 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "열관류율",
-      "order": 26,
+      "order": 17,
       "items": []
     },
     {
@@ -297,7 +296,7 @@
       "cat": "phase_envelope",
       "struct": "common",
       "folder": "방수타일",
-      "order": 27,
+      "order": 18,
       "items": []
     },
     {
@@ -308,7 +307,7 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "전기통신소방",
-      "order": 28,
+      "order": 19,
       "items": []
     },
     {
@@ -319,7 +318,7 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "난방설비",
-      "order": 29,
+      "order": 20,
       "items": []
     },
     {
@@ -330,7 +329,7 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "내장공사",
-      "order": 30,
+      "order": 21,
       "items": []
     },
     {
@@ -341,7 +340,7 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "도장도배필름",
-      "order": 31,
+      "order": 22,
       "items": []
     },
     {
@@ -352,7 +351,7 @@
       "cat": "phase_interior",
       "struct": "common",
       "folder": "가구공사",
-      "order": 32,
+      "order": 23,
       "items": []
     },
     {
@@ -363,7 +362,7 @@
       "cat": "phase_closeout",
       "struct": "common",
       "folder": "준공청소",
-      "order": 33,
+      "order": 24,
       "items": []
     },
     {
@@ -374,7 +373,7 @@
       "cat": "phase_closeout",
       "struct": "common",
       "folder": "준공관련",
-      "order": 34,
+      "order": 25,
       "items": []
     },
     {
@@ -385,7 +384,7 @@
       "cat": "phase_closeout",
       "struct": "common",
       "folder": "자재인증서",
-      "order": 35,
+      "order": 26,
       "items": []
     },
     {
@@ -396,7 +395,7 @@
       "cat": "phase_closeout",
       "struct": "common",
       "folder": "엔딩",
-      "order": 36,
+      "order": 27,
       "items": []
     }
   ]

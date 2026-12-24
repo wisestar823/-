@@ -580,10 +580,29 @@ loadSettings();
 // 다른 함수/변수와 충돌 없음. 다른 탭 영향 없음.
 // ════════════════════════════════════════════════════
 
-// sicgong.html DATA 배열에서 추출 (28개 공정)
+// sicgong.html DATA 배열에서 추출 (phase_common 하위 카테고리 개편 반영)
 const MAT_PROCESSES = [
-  // [카테고리ID, 공정ID, 한글명, 폴더명, 아이콘]
-  ['design',     'design',     '도면 검토',         '도면검토',         '📐'],
+  // ── 1단계 공통·착공전 (2026-12-24 하위 카테고리 개편) ──
+  // [카테고리ID, 공정ID(index.json 키), 옵션명, 폴더명(files/ 하위), 아이콘, 하위 카테고리(subcat)]
+  ['design',     'design',         '도면 검토 (착공 전) · 도면 검토',                '도면검토',           '📐', 'design_draw'],
+  ['design',     'design',         '도면 검토 (착공 전) · 철도인접지역 검토',        '철도인접지역검토',   '🚆', 'design_rail'],
+  ['design',     'design',         '도면 검토 (착공 전) · 장애인 설치기준 매뉴얼',   '장애인설치기준매뉴얼', '♿', 'design_disabled'],
+  ['safety',     'safetycard',     '안전 관리 · 현장 안전시설·장비',                '안전관리',           '🦺', 'safety_equip'],
+  ['safety',     'safetycard',     '안전 관리 · 교육·점검·사고사례',                 '안전관리',           '🦺', 'safety_edu'],
+  ['safety',     'safetycard',     '안전 관리 · 건강·계절 안전',                     '안전관리',           '🦺', 'safety_health'],
+  ['safety',     'safetycard',     '안전 관리 · 건강·계절 안전 (온열질환)',          '온열질환 예방관리 자료', '🌡️', 'safety_health'],
+  ['mgmt',       'education',      '소장 교육자료 · 시공지침·기준',                  '소장교육',           '📚', 'edu_guide'],
+  ['mgmt',       'education',      '소장 교육자료 · 월별 소장교육 (감리)',           '소장교육',           '📚', 'edu_monthly_gamri'],
+  ['mgmt',       'education',      '소장 교육자료 · 월별 소장교육 (공무)',           '소장교육',           '📚', 'edu_monthly_gongmu'],
+  ['mgmt',       'education',      '소장 교육자료 · 현장관리·CS·밴드',              '소장교육',           '📚', 'edu_field'],
+  ['mgmt',       'site',           '현장 관리 · 기본 행정·공정',                    '현장관리',           '🏢', 'site_admin'],
+  ['mgmt',       'site',           '현장 관리 · 계절·기상 관리 (우천시)',            '우천시 관리',        '🌧️', 'site_season'],
+  ['mgmt',       'site',           '현장 관리 · 계절·기상 관리 (동절기)',            '동절기관리',         '❄️', 'site_season'],
+  ['mgmt',       'site',           '현장 관리 · 보양·자재 관리 (보양)',              '보양관리',           '🛡️', 'site_protect'],
+  ['mgmt',       'site',           '현장 관리 · 보양·자재 관리 (자재)',              '자재폐기물',         '📦', 'site_protect'],
+  ['mgmt',       'site',           '현장 관리 · 품질 관리',                         '품질시험계획',       '✅', 'site_quality'],
+  ['mgmt',       'site',           '현장 관리 · 패널티 기준',                       '패널티',             '⚠️', 'site_penalty'],
+  // ── 2~5단계 (기존 유지) ──
   ['structure',  'civil',      '토목 공사',         '토목공사',         '⛏️'],
   ['structure',  'foundation', '기초 공사',         '기초공사',         '🧱'],
   ['structure',  'frame',      '골조 공사',         '골조공사',         '🏗️'],
@@ -599,17 +618,7 @@ const MAT_PROCESSES = [
   ['interior',   'painting',   '도장·도배·필름',     '도장도배필름',     '🎨'],
   ['interior',   'furniture',  '가구 공사',         '가구공사',         '🪑'],
   ['mgmt',       'cleanup',    '준공 청소',         '준공청소',         '🧹'],
-  ['mgmt',       'rain',       '우천시 관리',       '우천시 관리',      '🌧️'],
-  ['mgmt',       'winter',     '동절기 관리',       '동절기관리',       '❄️'],
-  ['mgmt',       'protection', '보양 관리',         '보양관리',         '🛡️'],
   ['safety',     'thermal',    '열관류율',         '열관류율',         '📊'],
-  ['mgmt',       'site',       '현장 관리',         '현장관리',         '🏢'],
-  ['safety',     'safetycard', '안전 관리',         '안전관리',         '🦺'],
-  ['mgmt',       'material',   '자재·폐기물 관리',   '자재폐기물',       '📦'],
-  ['mgmt',       'penalty',    '패널티 기준',       '패널티',           '⚠️'],
-  ['safety',     'quality',    '품질시험계획',     '품질시험계획',     '✅'],
-  ['safety',     'railroad',   '철도인접지역 검토', '철도인접지역검토', '🚆'],
-  ['mgmt',       'education',  '소장 교육자료',     '소장교육',         '📚'],
   ['mgmt',       'ending',     '엔딩',             '엔딩',             '🏁'],
 ];
 
@@ -619,7 +628,7 @@ const MAT_CAT_LABELS = {
 };
 
 // ── 상태 ──
-let mat_current = null;       // {id, title, folder} 현재 선택된 공정
+let mat_current = null;       // {id, title, folder, subcat} 현재 선택된 공정 (subcat = phase_common 하위 카테고리)
 let mat_files   = [];         // 처리된 파일 목록
 let mat_pdfBusy = false;      // PDF 자동 압축 진행 중 여부
 let mat_pdfGen  = 0;          // 선택 변경 시 이전 압축 작업 무효화 토큰
@@ -637,9 +646,11 @@ function mat_initDropdown(){
     og.label = MAT_CAT_LABELS[catId] || catId;
     items.forEach(p=>{
       const opt = document.createElement('option');
-      opt.value = p[1];
+      opt.value = p[1] + '|' + p[3] + '|' + (p[5] || '');   // 같은 공정ID에 하위 구분이 여럿 → 옵션 값 고유화
+      opt.dataset.pid = p[1];
       opt.dataset.title = p[2];
       opt.dataset.folder = p[3];
+      opt.dataset.subcat = p[5] || '';
       opt.textContent = p[4] + ' ' + p[2];
       og.appendChild(opt);
     });
@@ -679,9 +690,10 @@ function mat_onProcessChange(){
   // 일반 공정
   const opt = sel.options[sel.selectedIndex];
   mat_current = {
-    id: v,
+    id: opt.dataset.pid || v,
     title: opt.dataset.title,
     folder: opt.dataset.folder,
+    subcat: opt.dataset.subcat || '',
   };
   mat_showInfo();
 }
@@ -1157,11 +1169,13 @@ async function mat_uploadAll(){
         } else {
           entryName = finalName.replace(/\.[^.]+$/,'');  // 확장자 제외
         }
-        newEntries.push({
+        const newEntry = {
           name: entryName,
           detail: userDetail || '',
           file: mat_current.folder + '/' + finalName,
-        });
+        };
+        if(mat_current.subcat) newEntry.subcat = mat_current.subcat;  // 하위 카테고리(세부 구분)
+        newEntries.push(newEntry);
         results.push({name:finalName, ok:true});
       }catch(e){
         results.push({name:it.finalName, ok:false, err:e.message});
