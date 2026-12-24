@@ -332,6 +332,7 @@
       "order": 9,
       "items": [],
       "groupBy": "struct",
+      "partFirst": true,
       "parts": [
         {
           "id": "ext_wall",

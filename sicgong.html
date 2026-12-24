@@ -1972,7 +1972,7 @@ let DATA=[
   {"id": "frame", "cat": "phase_structure", "title": "골조 공사", "icon": "🏗️", "category": "structure", "struct": "common", "order": 6, "folder": "골조공사", "subcats": [{"id": "frame_light", "icon": "🪵", "title": "목조 · 경량목", "desc": "경량목구조 골조 공사 자료", "struct": "timber", "substruct": "light"}, {"id": "frame_heavy", "icon": "🏗️", "title": "목조 · 중목·공학목재", "desc": "중목·공학목재(세르파 등) 골조 공사 자료", "struct": "timber", "substruct": "heavy"}, {"id": "frame_rc", "icon": "🏢", "title": "RC", "desc": "철근콘크리트 골조 공사 자료", "struct": "rc"}, {"id": "frame_steel", "icon": "🔩", "title": "철골", "desc": "철골 구조 골조 공사 자료", "struct": "steel"}], "items": []},
   {"id": "window", "cat": "phase_envelope", "title": "창호 공사", "icon": "🪟", "category": "interior", "struct": "common", "order": 7, "folder": "창호공사", "subcats": [{"id": "struct_common", "icon": "📎", "title": "공통", "desc": "특정 공법에 귀속되지 않는 공통 자료", "struct": "common"}, {"id": "struct_timber", "icon": "🪵", "title": "목조", "desc": "목조 공법 전용 자료", "struct": "timber"}, {"id": "struct_rc", "icon": "🏢", "title": "RC", "desc": "RC(철근콘크리트) 공법 전용 자료", "struct": "rc"}, {"id": "struct_steel", "icon": "🔩", "title": "철골", "desc": "철골 공법 전용 자료", "struct": "steel"}], "items": []},
   {"id": "hvac", "cat": "phase_interior", "title": "방통·난방 설비", "icon": "🔥", "category": "mep", "struct": "common", "order": 8, "folder": "난방설비", "subcats": [{"id": "struct_common", "icon": "📎", "title": "공통", "desc": "특정 공법에 귀속되지 않는 공통 자료", "struct": "common"}, {"id": "struct_timber", "icon": "🪵", "title": "목조", "desc": "목조 공법 전용 자료", "struct": "timber"}, {"id": "struct_rc", "icon": "🏢", "title": "RC", "desc": "RC(철근콘크리트) 공법 전용 자료", "struct": "rc"}, {"id": "struct_steel", "icon": "🔩", "title": "철골", "desc": "철골 공법 전용 자료", "struct": "steel"}], "items": []},
-  {"id": "exterior", "cat": "phase_envelope", "title": "외장 공사", "icon": "🏠", "category": "exterior", "struct": "common", "order": 9, "folder": "외장공사", "groupBy": "struct", "parts": [{"id": "ext_wall", "icon": "🧱", "title": "외벽", "desc": "외벽 마감재별 시공 자료", "materials": true}, {"id": "ext_roof", "icon": "🏡", "title": "지붕", "desc": "기와·징크·후레싱·물받이 등 지붕 공사 자료"}, {"id": "ext_eave", "icon": "🏠", "title": "처마", "desc": "소핏·페이시아·처마 마감 (등록 자료 준비중)"}], "subcats": [{"id": "ext_stucco", "icon": "🏠", "title": "스터코", "desc": "메시미장 등 스터코 외벽 마감"}, {"id": "ext_ceramic_siding", "icon": "🧱", "title": "세라믹사이딩", "desc": "세라믹사이딩 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_brick", "icon": "🧱", "title": "파벽돌", "desc": "파벽돌 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_stone", "icon": "🪨", "title": "석재", "desc": "석재 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_slab", "icon": "⬜", "title": "박판타일", "desc": "빅슬랩 등 박판타일 외벽 마감"}, {"id": "ext_ceramic_tile", "icon": "◼️", "title": "세라믹타일", "desc": "세라믹타일 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_wood", "icon": "🪵", "title": "합성목재", "desc": "합성목재 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_metal", "icon": "🔧", "title": "금속", "desc": "금속 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_common", "icon": "📎", "title": "공통·하지", "desc": "구조 공통 외벽·하지 작업"}], "items": []},
+  {"id": "exterior", "cat": "phase_envelope", "title": "외장 공사", "icon": "🏠", "category": "exterior", "struct": "common", "order": 9, "folder": "외장공사", "groupBy": "struct", "partFirst": true, "parts": [{"id": "ext_wall", "icon": "🧱", "title": "외벽", "desc": "외벽 마감재별 시공 자료", "materials": true}, {"id": "ext_roof", "icon": "🏡", "title": "지붕", "desc": "기와·징크·후레싱·물받이 등 지붕 공사 자료"}, {"id": "ext_eave", "icon": "🏠", "title": "처마", "desc": "소핏·페이시아·처마 마감 (등록 자료 준비중)"}], "subcats": [{"id": "ext_stucco", "icon": "🏠", "title": "스터코", "desc": "메시미장 등 스터코 외벽 마감"}, {"id": "ext_ceramic_siding", "icon": "🧱", "title": "세라믹사이딩", "desc": "세라믹사이딩 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_brick", "icon": "🧱", "title": "파벽돌", "desc": "파벽돌 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_stone", "icon": "🪨", "title": "석재", "desc": "석재 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_slab", "icon": "⬜", "title": "박판타일", "desc": "빅슬랩 등 박판타일 외벽 마감"}, {"id": "ext_ceramic_tile", "icon": "◼️", "title": "세라믹타일", "desc": "세라믹타일 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_wood", "icon": "🪵", "title": "합성목재", "desc": "합성목재 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_metal", "icon": "🔧", "title": "금속", "desc": "금속 외벽 마감 (등록 자료 준비중)"}, {"id": "ext_common", "icon": "📎", "title": "공통·하지", "desc": "구조 공통 외벽·하지 작업"}], "items": []},
   {"id": "insulation", "cat": "phase_envelope", "title": "단열 공사", "icon": "🌡️", "category": "exterior", "struct": "common", "order": 10, "folder": "단열공사", "groupBy": "struct", "subcats": [{"id": "ins_insul", "icon": "🌡️", "title": "인슐레이션", "desc": "R7 내단열 시방·시공사례"}, {"id": "ins_pf", "icon": "🧊", "title": "PF보드", "desc": "PF보드 프라이머·화스너 시공 기준"}, {"id": "ins_pu", "icon": "🧫", "title": "우레탄보드", "desc": "우레탄보드 단열 (등록 자료 준비중)"}, {"id": "ins_eps", "icon": "⚪", "title": "EPS", "desc": "EPS 단열 (등록 자료 준비중)"}, {"id": "ins_xps", "icon": "🔷", "title": "XPS", "desc": "XPS 단열 (등록 자료 준비중)"}, {"id": "ins_std", "icon": "📊", "title": "등급·열관류율 기준", "desc": "단열재 등급 표기법 변경·위치별/지역별 열관류율표"}], "items": []},
   {"id": "interior", "cat": "phase_interior", "title": "내장·마감 공사", "icon": "🛋️", "category": "interior", "struct": "common", "order": 11, "folder": "내장공사", "groupBy": "struct", "subcats": [{"id": "int_finish", "icon": "🛋️", "title": "내장·내화·차음", "desc": "내장 마감·목공사·내화·차음구조 인정 자료"}, {"id": "int_paint", "icon": "🎨", "title": "도장·도배·필름", "desc": "도장·도배·필름 마감 시방"}, {"id": "int_furn", "icon": "🪑", "title": "가구", "desc": "주방·수납 가구 공사·AS 자료"}], "items": []},
   {"id": "waterproof", "cat": "phase_envelope", "title": "방수·타일", "icon": "💧", "category": "interior", "struct": "common", "order": 12, "folder": "방수타일", "subcats": [{"id": "struct_common", "icon": "📎", "title": "공통", "desc": "특정 공법에 귀속되지 않는 공통 자료", "struct": "common"}, {"id": "struct_timber", "icon": "🪵", "title": "목조", "desc": "목조 공법 전용 자료", "struct": "timber"}, {"id": "struct_rc", "icon": "🏢", "title": "RC", "desc": "RC(철근콘크리트) 공법 전용 자료", "struct": "rc"}, {"id": "struct_steel", "icon": "🔩", "title": "철골", "desc": "철골 공법 전용 자료", "struct": "steel"}], "items": []},
@@ -2037,6 +2037,7 @@ let DATA=[
         order: p.order || 0,
         folder: p.folder || '',
         groupBy: p.groupBy || '',
+        partFirst: !!p.partFirst,
         parts: (p.parts || []).map(function(x){
           return { id: x.id, icon: x.icon || '', title: x.title || '', desc: x.desc || '', materials: !!x.materials };
         }),
@@ -2517,7 +2518,53 @@ function render(query=''){
         +`${cntHtml}<span class="s-chv">▾</span></button>`
         +`<div class="sub-bd">${opt.body||''}</div></section>`;
     };
-    if(groupByStruct && subcats.length){
+    const partFirst = groupByStruct && !!d.partFirst && parts.length > 0;
+    if(partFirst){
+      // 2026-12-25: 외장 공사 — 1단계 부위(외벽/지붕/처마) → 공통(구조 구분 없음) → 마감재(외벽만)
+      const scIdSet={}; subcats.forEach(sc=>{ scIdSet[sc.id]=1; });
+      const buildMats=function(structId, partId, slist, firstPath){
+        const mb={};
+        slist.forEach(it=>{ const k=(it.subcat&&scIdSet[it.subcat])?it.subcat:''; (mb[k]=mb[k]||[]).push(it); });
+        const secs=[];
+        subcats.forEach(sc=>{
+          const list=mb[sc.id]||[];
+          if((q || activeStruct!=='all') && !list.length) return; // 검색·공법 필터 중에는 일치 항목이 있는 구분만 표시
+          secs.push({id:sc.id, icon:sc.icon||'📂', title:sc.title||sc.id, desc:sc.desc||'', list:list});
+        });
+        if(mb[''] && mb[''].length) secs.push({id:'_etc', icon:'📎', title:'기타', desc:'세부 구분 미지정', list:mb['']});
+        const firstMat=(secs.find(s=>s.list.length>0)||secs[0]||{}).id;
+        return '<div class="sub-list mat-list">'+secs.map(s=>{
+          const key=d.id+'|'+structId+'|'+(partId||'mat')+'|'+s.id;
+          return _mkSec({cls:'mat-sec', key:key, sub:s.id, grp:structId, part:partId||'', open:_isOpenKey(key, firstPath && s.id===firstMat),
+            icon:s.icon, title:s.title, desc:s.desc, cnt:s.list.length, hdCls:'mat-hd',
+            body: s.list.length ? buildRows(s.list) : '<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>'});
+        }).join('')+'</div>';
+      };
+      const nePart=(parts.find(p=>vis.some(it=>(it.part||parts[0].id)===p.id))||parts[0]||{}).id;
+      rows='<div class="sub-list part-list">'+parts.map(part=>{
+        const plist=vis.filter(it=>(it.part||parts[0].id)===part.id);
+        if((q || activeStruct!=='all') && !plist.length) return '';
+        const pKey=d.id+'|part|'+part.id;
+        const pFirst=(part.id===nePart);
+        const byStructP={};
+        plist.forEach(it=>{ const s=itemStructOf(it,d); (byStructP[s]=byStructP[s]||[]).push(it); });
+        // 구조별(목조/RC/철골) 구분 없이 '공통' 하나로 묶는다 — 자료가 있는 공통 그룹만 표시
+        const sgroups=STRUCT_GROUP_DEF.filter(g=>structVisible(g.id) && (byStructP[g.id]||[]).length>0);
+        if(!sgroups.length) sgroups.push(STRUCT_GROUP_DEF[0]);
+        const pbody='<div class="sub-list struct-list">'+sgroups.map((g,gi)=>{
+          const slist=byStructP[g.id]||[];
+          const gKey=pKey+'|'+g.id;
+          const gFirst=pFirst && gi===0;
+          let gbody;
+          if(part.materials) gbody=buildMats(g.id, part.id, slist, gFirst);
+          else gbody = slist.length ? buildRows(slist) : '<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>';
+          return _mkSec({cls:'struct-grp '+g.cls, key:gKey, sub:'grp:'+g.id, grp:g.id, part:part.id, open:_isOpenKey(gKey, gFirst),
+            icon:g.icon, title:g.title, desc:STRUCT_INFO[g.id]?STRUCT_INFO[g.id].label:'', cnt:slist.length, hdCls:'grp-hd', body:gbody});
+        }).join('')+'</div>';
+        return _mkSec({cls:'part-sec', key:pKey, sub:'part:'+part.id, part:part.id, open:_isOpenKey(pKey, pFirst),
+          icon:part.icon||'📂', title:part.title||part.id, desc:part.desc||'', cnt:plist.length, hdCls:'part-hd', body:pbody});
+      }).join('')+'</div>';
+    } else if(groupByStruct && subcats.length){
       const scIdSet={}; subcats.forEach(sc=>{ scIdSet[sc.id]=1; });
       const byStruct={};
       STRUCT_GROUP_DEF.forEach(g=>{ byStruct[g.id]=[]; });
@@ -2606,7 +2653,7 @@ function render(query=''){
         <div class="ci2">${d.icon||'📄'}</div>
         <div class="ct-wrap">
           <div class="ct">${hl(d.title,q)} ${structBadge}${subBadge}</div>
-          <div class="cs">${phaseInfo.label}${groupByStruct ? (' · 공법 4' + (parts.length?' × 부위 '+parts.length+' × 마감재 ':' × 세부 ') + subcats.length+'구분') : (subcats.length?' · 세부 '+subcats.length+'구분':'')}${hasAny?' · 자료 '+vis.length+'건':''}</div>
+          <div class="cs">${phaseInfo.label}${(groupByStruct && d.partFirst && parts.length) ? (' · 부위 '+parts.length+' × 공통 × 마감재 '+subcats.length+'구분') : (groupByStruct ? (' · 공법 4' + (parts.length?' × 부위 '+parts.length+' × 마감재 ':' × 세부 ') + subcats.length+'구분') : (subcats.length?' · 세부 '+subcats.length+'구분':''))}${hasAny?' · 자료 '+vis.length+'건':''}</div>
         </div>
         ${rightBadge}
         <div class="cchev">▾</div>

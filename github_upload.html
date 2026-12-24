@@ -212,6 +212,7 @@ input:focus{border-color:var(--blue);}
         <option value="rc">🏢 RC</option>
         <option value="steel">🔩 철골</option>
       </select>
+      <div id="mat-struct-note" style="display:none;font-size:10px;color:var(--soft);margin-top:4px;line-height:1.5;">외장 공사는 구조 구분 없이 <b>공통</b>으로 등록됩니다. (외벽 · 지붕 · 처마)</div>
     </div>
 
     <!-- 부위 선택 — 외장 공사: 외벽 / 지붕 / 처마 -->
@@ -668,7 +669,7 @@ const MAT_CARDS = [
   ]},
   {cat:'interior', id:'window', title:'창호 공사', folder:'창호공사', icon:'🪟', subcats: matStructSubcats()},
   {cat:'mep', id:'hvac', title:'방통·난방 설비', folder:'난방설비', icon:'🔥', subcats: matStructSubcats()},
-  {cat:'exterior', id:'exterior', title:'외장 공사', folder:'외장공사', icon:'🏠', groupBy:'struct', subcatLabel:'마감재 (외벽)',
+  {cat:'exterior', id:'exterior', title:'외장 공사', folder:'외장공사', icon:'🏠', groupBy:'struct', structLocked:'common', subcatLabel:'마감재 (외벽)',
     parts:[
       {id:'ext_wall', title:'🧱 외벽', materials:true, folder:'외장공사'},
       {id:'ext_roof', title:'🏡 지붕', folder:'지붕공사'},
@@ -762,7 +763,11 @@ function mat_onProcessChange(){
     const st = document.getElementById('mat-struct');
     st.innerHTML = '';
     MAT_STRUCT_OPTS.forEach(o=>{ const op=document.createElement('option'); op.value=o.id; op.textContent=o.title; st.appendChild(op); });
-    st.value = 'common';
+    st.disabled = false;
+    st.value = card.structLocked || 'common';
+    st.disabled = !!card.structLocked;
+    const sn = document.getElementById('mat-struct-note');
+    if(sn) sn.style.display = card.structLocked ? 'block' : 'none';
     document.getElementById('mat-struct-wrap').style.display = 'block';
   }
   // 부위 선택 — 외장 공사(외벽 / 지붕 / 처마)
@@ -842,7 +847,7 @@ function mat_syncCurrent(){
       cur.needsSubcat = true;
       if(sco && sco.dataset.folder) cur.folder = sco.dataset.folder;
     }
-    cur.struct = document.getElementById('mat-struct').value || '';
+    cur.struct = card.structLocked || document.getElementById('mat-struct').value || '';
   } else if(card.subcats && card.subcats.length){
     const scWrap = document.getElementById('mat-subcat-wrap');
     const scSel = document.getElementById('mat-subcat');

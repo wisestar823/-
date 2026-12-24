@@ -976,7 +976,7 @@
       "detail": "살라만더 박판타일 · RC 각관 하지",
       "file": "외장공사/빅슬랩 RC 각관 하지 시방서(2024-07-01).pdf",
       "addedAt": "2026-11-25",
-      "struct": "rc",
+      "struct": "common",
       "subcat": "ext_slab",
       "part": "ext_wall"
     },
@@ -985,7 +985,7 @@
       "detail": "상세도 · RC 참고용",
       "file": "외장공사/빅슬랩 타일 시공 디테일_참고용(RC).pdf",
       "addedAt": "2026-11-25",
-      "struct": "rc",
+      "struct": "common",
       "subcat": "ext_slab",
       "part": "ext_wall"
     },
@@ -994,7 +994,7 @@
       "detail": "사진자료",
       "file": "외장공사/Screenshot_20260624_123153_BAND.jpg",
       "addedAt": "2026-06-24",
-      "struct": "timber",
+      "struct": "common",
       "subcat": "ext_common",
       "part": "ext_wall"
     },
