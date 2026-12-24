@@ -167,6 +167,13 @@
       "items": [],
       "subcats": [
         {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        },
+        {
           "id": "struct_timber",
           "icon": "🪵",
           "title": "목조",
@@ -186,13 +193,6 @@
           "title": "철골",
           "desc": "철골 공법 전용 자료",
           "struct": "steel"
-        },
-        {
-          "id": "struct_common",
-          "icon": "📎",
-          "title": "공통",
-          "desc": "특정 공법에 귀속되지 않는 공통 자료",
-          "struct": "common"
         }
       ]
     },
@@ -251,6 +251,13 @@
       "items": [],
       "subcats": [
         {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        },
+        {
           "id": "struct_timber",
           "icon": "🪵",
           "title": "목조",
@@ -270,13 +277,6 @@
           "title": "철골",
           "desc": "철골 공법 전용 자료",
           "struct": "steel"
-        },
-        {
-          "id": "struct_common",
-          "icon": "📎",
-          "title": "공통",
-          "desc": "특정 공법에 귀속되지 않는 공통 자료",
-          "struct": "common"
         }
       ]
     },
@@ -292,6 +292,13 @@
       "items": [],
       "subcats": [
         {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        },
+        {
           "id": "struct_timber",
           "icon": "🪵",
           "title": "목조",
@@ -311,13 +318,6 @@
           "title": "철골",
           "desc": "철골 공법 전용 자료",
           "struct": "steel"
-        },
-        {
-          "id": "struct_common",
-          "icon": "📎",
-          "title": "공통",
-          "desc": "특정 공법에 귀속되지 않는 공통 자료",
-          "struct": "common"
         }
       ]
     },
@@ -504,6 +504,13 @@
       "items": [],
       "subcats": [
         {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        },
+        {
           "id": "struct_timber",
           "icon": "🪵",
           "title": "목조",
@@ -523,13 +530,6 @@
           "title": "철골",
           "desc": "철골 공법 전용 자료",
           "struct": "steel"
-        },
-        {
-          "id": "struct_common",
-          "icon": "📎",
-          "title": "공통",
-          "desc": "특정 공법에 귀속되지 않는 공통 자료",
-          "struct": "common"
         }
       ]
     },
@@ -545,6 +545,13 @@
       "items": [],
       "subcats": [
         {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        },
+        {
           "id": "struct_timber",
           "icon": "🪵",
           "title": "목조",
@@ -564,13 +571,6 @@
           "title": "철골",
           "desc": "철골 공법 전용 자료",
           "struct": "steel"
-        },
-        {
-          "id": "struct_common",
-          "icon": "📎",
-          "title": "공통",
-          "desc": "특정 공법에 귀속되지 않는 공통 자료",
-          "struct": "common"
         }
       ]
     },
@@ -586,6 +586,13 @@
       "items": [],
       "subcats": [
         {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        },
+        {
           "id": "struct_timber",
           "icon": "🪵",
           "title": "목조",
@@ -605,13 +612,6 @@
           "title": "철골",
           "desc": "철골 공법 전용 자료",
           "struct": "steel"
-        },
-        {
-          "id": "struct_common",
-          "icon": "📎",
-          "title": "공통",
-          "desc": "특정 공법에 귀속되지 않는 공통 자료",
-          "struct": "common"
         }
       ]
     },
@@ -627,6 +627,13 @@
       "items": [],
       "subcats": [
         {
+          "id": "struct_common",
+          "icon": "📎",
+          "title": "공통",
+          "desc": "특정 공법에 귀속되지 않는 공통 자료",
+          "struct": "common"
+        },
+        {
           "id": "struct_timber",
           "icon": "🪵",
           "title": "목조",
@@ -646,13 +653,6 @@
           "title": "철골",
           "desc": "철골 공법 전용 자료",
           "struct": "steel"
-        },
-        {
-          "id": "struct_common",
-          "icon": "📎",
-          "title": "공통",
-          "desc": "특정 공법에 귀속되지 않는 공통 자료",
-          "struct": "common"
         }
       ]
     }

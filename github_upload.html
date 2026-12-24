@@ -205,12 +205,12 @@ input:focus{border-color:var(--blue);}
 
     <!-- 구조(공법) 선택 — 외장·단열·내장·마감 등 groupBy:'struct' 카드 -->
     <div id="mat-struct-wrap" style="display:none;">
-      <label>구조 (공법) — 목조 / RC / 철골 / 공통</label>
+      <label>구조 (공법) — 공통 / 목조 / RC / 철골</label>
       <select id="mat-struct" onchange="mat_onStructChange()">
+        <option value="common" selected>📎 공통</option>
         <option value="timber">🪵 목조</option>
         <option value="rc">🏢 RC</option>
         <option value="steel">🔩 철골</option>
-        <option value="common" selected>📎 공통</option>
       </select>
     </div>
 
@@ -616,21 +616,21 @@ loadSettings();
 // ════════════════════════════════════════════════════
 
 // sicgong.html processes.json v3 기준 (2026-12-24) — 시공 순서 15카드
-//   · 전 시공 공정 공법(목조 / RC / 철골 / 공통) 구분
+//   · 전 시공 공정 공법(공통 / 목조 / RC / 철골) 구분 — 공통 최상단
 //   · 외장: 공법 → 부위(외벽 / 지붕 / 처마) → (외벽만) 마감재 9구분
 //   · 단열: 공법 → 자재 6구분 / 내장·마감: 공법 → 세부 3구분
 const MAT_STRUCT_OPTS = [
+  {id:'common', title:'📎 공통'},
   {id:'timber', title:'🪵 목조'},
   {id:'rc',     title:'🏢 RC'},
   {id:'steel',  title:'🔩 철골'},
-  {id:'common', title:'📎 공통'},
 ];
 function matStructSubcats(){
   return [
+    {id:'struct_common', title:'공통', struct:'common'},
     {id:'struct_timber', title:'목조', struct:'timber'},
     {id:'struct_rc',     title:'RC',   struct:'rc'},
     {id:'struct_steel',  title:'철골', struct:'steel'},
-    {id:'struct_common', title:'공통', struct:'common'},
   ];
 }
 const MAT_CARDS = [
@@ -704,10 +704,10 @@ const MAT_CARDS = [
   {cat:'structure', id:'Brick', title:'조적·석재 공사', folder:'조적공사시방', icon:'🏛️', subcats: matStructSubcats()},
   {cat:'mep', id:'electric', title:'전기·통신·소방', folder:'전기통신소방', icon:'⚡', subcats: matStructSubcats()},
   {cat:'mgmt', id:'ending', title:'준공·엔딩', folder:'엔딩', icon:'🏁', subcats:[
+    {id:'struct_common', title:'공통', struct:'common', folder:'준공청소'},
     {id:'struct_timber', title:'목조', struct:'timber'},
     {id:'struct_rc',     title:'RC',   struct:'rc'},
     {id:'struct_steel',  title:'철골', struct:'steel'},
-    {id:'struct_common', title:'공통', struct:'common', folder:'준공청소'},
   ]},
 ];
 // 15카드 수·순서 확인 (sicgong.html processes.json order 01~15 와 동일)
