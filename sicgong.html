@@ -2198,7 +2198,7 @@ function _escAttr(s){return String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&
 // ═══ RENDER ══════════════════════════════════════════════════════
 // ▼ 카드 접기 블록
 var __col=(function(){try{return new Set(JSON.parse(localStorage.getItem('sic_collapsed')||'[]'));}catch(e){return new Set();}})();
-// 하위 카테고리(세부 구분) 펼침 상태 — '카드ID:하위ID' → true/false (지정 전에는 첫 구분만 열림, 저장 안 함)
+// 하위 카테고리(세부 구분) 펼침 상태 — '카드ID:하위ID' → true/false (지정 전에는 모두 닫힘, 저장 안 함)
 var __subOpen={};
 function __saveCol(){try{localStorage.setItem('sic_collapsed',JSON.stringify(Array.from(__col)));}catch(e){}}
 function foldAll(on){
@@ -2562,7 +2562,8 @@ function render(query=''){
     let rows='';
     // 2026-12-25: 자료 0건(준비중) 구분·공법 그룹·부위는 기본 화면에서 숨기고 카드 요약에 '빈 구분 N개 숨김'으로만 표시
     let hiddenEmpty=0; const hiddenNames=[];
-    const _isOpenKey = function(key, dflt){ return q ? true : (Object.prototype.hasOwnProperty.call(__subOpen, key) ? !!__subOpen[key] : dflt); };
+    // 2026-12-25: 카드를 열었을 때 하위 카테고리는 모두 닫힌 상태가 기본 (검색 중 자동 펼침은 유지)
+    const _isOpenKey = function(key){ return q ? true : !!__subOpen[key]; };
     const _mkSec = function(opt){
       const cnt=opt.cnt;
       const cntHtml = (cnt==null) ? '' : (cnt ? `<span class="s-cnt">${cnt}건</span>` : `<span class="s-cnt zero">준비중</span>`);
@@ -2577,7 +2578,7 @@ function render(query=''){
       // 2026-12-25: 외장 공사 — 1단계 부위(외벽/지붕/처마) → 바로 마감재(외벽) / 자료(지붕) / 준비중(처마)
       //   중간 '공통' 래퍼 없음(자료 struct는 common 유지, 상단 공법 필터·공통 자료 포함과 호환)
       const scIdSet={}; subcats.forEach(sc=>{ scIdSet[sc.id]=1; });
-      const buildMats=function(partId, slist, firstPath){
+      const buildMats=function(partId, slist){
         const mb={};
         slist.forEach(it=>{ const k=(it.subcat&&scIdSet[it.subcat])?it.subcat:''; (mb[k]=mb[k]||[]).push(it); });
         const secs=[];
@@ -2587,24 +2588,21 @@ function render(query=''){
           secs.push({id:sc.id, icon:sc.icon||'📂', title:sc.title||sc.id, desc:sc.desc||'', list:list});
         });
         if(mb[''] && mb[''].length) secs.push({id:'_etc', icon:'📎', title:'기타', desc:'세부 구분 미지정', list:mb['']});
-        const firstMat=(secs.find(s=>s.list.length>0)||secs[0]||{}).id;
         return '<div class="sub-list mat-list">'+secs.map(s=>{
           const key=d.id+'|'+(partId||'mat')+'|'+s.id;
-          return _mkSec({cls:'mat-sec', key:key, sub:s.id, grp:'common', part:partId||'', open:_isOpenKey(key, firstPath && s.id===firstMat),
+          return _mkSec({cls:'mat-sec', key:key, sub:s.id, grp:'common', part:partId||'', open:_isOpenKey(key),
             icon:s.icon, title:s.title, desc:s.desc, cnt:s.list.length, hdCls:'mat-hd',
             body: s.list.length ? buildRows(s.list) : '<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>'});
         }).join('')+'</div>';
       };
-      const nePart=(parts.find(p=>vis.some(it=>(it.part||parts[0].id)===p.id))||parts[0]||{}).id;
       rows='<div class="sub-list part-list">'+parts.map(part=>{
         const plist=vis.filter(it=>(it.part||parts[0].id)===part.id);
         if(!plist.length){ hiddenEmpty++; hiddenNames.push(part.title||part.id); return ''; } // 0건 부위(처마 등)는 기본 숨김
         const pKey=d.id+'|part|'+part.id;
-        const pFirst=(part.id===nePart);
         let pbody;
-        if(part.materials) pbody=buildMats(part.id, plist, pFirst);
+        if(part.materials) pbody=buildMats(part.id, plist);
         else pbody = plist.length ? buildRows(plist) : '<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>';
-        return _mkSec({cls:'part-sec', key:pKey, sub:'part:'+part.id, part:part.id, open:_isOpenKey(pKey, pFirst),
+        return _mkSec({cls:'part-sec', key:pKey, sub:'part:'+part.id, part:part.id, open:_isOpenKey(pKey),
           icon:part.icon||'📂', title:part.title||part.id, desc:part.desc||'', cnt:plist.length, hdCls:'part-hd', body:pbody});
       }).join('')+'</div>';
     } else if(groupByStruct && subcats.length){
@@ -2617,8 +2615,7 @@ function render(query=''){
       const groupsAll=STRUCT_GROUP_DEF.filter(g=>structVisible(g.id));
       groupsAll.forEach(g=>{ if(!(byStruct[g.id]||[]).length){ hiddenEmpty++; hiddenNames.push(g.title); } });
       const groups=groupsAll.filter(g=>(byStruct[g.id]||[]).length>0);
-      const firstNEGroup=(groups.find(g=>(byStruct[g.id]||[]).length>0)||{}).id;
-      const buildMats=function(structId, partId, slist, firstPath){
+      const buildMats=function(structId, partId, slist){
         const mb={};
         slist.forEach(it=>{ const k=(it.subcat&&scIdSet[it.subcat])?it.subcat:''; (mb[k]=mb[k]||[]).push(it); });
         const secs=[];
@@ -2628,36 +2625,32 @@ function render(query=''){
           secs.push({id:sc.id, icon:sc.icon||'📂', title:sc.title||sc.id, desc:sc.desc||'', list:list});
         });
         if(mb[''] && mb[''].length) secs.push({id:'_etc', icon:'📎', title:'기타', desc:'세부 구분 미지정', list:mb['']});
-        const firstMat=(secs.find(s=>s.list.length>0)||secs[0]||{}).id;
         return '<div class="sub-list mat-list">'+secs.map(s=>{
           const key=d.id+'|'+structId+'|'+(partId||'mat')+'|'+s.id;
-          return _mkSec({cls:'mat-sec', key:key, sub:s.id, grp:structId, part:partId||'', open:_isOpenKey(key, firstPath && s.id===firstMat),
+          return _mkSec({cls:'mat-sec', key:key, sub:s.id, grp:structId, part:partId||'', open:_isOpenKey(key),
             icon:s.icon, title:s.title, desc:s.desc, cnt:s.list.length, hdCls:'mat-hd',
             body: s.list.length ? buildRows(s.list) : '<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>'});
         }).join('')+'</div>';
       };
       rows='<div class="sub-list struct-list">'+groups.map(g=>{
         const slist=byStruct[g.id]||[];
-        const gFirst=(g.id===firstNEGroup);
         const gKey=d.id+'|'+g.id;
         let body;
         if(parts.length){
-          const nePart=(parts.find(p=>slist.some(it=>(it.part||parts[0].id)===p.id))||{}).id;
           body='<div class="sub-list part-list">'+parts.map(part=>{
             const plist=slist.filter(it=>(it.part||parts[0].id)===part.id);
             if(!plist.length){ hiddenEmpty++; hiddenNames.push(part.title||part.id); return ''; }
             const pKey=gKey+'|part|'+part.id;
-            const pFirst=(part.id===nePart); // 그룹을 열면 첫 항목 있는 부위·마감재가 먼저 열림
             let pbody;
-            if(part.materials) pbody=buildMats(g.id, part.id, plist, pFirst);
+            if(part.materials) pbody=buildMats(g.id, part.id, plist);
             else pbody = plist.length ? buildRows(plist) : '<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>';
-            return _mkSec({cls:'part-sec', key:pKey, sub:'part:'+part.id, part:part.id, open:_isOpenKey(pKey, pFirst),
+            return _mkSec({cls:'part-sec', key:pKey, sub:'part:'+part.id, part:part.id, open:_isOpenKey(pKey),
               icon:part.icon||'📂', title:part.title||part.id, desc:part.desc||'', cnt:plist.length, hdCls:'part-hd', body:pbody});
           }).join('')+'</div>';
         } else {
-          body=buildMats(g.id, '', slist, true);
+          body=buildMats(g.id, '', slist);
         }
-        return _mkSec({cls:'struct-grp '+g.cls, key:gKey, sub:'grp:'+g.id, grp:g.id, open:_isOpenKey(gKey, gFirst),
+        return _mkSec({cls:'struct-grp '+g.cls, key:gKey, sub:'grp:'+g.id, grp:g.id, open:_isOpenKey(gKey),
           icon:g.icon, title:g.title, desc:STRUCT_INFO[g.id]?STRUCT_INFO[g.id].label:'', cnt:slist.length, hdCls:'grp-hd', body:body});
       }).join('')+'</div>';
     } else if(subcats.length){
@@ -2675,10 +2668,9 @@ function render(query=''){
         secs.push({id:sc.id,icon:sc.icon||'📂',title:sc.title||sc.id,desc:sc.desc||'',list:list});
       });
       if(bucket[''] && bucket[''].length) secs.push({id:'_etc',icon:'📎',title:'기타',desc:'세부 구분 미지정',list:bucket['']});
-      const firstOpen=(secs.find(s=>s.list.length>0)||secs[0]||{}).id;
       rows='<div class="sub-list">'+secs.map(s=>{
         const key=d.id+':'+s.id;
-        return _mkSec({cls:'', key:key, sub:s.id, open:_isOpenKey(key, s.id===firstOpen),
+        return _mkSec({cls:'', key:key, sub:s.id, open:_isOpenKey(key),
           icon:s.icon, title:s.title, desc:s.desc, cnt:s.list.length,
           body: s.list.length ? buildRows(s.list) : '<div class="sub-empty">등록된 자료가 없습니다 · 자료 준비중</div>'});
       }).join('')+'</div>';
