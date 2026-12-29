@@ -936,6 +936,24 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
   .kcsc-go-tx{display:none;}
   .kcsc-ar{font-size:15px;}
 }
+/* ── 공정별 공식 참고링크 배너(슬림 바) — 대상 공정 카드 바로 위 ── */
+.ref-top{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;}
+.card-unit{display:flex;flex-direction:column;gap:8px;min-width:0;animation:fadeUp .22s ease both;}
+.card-unit > .card{flex:1 0 auto;animation:none;}
+.ref-wrap{display:flex;flex-direction:column;gap:8px;}
+.ref-bar{display:flex;align-items:center;gap:9px;min-height:46px;padding:7px 9px 7px 10px;background:#f8fbff;border:1px solid #bfdbfe;border-radius:10px;color:#0f1f38;text-decoration:none;position:relative;transition:background .15s,border-color .15s,box-shadow .15s;touch-action:manipulation;}
+.ref-bar:hover,.ref-bar:active{background:#eff6ff;border-color:#60a5fa;box-shadow:var(--shadow-sm);}
+.ref-ic{width:28px;height:28px;flex-shrink:0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;background:#e0ecff;border:1px solid #bfdbfe;}
+.ref-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px;}
+.ref-tt{font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#0f1f38;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ref-tt em{font-style:normal;color:#1d4ed8;font-weight:700;font-size:11.5px;}
+.ref-ds{font-size:10.5px;font-weight:500;color:#64748b;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ref-ar{width:26px;height:26px;flex-shrink:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;line-height:1;color:#1d4ed8;background:#fff;border:1px solid #bfdbfe;}
+@media(max-width:480px){
+  .ref-bar{gap:8px;padding:6px 8px 6px 9px;}
+  .ref-tt{font-size:12px;}
+  .ref-ds{font-size:10px;}
+}
 /* ── 모바일 필터: 한 줄 가로 스크롤 레일 (≤768px) ── */
 @media(max-width:768px){
   .filter-panel{padding:12px;gap:10px;border-radius:10px;margin-bottom:12px;}
@@ -2471,18 +2489,38 @@ function render(query=''){
   }
   noR.style.display='none';
 
-  // 국가건설기준센터(KCSC) 연결 배너 — '소장 교육자료' 카드 바로 위 (검색 중에는 숨김)
-  const kcscBanner=(!q && rendered.length && rendered[0].d.id==='education')
-    ? `<a class="kcsc-banner" href="https://www.kcsc.re.kr" target="_blank" rel="noopener noreferrer" aria-label="국가건설기준센터 KCSC — 설계기준 KDS · 표준시방서 KCS · 전문시방서 바로가기 (새 창에서 열기)">
-        <span class="kcsc-ic" aria-hidden="true">🏛️</span>
-        <span class="kcsc-tx">
-          <span class="kcsc-tt">국가건설기준센터 <em>(KCSC)</em></span>
-          <span class="kcsc-ds">설계기준(KDS) · 표준시방서(KCS) · 전문시방서 바로가기</span>
-        </span>
-        <span class="kcsc-go"><span class="kcsc-go-tx">바로가기</span><span class="kcsc-ar" aria-hidden="true">↗</span></span>
-      </a>`
-    : '';
-  grid.innerHTML=kcscBanner+rendered.map((entry,idx)=>{
+  // 공식 참고링크 배너 — 대상 공정 카드 바로 위 (검색 중에는 숨김 · 같은 창에서 이동해 뒤로가기로 시방앱 복귀)
+  const REF_LINKS={
+    safetycard:[
+      {href:'https://www.csi.go.kr',icon:'🛡️',name:'건설공사 안전관리 종합정보망',code:'CSI',desc:'안전관리계획서 · 건설사고 사례집 · 6시간 신고'}
+    ]
+  };
+  const refBarHtml=function(it,extraCls){
+    const label=(it.name+(it.code?' ('+it.code+')':'')+' — '+it.desc+' (공식 사이트로 이동)');
+    return `<a class="ref-bar${extraCls?' '+extraCls:''}" href="${it.href}" rel="noopener noreferrer" aria-label="${label}">`
+      +`<span class="ref-ic" aria-hidden="true">${it.icon}</span>`
+      +`<span class="ref-tx"><span class="ref-tt">${it.name}${it.code?` <em>(${it.code})</em>`:''}</span><span class="ref-ds">${it.desc}</span></span>`
+      +`<span class="ref-ar" aria-hidden="true">↗</span></a>`;
+  };
+  // 01 소장 교육자료: KCSC 히어로 배너 (그리드 전체 폭, 카드 바로 위)
+  const refHeroHtml=function(){
+    if(q) return '';
+    return `<div class="ref-top">`
+      +`<a class="kcsc-banner" href="https://www.kcsc.re.kr" rel="noopener noreferrer" aria-label="국가건설기준센터 KCSC — 설계기준 KDS · 표준시방서 KCS · 전문시방서 바로가기 (공식 사이트로 이동)">`
+      +`<span class="kcsc-ic" aria-hidden="true">🏛️</span>`
+      +`<span class="kcsc-tx"><span class="kcsc-tt">국가건설기준센터 <em>(KCSC)</em></span><span class="kcsc-ds">설계기준(KDS) · 표준시방서(KCS) · 전문시방서 바로가기</span></span>`
+      +`<span class="kcsc-go"><span class="kcsc-go-tx">바로가기</span><span class="kcsc-ar" aria-hidden="true">↗</span></span>`
+      +`</a>`
+      +`</div>`;
+  };
+  // 나머지 공정: 슬림 참고 바 — 해당 카드 바로 위(같은 칸 안)
+  const refBarsHtml=function(id){
+    if(q) return '';
+    const cfg=REF_LINKS[id];
+    if(!cfg) return '';
+    return `<div class="ref-wrap" role="group" aria-label="공식 참고링크">`+cfg.map(it=>refBarHtml(it,'')).join('')+`</div>`;
+  };
+  grid.innerHTML=rendered.map((entry,idx)=>{
     const d=entry.d;
     const vis=entry.vis;
     const hasAny=d.items.length>0;
@@ -2718,7 +2756,7 @@ function render(query=''){
       : `<span class="cfs-empty">자료 준비중</span>`;
     const emptyNote = hiddenEmpty ? ` · <span class="empty-note" title="준비중(자료 0건)이라 숨긴 구분: ${_escAttr(hiddenNames.join(', '))}">빈 구분 ${hiddenEmpty}개 숨김</span>` : '';
 
-    return `<div class="card p-${d.cat||'phase_common'}${connCount>0?' has-files':''}${!hasAny?' is-empty':''}${(!q && __col.has(d.id))?' collapsed':''}" style="animation-delay:${Math.min(idx,20)*18}ms" data-cid="${d.id}" data-phase="${d.cat||''}" data-struct="${dStruct}">
+    const cardHtml=`<div class="card p-${d.cat||'phase_common'}${connCount>0?' has-files':''}${!hasAny?' is-empty':''}${(!q && __col.has(d.id))?' collapsed':''}" style="animation-delay:${Math.min(idx,20)*18}ms" data-cid="${d.id}" data-phase="${d.cat||''}" data-struct="${dStruct}">
       <div class="ch" data-tg="1">
         <div class="cnum">${numMap[d.id]||''}</div>
         <div class="ci2">${d.icon||'📄'}</div>
@@ -2731,6 +2769,8 @@ function render(query=''){
       </div>
       <div class="cbody">${rows||'<div class="item-empty">등록된 자료가 없습니다 · 자료 준비중</div>'}${caseSectionHtml(d)}</div>
     </div>`;
+    if(d.id==='education') return refHeroHtml()+`<div class="card-unit">${cardHtml}</div>`;
+    return `<div class="card-unit">${refBarsHtml(d.id)}${cardHtml}</div>`;
   }).join('');
 }
 
@@ -7943,16 +7983,19 @@ if(location.protocol==='file:'){
     blk();
   });
   window.addEventListener('focus', function(){
-    scheduleUnblk(300);
+    cancelUnblk(); unblk();
   });
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){
       if(window._allowSystemDialog) return;
       blk();
     } else {
-      scheduleUnblk(800);
+      scheduleUnblk(150);
     }
   });
+  // 외부 참고링크로 같은 창 이동 후 뒤로가기(bfcache 복귀 포함) 시 블랙아웃이 남지 않도록 해제
+  window.addEventListener('pagehide', function(){ cancelUnblk(); unblk(); });
+  window.addEventListener('pageshow', function(){ cancelUnblk(); unblk(); setTimeout(unblk, 150); });
   window.addEventListener('beforeprint', function(){
     if(window._allowSystemDialog) return; // 공식 사진대지/뷰어 인쇄 플로우 제외
     blk();
