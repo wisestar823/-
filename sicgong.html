@@ -2491,9 +2491,11 @@ function render(query=''){
 
   // 공식 참고링크 배너 — 대상 공정 카드 바로 위 (검색 중에는 숨김 · 같은 창에서 이동해 뒤로가기로 시방앱 복귀)
   const REF_LINKS={
-    safetycard:[
-      {href:'https://www.csi.go.kr',icon:'🛡️',name:'건설공사 안전관리 종합정보망',code:'CSI',desc:'안전관리계획서 · 건설사고 사례집 · 6시간 신고'}
-    ]
+  };
+  // 공식 히어로 배너(KCSC · CSI) — '01 소장 교육자료'·'02 안전 관리' 카드 바로 위, KCSC와 동일 스타일
+  const REF_HERO={
+    education:{href:'https://www.kcsc.re.kr',icon:'🏛️',name:'국가건설기준센터',code:'KCSC',desc:'설계기준(KDS) · 표준시방서(KCS) · 전문시방서 바로가기'},
+    safetycard:{href:'https://www.csi.go.kr',icon:'🛡️',name:'건설공사 안전관리 종합정보망',code:'CSI',desc:'안전관리계획서 · 건설사고 사례집 · 6시간 신고'}
   };
   const refBarHtml=function(it,extraCls){
     const label=(it.name+(it.code?' ('+it.code+')':'')+' — '+it.desc+' (공식 사이트로 이동)');
@@ -2502,13 +2504,14 @@ function render(query=''){
       +`<span class="ref-tx"><span class="ref-tt">${it.name}${it.code?` <em>(${it.code})</em>`:''}</span><span class="ref-ds">${it.desc}</span></span>`
       +`<span class="ref-ar" aria-hidden="true">↗</span></a>`;
   };
-  // 01 소장 교육자료: KCSC 히어로 배너 (그리드 전체 폭, 카드 바로 위)
-  const refHeroHtml=function(){
+  // 공식 히어로 배너 (그리드 전체 폭, 카드 바로 위)
+  const refHeroHtml=function(it){
     if(q) return '';
+    const label=it.name+' '+it.code+' — '+it.desc+' (공식 사이트로 이동)';
     return `<div class="ref-top">`
-      +`<a class="kcsc-banner" href="https://www.kcsc.re.kr" rel="noopener noreferrer" aria-label="국가건설기준센터 KCSC — 설계기준 KDS · 표준시방서 KCS · 전문시방서 바로가기 (공식 사이트로 이동)">`
-      +`<span class="kcsc-ic" aria-hidden="true">🏛️</span>`
-      +`<span class="kcsc-tx"><span class="kcsc-tt">국가건설기준센터 <em>(KCSC)</em></span><span class="kcsc-ds">설계기준(KDS) · 표준시방서(KCS) · 전문시방서 바로가기</span></span>`
+      +`<a class="kcsc-banner" href="${it.href}" rel="noopener noreferrer" aria-label="${label}">`
+      +`<span class="kcsc-ic" aria-hidden="true">${it.icon}</span>`
+      +`<span class="kcsc-tx"><span class="kcsc-tt">${it.name} <em>(${it.code})</em></span><span class="kcsc-ds">${it.desc}</span></span>`
       +`<span class="kcsc-go"><span class="kcsc-go-tx">바로가기</span><span class="kcsc-ar" aria-hidden="true">↗</span></span>`
       +`</a>`
       +`</div>`;
@@ -2769,7 +2772,7 @@ function render(query=''){
       </div>
       <div class="cbody">${rows||'<div class="item-empty">등록된 자료가 없습니다 · 자료 준비중</div>'}${caseSectionHtml(d)}</div>
     </div>`;
-    if(d.id==='education') return refHeroHtml()+`<div class="card-unit">${cardHtml}</div>`;
+    if(REF_HERO[d.id]) return refHeroHtml(REF_HERO[d.id])+`<div class="card-unit">${cardHtml}</div>`;
     return `<div class="card-unit">${refBarsHtml(d.id)}${cardHtml}</div>`;
   }).join('');
 }
