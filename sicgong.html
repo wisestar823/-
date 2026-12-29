@@ -916,6 +916,26 @@ mark{background:#fef08a;color:#713f12;border-radius:2px;padding:0 1px;}
   .ir-gh .iname .desc{font-size:12px;}
   #toast{font-size:12px;bottom:16px;max-width:90vw;white-space:normal;text-align:center;}
 }
+/* ── 국가건설기준센터(KCSC) 외부 연결 배너 — '소장 교육자료' 카드 바로 위 ── */
+.kcsc-banner{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:15px 16px;background:linear-gradient(120deg,#0f1f38 0%,#16294a 58%,#1b3a78 100%);border:1px solid #16294a;border-radius:12px;box-shadow:var(--shadow-sm);color:#fff;text-decoration:none;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s;animation:fadeUp .22s ease both;}
+.kcsc-banner::after{content:'';position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.28),transparent 70%);pointer-events:none;}
+.kcsc-banner:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);border-color:#1d4ed8;}
+.kcsc-ic{width:44px;height:44px;flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:21px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);position:relative;z-index:1;}
+.kcsc-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;position:relative;z-index:1;}
+.kcsc-tt{font-size:15px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.3;}
+.kcsc-tt em{font-style:normal;color:#93c5fd;font-weight:700;font-size:13px;}
+.kcsc-ds{font-size:11.5px;font-weight:500;color:#cbd5e1;line-height:1.45;word-break:keep-all;}
+.kcsc-go{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;background:#fff;color:#0f1f38;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:800;white-space:nowrap;position:relative;z-index:1;}
+.kcsc-ar{font-size:13px;line-height:1;color:#1d4ed8;font-weight:800;}
+@media(max-width:480px){
+  .kcsc-banner{gap:10px;padding:13px;}
+  .kcsc-ic{width:38px;height:38px;font-size:18px;border-radius:9px;}
+  .kcsc-tt{font-size:14px;}
+  .kcsc-ds{font-size:10.5px;}
+  .kcsc-go{padding:0;width:34px;height:34px;justify-content:center;border-radius:50%;}
+  .kcsc-go-tx{display:none;}
+  .kcsc-ar{font-size:15px;}
+}
 /* ── 모바일 필터: 한 줄 가로 스크롤 레일 (≤768px) ── */
 @media(max-width:768px){
   .filter-panel{padding:12px;gap:10px;border-radius:10px;margin-bottom:12px;}
@@ -2451,7 +2471,18 @@ function render(query=''){
   }
   noR.style.display='none';
 
-  grid.innerHTML=rendered.map((entry,idx)=>{
+  // 국가건설기준센터(KCSC) 연결 배너 — '소장 교육자료' 카드 바로 위 (검색 중에는 숨김)
+  const kcscBanner=(!q && rendered.length && rendered[0].d.id==='education')
+    ? `<a class="kcsc-banner" href="https://www.kcsc.re.kr" target="_blank" rel="noopener noreferrer" aria-label="국가건설기준센터 KCSC — 설계기준 KDS · 표준시방서 KCS · 전문시방서 바로가기 (새 창에서 열기)">
+        <span class="kcsc-ic" aria-hidden="true">🏛️</span>
+        <span class="kcsc-tx">
+          <span class="kcsc-tt">국가건설기준센터 <em>(KCSC)</em></span>
+          <span class="kcsc-ds">설계기준(KDS) · 표준시방서(KCS) · 전문시방서 바로가기</span>
+        </span>
+        <span class="kcsc-go"><span class="kcsc-go-tx">바로가기</span><span class="kcsc-ar" aria-hidden="true">↗</span></span>
+      </a>`
+    : '';
+  grid.innerHTML=kcscBanner+rendered.map((entry,idx)=>{
     const d=entry.d;
     const vis=entry.vis;
     const hasAny=d.items.length>0;
