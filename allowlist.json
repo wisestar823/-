@@ -64,5 +64,11 @@
     "role": "viewer",
     "memo": "이종훈소장",
     "addedAt": "2026-12-23T04:50:12.804Z"
+  },
+  {
+    "id": "fopldhkk",
+    "role": "admin",
+    "memo": "김동완차장",
+    "addedAt": "2026-12-31T06:51:55.166Z"
   }
 ]
